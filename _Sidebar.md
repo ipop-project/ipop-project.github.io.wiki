@@ -3,4 +3,7 @@
   * [[OpenWRT-SwitchMode|Running GVPN Switchmode on Openwrt routers]]  
   
 * **Running GroupVPN nodes**  
-  * [[Linux|Running SocialVPN on Linux]] 
+  * [[Linux|Running SocialVPN on Linux]]   
+  
+* **Configuration**  
+  * [[Controller Configuration]]
