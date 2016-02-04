@@ -1,2 +1,2 @@
 * **Running GroupVPN nodes**  
-* [[Linux|Running GroupVPN on Linux]]
+  * [[Linux|Running GroupVPN on Linux]]
