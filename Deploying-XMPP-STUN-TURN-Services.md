@@ -102,17 +102,17 @@ The following instructions are for Ubuntu 14.04 or higher.
 
 5. (For ejabberd 14.07 or later only) Enable mod_admin_extra for extra ejabberd commands
 
-		```bash
-		sudo nano /etc/ejabberd/ejabberd.yml
-		```
+	```bash
+	sudo nano /etc/ejabberd/ejabberd.yml
+	```
 
-		```yml
-		...
-		#in the modules section
-		modules:
-		  mod_admin_extra: {}
-		...
-		```
+	```yml
+	...
+	#in the modules section
+	modules:
+	  mod_admin_extra: {}
+	...
+	```
 
 6. (Optional) Create a self-signed certificate. Note if you change the ejabberd hostname from *ejabberd* to something else, you must create a new self-signed certificate and set the common name (CN) to the new ejabberd hostname.
 
