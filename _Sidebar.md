@@ -10,3 +10,5 @@
   * [[Deploying XMPP STUN TURN Services]]  
   
 * **Extending the code**
+  * [[Controller-Framework |IPOP Controller Framework Architecture]]  
+  * [[Development Workflow|Development Workflow]]
