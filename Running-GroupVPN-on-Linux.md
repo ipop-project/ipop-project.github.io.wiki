@@ -44,10 +44,9 @@ The following instructions are for Ubuntu 12.04/Debian Wheezy (64-bit) or higher
 	sudo ./ipop-tincan &> tin.log &
 	```
 
-2.  Start the GroupVPN controller
+2.  Run the controller using the `config/gvpn-config.json` configuration
 
 	```bash
-	chmod 755 gvpn_controller.py
 	cd controllers
 	python -m controller.Controller -c config/gvpn-config.json &> ctl.log &
 	```
