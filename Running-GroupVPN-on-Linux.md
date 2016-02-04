@@ -17,7 +17,7 @@ The following instructions are for Ubuntu 12.04/Debian Wheezy (64-bit) or higher
 	cp config/sample-gvpn-config.json config/gvpn-config.json
 	```
 
-2. Update `config/gvpn-config.json` according to your needs. The `ip4`, `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; GroupVPN currently supports static IPv$ address assignment and thus `ip4` should be different for each machine. See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for GroupVPN.
+2. Update `config/gvpn-config.json` according to your needs. The `ip4`, `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; GroupVPN currently supports static IPv4 address assignment and thus `ip4` should be different for each machine. See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for GroupVPN.
 
 	```bash
 	nano config/gvpn-config.json
