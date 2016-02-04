@@ -5,5 +5,6 @@
 * **Running GroupVPN nodes**  
   * [[Linux|Running SocialVPN on Linux]]   
   
-* **Configuration**  
-  * [[Controller Configuration]]
+* **Configuration & Deployment**  
+  * [[Controller Configuration]]  
+  * [[Deploying XMPP STUN TURN Services]]
