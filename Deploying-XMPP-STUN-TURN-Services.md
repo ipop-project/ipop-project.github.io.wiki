@@ -20,11 +20,12 @@ The following instructions are for Ubuntu 14.04 or higher.
 3. Update the ejabberd configuration file. For this example, we define the admin user *ipopuser* and ejabberd hostname *ejabberd*.
 
 
-	A. For ejabberd before ejabberd 14.07:
+	1. For ejabberd before ejabberd 14.07:
 
 		```bash
 		sudo nano /etc/ejabberd/ejabberd.cfg
 		```
+
 
 		```cfg
 		...
@@ -36,7 +37,7 @@ The following instructions are for Ubuntu 14.04 or higher.
 		...
 		```
 
-	B. For ejabberd 14.07 or later:
+	2. For ejabberd 14.07 or later:
 
 		```bash
 		sudo nano /etc/ejabberd/ejabberd.yml
@@ -59,7 +60,7 @@ The following instructions are for Ubuntu 14.04 or higher.
 
 4. Add the following section to the configuration file to enable STUN on UDP port 3478
 
-	A. For ejabberd before ejabberd 14.07:
+	1. For ejabberd before ejabberd 14.07:
 
 		```bash
 		sudo nano /etc/ejabberd/ejabberd.cfg
@@ -82,7 +83,7 @@ The following instructions are for Ubuntu 14.04 or higher.
 		```
 		Note: only add ```{{3478, udp}, ejabberd_stun, []},```
 
-	B. For ejabberd 14.07 or later:
+	2. For ejabberd 14.07 or later:
 
 		```bash
 		sudo nano /etc/ejabberd/ejabberd.yml
@@ -121,17 +122,17 @@ The following instructions are for Ubuntu 14.04 or higher.
 	```
 7. Restart the ejabberd service
 
-	A. For Ubuntu before Ubuntu 15.04 (with Upstart):
+	1. For Ubuntu before Ubuntu 15.04 (with Upstart):
 
-	```bash
-	sudo service ejabberd restart
-	```
+		```bash
+		sudo service ejabberd restart
+		```
 
-	B. For Ubuntu 15.04 or later (with systemd):
+	2. For Ubuntu 15.04 or later (with systemd):
 
-	```bash
-	sudo systemctl restart ejabberd.service
-	```
+		```bash
+		sudo systemctl restart ejabberd.service
+		```
 
 8. Create your admin user
 
@@ -141,49 +142,49 @@ The following instructions are for Ubuntu 14.04 or higher.
 
 9. Useful ejabberd commands, features, and notes
 
-	A. Create users
+	1. Create users
 
-	```bash
-	sudo ejabberdctl register alice ejabberd password
-	sudo ejabberdctl register bob ejabberd password
-	```
+		```bash
+		sudo ejabberdctl register alice ejabberd password
+		sudo ejabberdctl register bob ejabberd password
+		```
 
-	B. Create user-to-user relationships (using rosteritems). Note: rosteritems are directed; you must run the command twice (i.e. add Alice to Bob's roster, and add Bob to Alice's roster).
+	2. Create user-to-user relationships (using rosteritems). Note: rosteritems are directed; you must run the command twice (i.e. add Alice to Bob's roster, and add Bob to Alice's roster).
 
-	```bash
-	sudo ejabberdctl add-rosteritem alice ejabberd bob ejabberd bob svpn both
-	sudo ejabberdctl add-rosteritem bob ejabberd alice ejabberd alice svpn both
-	```
+		```bash
+		sudo ejabberdctl add-rosteritem alice ejabberd bob ejabberd bob svpn both
+		sudo ejabberdctl add-rosteritem bob ejabberd alice ejabberd alice svpn both
+		```
 
-	C. (For ejabberd 14.07 or later only) Create user-to-user relationships (using shared roster groups). All users in a shared roster group have a relationship with each other.
+	3. (For ejabberd 14.07 or later only) Create user-to-user relationships (using shared roster groups). All users in a shared roster group have a relationship with each other.
 
-	```bash
-	sudo ejabberdctl srg_create ipop_vpn ejabberd ipop_vpn ipop_vpn ipop_vpn
-	sudo ejabberdctl srg_user_add @all@ ejabberd ipop_vpn ejabberd
-	```
+		```bash
+		sudo ejabberdctl srg_create ipop_vpn ejabberd ipop_vpn ipop_vpn ipop_vpn
+		sudo ejabberdctl srg_user_add @all@ ejabberd ipop_vpn ejabberd
+		```
 	Note: `@all@` adds all users to the shared roster group
 
-	D. Check which users are online
+	4. Check which users are online
 
-	```bash
-	sudo ejabberdctl connected-users
-	```
+		```bash
+		sudo ejabberdctl connected-users
+		```
 
-	E. Visit `http://<ip-address-of-ejabberd>:5280/admin` to manage your ejabberd service. Click Virtual Hosts -> ejabberd -> Users).
+	5. Visit `http://<ip-address-of-ejabberd>:5280/admin` to manage your ejabberd service. Click Virtual Hosts -> ejabberd -> Users).
 
-	```bash
-	username: ipopuser@ejabberd
-	password: password
-	```
+		```bash
+		username: ipopuser@ejabberd
+		password: password
+		```
 
-	F. Note: open port the following ports
+	6. Note: open port the following ports
 
-	```bash
-	TCP/5222  (XMPP client-to-server)
-	TCP/5269 (XMPP server-to-server)
-	TCP/5280
-	UDP/3478  (STUN)
-	```
+		```bash
+		TCP/5222  (XMPP client-to-server)
+		TCP/5269 (XMPP server-to-server)
+		TCP/5280
+		UDP/3478  (STUN)
+		```
 
 ### Using turnserver (TURN)
 
