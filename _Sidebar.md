@@ -1,3 +1,3 @@
 * **Running GroupVPN nodes**  
   * [[Linux|Running GroupVPN on Linux]]  
-  * [[OpenWRT-SwitchMode|Running GVPN Switchmode on Openwrt routers]
+  * [[OpenWRT-SwitchMode|Running GVPN Switchmode on Openwrt routers]]
