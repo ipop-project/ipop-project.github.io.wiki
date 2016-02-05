@@ -106,12 +106,6 @@
 	        "xmpp_password": "password123",
 	        "xmpp_host": "dukgo.com",
 	```
-	```json
-	...
-	    "AddressMapper": {
-	         "ip4": "172.31.0.100",
-	```
-
 
 ### Running SocialVPN
 
