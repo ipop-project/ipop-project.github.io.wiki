@@ -1,14 +1,21 @@
-* **Running GroupVPN nodes**  
-  * [[Linux|Running GroupVPN on Linux]]  
-  * [[OpenWRT-SwitchMode|Running GVPN Switchmode on Openwrt routers]]  
-  
-* **Running SocialVPN nodes**  
-  * [[Linux|Running SocialVPN on Linux]]   
-  
-* **Configuration & Deployment**  
-  * [[Controller Configuration]]  
-  * [[Deploying XMPP STUN TURN Services]]  
-  
-* **Extending the code**
-  * [[Controller-Framework |IPOP Controller Framework Architecture]]  
-  * [[Development Workflow|Development Workflow]]
+* **Deploying IPOP-VPN**  
+  * [[Installation]]
+  * [[Configuration]]
+  * [[Deploying XMPP STUN TURN Services]]
+
+* **Contributing to the IPOP Project**  
+  * [[How to Contribute]]
+  * [[Submitting Bugs and Suggestions]]
+  * [[Code Organization]]
+  * [[Coding Guidelines]]
+	
+* **Development Guide**  
+  * [[Development Workflow]]
+  * [[Building the Code]]
+  * [[Testing the Code]]
+  * [[Controller-Framework]]
+  * [[Controller API]]
+
+* **General Documentation**  
+  * [[FAQs]]
+  * [[Planning Your Network]]
