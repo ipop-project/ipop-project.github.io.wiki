@@ -5,8 +5,8 @@ Visit the [downloads repository](https://github.com/ipop-project/downloads/relea
 
 For additional guides visit the following links:
 
-[[Running IPOP on Linux]]
+[[Installing IPOP on Linux]]
 
-[[Running IPOP on Windows]]
+[[Installing IPOP on Windows]]
 
-[[Running IPOP on OpenWRT]]
+[[Installing IPOP on OpenWRT]]
