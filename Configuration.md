@@ -29,7 +29,7 @@ tincan_logging        | Level of logging verbosity (`0` = error, `1` = info, or 
 controller_logging    | Level of logging verbosity (`"ERROR"`, `"INFO"`, `"DEBUG"` or `"PKTDUMP"`)
 stat_report           | Report statistics to a central server (`true` or `false`)
 switchmode            | Operate in switchmode (`0` = disabled or `1` = enabled)
-router_mode           | Operate in router mode (only works with OpenWRT) (`true` or `false)
+router_mode           | Operate in router mode (only works with OpenWRT) (`true` or `false`)
 sec                   | DTLS security (`0` = disabled or `1` = enabled)
 multihop              | Operate with multihop (`true` or `false`)
 buf_size              | Size of the controller socket buffer
