@@ -1,9 +1,9 @@
-### Configuration
+### Configuring IPOP-VPN
 
-In the page, we explain the flags of the configuration file in details. The default values are specified the fxlib.py file of the controller.
+Here we explain the fields of the configuration file in detail. Default values can be found in the sample GVPN and SVPN JSON files.
 
 ### Required Flags
-These flags are required and must be defined in the configuration file.
+These flags are required and must be defined in the configuration.
 
 Flag                  | Description
 ----------------------|------------
@@ -67,11 +67,17 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
         "xmpp_host": "dukgo.com",
         "tincan_logging": 0,
         "vpn_type": "GroupVPN",
-        "ip4_mask": 16,
-        "stat_report": false
+        "ip4_mask": 16
     },
         "Logger": {
         "controller_logging": "ERROR"
+    },
+        "TincanDispatcher": {
+        "dependencies": ["Logger"]
+    },
+        "TincanListener" : {
+        "socket_read_wait_time": 15,
+        "dependencies": ["Logger", "TincanDispatcher"]
     },
         "TincanSender": {
         "switchmode": 0,
@@ -101,24 +107,11 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
         "LinkManager": {
         "dependencies": ["Logger"]
     },
-        "TincanDispatcher": {
-        "dependencies": ["Logger"]
-    },
-        "TincanListener" : {
-        "socket_read_wait_time": 15,
-        "dependencies": ["Logger", "TincanDispatcher"]
-    },
         "StatReport": {
-        "stat_report": false,
+        "stat_report": true,
         "stat_server": "metrics.ipop-project.org",
         "stat_server_port": 8080,
         "timer_interval": 200
-    },
-        "CentralVisualizer": {
-        "central_visualizer": false,
-        "central_visualizer_addr": "",
-        "central_visualizer_port": 51234,
-        "dependencies": ["Logger"]
     }
 }
 ```
@@ -144,8 +137,7 @@ A network of users with this configuration creates a structured peer-to-peer top
         "xmpp_host": "dukgo.com",
         "tincan_logging": 0,
         "vpn_type": "GroupVPN",
-        "ip4_mask": 16,
-        "stat_report": false
+        "ip4_mask": 16
     },
         "Logger": {
         "controller_logging": "ERROR"
@@ -192,12 +184,6 @@ A network of users with this configuration creates a structured peer-to-peer top
         "stat_server": "metrics.ipop-project.org",
         "stat_server_port": 8080,
         "timer_interval": 200
-    },
-        "CentralVisualizer": {
-        "central_visualizer": false,
-        "central_visualizer_addr": "",
-        "central_visualizer_port": 51234,
-        "dependencies": ["Logger"]
     }
 }
 ```
@@ -211,10 +197,9 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
         "xmpp_username": "ipopuser@dukgo.com",
         "xmpp_password": "password",
         "xmpp_host": "dukgo.com",
-        "ip4_mask": 24,
-        "stat_report": true,
         "tincan_logging": 0,
-        "vpn_type": "SocialVPN"
+        "vpn_type": "SocialVPN",
+        "ip4_mask": 24
     },
     "TincanListener" : {
         "socket_read_wait_time": 15,
@@ -225,6 +210,10 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
     },
     "TincanDispatcher": {
         "dependencies": ["Logger"]
+    },
+	"TincanListener" : {
+        "socket_read_wait_time": 15,
+        "dependencies": ["Logger", "TincanDispatcher"]
     },
     "TincanSender": {
         "dependencies": ["Logger"]
@@ -254,7 +243,7 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
         "dependencies": ["Logger"]
     },
     "StatReport": {
-        "stat_report": true,
+        "enabled": true,
         "stat_server": "metrics.ipop-project.org",
         "stat_server_port": 8080,
         "timer_interval": 200
