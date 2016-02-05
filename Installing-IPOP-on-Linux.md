@@ -39,7 +39,7 @@
 1.  Launch the ipop-tincan program
 
 	```bash
-	sudo ./ipop-tincan &> tin.log &
+	sudo sh -c './ipop-tincan &> tin.log &'
 	```
 
 2.  Run the controller using the `config/gvpn-config.json` configuration
