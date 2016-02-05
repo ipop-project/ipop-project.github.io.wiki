@@ -1,9 +1,9 @@
-### Configuring IPOP-VPN
+### Configuration
 
-Here we explain the fields of the configuration file in detail. Default values can be found in the sample GVPN and SVPN JSON files.
+In the page, we explain the flags of the configuration file in details. The default values are specified the fxlib.py file of the controller.
 
 ### Required Flags
-These flags are required and must be defined in the configuration.
+These flags are required and must be defined in the configuration file.
 
 Flag                  | Description
 ----------------------|------------
@@ -67,17 +67,11 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
         "xmpp_host": "dukgo.com",
         "tincan_logging": 0,
         "vpn_type": "GroupVPN",
-        "ip4_mask": 16
+        "ip4_mask": 16,
+        "stat_report": false
     },
         "Logger": {
         "controller_logging": "ERROR"
-    },
-        "TincanDispatcher": {
-        "dependencies": ["Logger"]
-    },
-        "TincanListener" : {
-        "socket_read_wait_time": 15,
-        "dependencies": ["Logger", "TincanDispatcher"]
     },
         "TincanSender": {
         "switchmode": 0,
@@ -87,14 +81,14 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
         "ip4": "172.31.0.100",
         "sec": true,
         "multihop": false,
-        "num_successors": 2,
-        "num_chords": 3,
-        "num_on_demand": 2,
-        "num_inbound": 8,
+        "num_successors": 8,
+        "num_chords": 8,
+        "num_on_demand": 20,
+        "num_inbound": 40,
         "ttl_link_initial": 60,
         "ttl_link_pulse": 30,
         "ttl_chord": 180,
-        "ttl_on_demand": 60,
+        "ttl_on_demand": 6000,
         "threshold_on_demand": 128,
         "timer_interval": 1,
         "interval_management": 15,
@@ -107,11 +101,24 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
         "LinkManager": {
         "dependencies": ["Logger"]
     },
+        "TincanDispatcher": {
+        "dependencies": ["Logger"]
+    },
+        "TincanListener" : {
+        "socket_read_wait_time": 15,
+        "dependencies": ["Logger", "TincanDispatcher"]
+    },
         "StatReport": {
-        "stat_report": true,
+        "stat_report": false,
         "stat_server": "metrics.ipop-project.org",
         "stat_server_port": 8080,
         "timer_interval": 200
+    },
+        "CentralVisualizer": {
+        "central_visualizer": false,
+        "central_visualizer_addr": "",
+        "central_visualizer_port": 51234,
+        "dependencies": ["Logger"]
     }
 }
 ```
@@ -137,7 +144,8 @@ A network of users with this configuration creates a structured peer-to-peer top
         "xmpp_host": "dukgo.com",
         "tincan_logging": 0,
         "vpn_type": "GroupVPN",
-        "ip4_mask": 16
+        "ip4_mask": 16,
+        "stat_report": false
     },
         "Logger": {
         "controller_logging": "ERROR"
@@ -184,6 +192,12 @@ A network of users with this configuration creates a structured peer-to-peer top
         "stat_server": "metrics.ipop-project.org",
         "stat_server_port": 8080,
         "timer_interval": 200
+    },
+        "CentralVisualizer": {
+        "central_visualizer": false,
+        "central_visualizer_addr": "",
+        "central_visualizer_port": 51234,
+        "dependencies": ["Logger"]
     }
 }
 ```
@@ -197,9 +211,10 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
         "xmpp_username": "ipopuser@dukgo.com",
         "xmpp_password": "password",
         "xmpp_host": "dukgo.com",
+        "ip4_mask": 24,
+        "stat_report": true,
         "tincan_logging": 0,
-        "vpn_type": "SocialVPN",
-        "ip4_mask": 24
+        "vpn_type": "SocialVPN"
     },
     "TincanListener" : {
         "socket_read_wait_time": 15,
@@ -210,10 +225,6 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
     },
     "TincanDispatcher": {
         "dependencies": ["Logger"]
-    },
-	"TincanListener" : {
-        "socket_read_wait_time": 15,
-        "dependencies": ["Logger", "TincanDispatcher"]
     },
     "TincanSender": {
         "dependencies": ["Logger"]
@@ -243,7 +254,7 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
         "dependencies": ["Logger"]
     },
     "StatReport": {
-        "enabled": true,
+        "stat_report": true,
         "stat_server": "metrics.ipop-project.org",
         "stat_server_port": 8080,
         "timer_interval": 200
