@@ -1,149 +1,57 @@
-### Obtaining GroupVPN
+# Installing IPOP-VPN on Linux (Ubuntu or CentOS)
 
-1. Download GroupVPN from the [downloads repository](https://github.com/ipop-project/downloads/releases).
+Note: You need to have root access to run some of the following commands.
 
-	```bash
-	wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_ubuntu.tar.gz
-	tar xf ipop-v16.01.0_ubuntu.tar.gz
-	```
+## Prerequisite
 
-### Configuring GroupVPN
+If the 'wget' package is not installed, you will need to install it:
 
-1. Create a configuration file for GroupVPN
+    sudo apt-get install wget
 
-	```bash
-	cp config/sample-gvpn-config.json config/gvpn-config.json
-	```
+##Launching the IPOP-VPN Installer
 
-2. Update `config/gvpn-config.json` according to your needs. The `ip4`, `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; GroupVPN currently supports static IPv4 address assignment and thus `ip4` should be different for each machine. See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for GroupVPN.
+To start the IPOP Installer, run the following command:
 
-	```bash
-	nano config/gvpn-config.json
-	```
+    wget -O - https://raw.githubusercontent.com/ipop-project/Release-Management/v16.01.0/Deployment/linux/installer | /bin/bash
 
-	```json
-	...
-	    "CFx": {
-	        "xmpp_username": "username@dukgo.com",
-	        "xmpp_password": "password123",
-	        "xmpp_host": "dukgo.com",
-	```
-	```json
-	...
-	    "BaseTopologyManager": {
-	         "ip4": "172.31.0.100",
-	```
+The default installation directory will be `/opt/ipop` and you can use `ipop` executable script to control IPOP.
 
-### Running GroupVPN
+## Using IPOP
 
-1.  Launch the ipop-tincan program
+First change current directory to the installation directory:
 
-	```bash
-	sudo sh -c './ipop-tincan &> tin.log &'
-	```
+    cd /opt/ipop
 
-2.  Run the controller using the `config/gvpn-config.json` configuration
+Execute IPOP which is `ipop` executable script right in the installation directory with following parameters:
 
-	```bash
-	cd controllers
-	python -m controller.Controller -c config/gvpn-config.json &> ctl.log &
-	```
+**Install IPOP:** (If you have already installed IPOP using IPOP Installer, you don't need to re-install it. So just skip this command.)
 
-3.  Check on the current status of your network using netcat
+    ./ipop install
 
-    ```bash
-    echo -e '\x02\x01{"m":"get_state"}' | netcat -q 1 -u 127.0.0.1 5800
-    ```
+**Configure IPOP:**
 
-4.  Check the network devices and IPv4 address for your device
+    ./ipop config
 
-    ```bash
-    ifconfig ipop
-    ```
+**Start IPOP:**
 
-    [[ifconfig.png]]
+    ./ipop start
 
-**Run GroupVPN on another machine using the same credentials (but different `ip4` addresses) and they will connect to each other.**
+**Get IPOP Node Status:**
 
-### Stopping GroupVPN
+    ./ipop status
 
-1.  Kill GroupVPN
+**Stop IPOP:**
 
-	```bash
-	sudo killall ipop-tincan
-	ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9
-	```
+    ./ipop stop
 
-------------------------------------------------------------------------------------------------------------------
+## Log Files
 
-### Obtaining SocialVPN
+If anything went wrong while using IPOP, the log files are located in `/opt/ipop/log`.
 
-1. Download SocialVPN from the [downloads repository](https://github.com/ipop-project/downloads/releases).
+## Manual Configuration
 
-	```bash
-	wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_ubuntu.tar.gz
-	tar xf ipop-v16.01.0_ubuntu.tar.gz
-	```
+If you ever need to change the configurations manually, the sample configuration files are located in `/opt/ipop/config`. IPOP reads the configurations from `/opt/ipop/config/config.json` which will automatically be created after running `./ipop config` and following the prompts. Keep in mind you need to stop IPOP and then start it again after changing the configurations.
+See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for IPOP-VPN.
 
-### Configuring SocialVPN
-
-1. Create a configuration file for SocialVPN
-
-	```bash
-	cp config/sample-svpn-config.json config/svpn-config.json
-	```
-
-2. Update `config/svpn-config.json` according to your needs. The `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; SocialVPN currently **doesn't** support static IPv4 address assignment (the IPv4 address here will not be used for actual communication). Please assign every machine the same `ip4` address as a baseline (e.g 172.31.0.100 for everyone) so that a unique address based on this baseline will be assigned to the machine for actual communication. For example, everyone itself is 172.31.0.**100**, then its first peer will be 172.31.0.**101**; the second peer will be 172.31.0.**102**; so on so forth... 
-See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for SocialVPN.
-
-	```bash
-	nano config/svpn-config.json
-	```
-
-	```json
-	...
-	    "CFx": {
-	        "xmpp_username": "username@dukgo.com",
-	        "xmpp_password": "password123",
-	        "xmpp_host": "dukgo.com",
-	```
-
-### Running SocialVPN
-
-1.  Launch the ipop-tincan program
-
-	```bash
-	sudo sh -c './ipop-tincan &> tin.log &'
-	```
-
-2.  Run the controller using the `config/svpn-config.json` configuration
-
-	```bash
-	cd controllers
-	python -m controller.Controller -c config/svpn-config.json &> ctl.log &
-	```
-
-3.  Check on the current status of your network using netcat
-
-    ```bash
-    echo -e '\x02\x01{"m":"get_state"}' | netcat -q 1 -u 127.0.0.1 5800
-    ```
-
-4.  Check the network devices and IPv4 address for your device
-
-    ```bash
-    ifconfig ipop
-    ```
-
-    ![ifconfig_ipop](https://github.com/birdyhuang/ScreenShot/blob/master/ipop/ifconfig_ipop.png?raw=true)
-
-**Run SocialVPN on another machine using the same credentials and they will be able to connect to each other.**
-
-### Stopping SocialVPN
-
-1.  Kill SocialVPN
-
-	```bash
-	sudo killall ipop-tincan
-	ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9
-	```
+## Manual Installation
+If you need to perform a manual installation of IPOP-VPN, detailed instructions are available on the [[Manual Installation page| Manual Install on Linux]]
