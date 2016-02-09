@@ -2,6 +2,7 @@
   * [[Installation]]
   * [[Configuration]]
   * [[Deploying XMPP STUN TURN Services]]
+  * [[Troubleshooting]]
 
 * **Contributing to the IPOP Project**  
   * [[How to Contribute]]
