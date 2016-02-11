@@ -26,7 +26,7 @@ ip6_mask              | IPv6 address netmask
 svpn_port             | Port number of the Tincan UDP local server
 contr_port            | Port number of the controller UDP local server
 tincan_logging        | Level of logging verbosity (`0` = error, `1` = info, or `2` = debug)
-controller_logging    | Level of logging verbosity (`"ERROR"`, `"INFO"`, `"DEBUG"`, `"WARNING"` or `"PKTDUMP"`)
+controller_logging    | Level of logging verbosity (`"ERROR"`, `"INFO"`, `"DEBUG"`, `"WARNING"`, or `"PKTDUMP"`)
 stat_report           | Report statistics to a central server (`true` or `false`)
 switchmode            | Operate in switchmode (`0` = disabled or `1` = enabled)
 router_mode           | Operate in router mode (only works with OpenWRT) (`true` or `false`)
