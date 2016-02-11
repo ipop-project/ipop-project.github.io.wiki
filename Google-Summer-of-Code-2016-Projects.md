@@ -33,9 +33,16 @@ The GSoC'16 projects fall largely into the category of design of useful modules 
 
 ### Source-routed path discovery module (SPDM)
 * SPDM uses multicast messages to discover intermediary nodes in a path between a source and a destination
-* SPDM is used as a basis for implemented source-based routing for unstructured overlays
-* SPDM uses TMM to token-limited flood a message with the destination node's UUID
+* SPDM is used as a basis for implementing source-based routing for unstructured overlays
+* SPDM uses TLFM to token-limited flood a message with the destination node's UUID
+* SPDM modules append the payload with the UUIDi of a node visited before forwarding, so when the destination UUID is reached, it can send the path back to the source
 
+### Source-routing unicast module (SRUM)
+* SRUM sends unicast messages to a destination by explicitly identifying the path to be traversed
+* SRUM can be used as a basis for implementing routing in unstructured overlay networks such as SocialVPN
+* SRUM uses SPDM to discover a path to a destination UUID (if it exists)
+* SRUM also manages a UUID-indexed path cache to avoid the need for continuous discovery - the policies for invalidation/eviction of cache entries need to be defined 
+* SRUM forwards unicast messages to the next SRUM hop in the source-routes path, towards the destination
 
 **Mentor**:  
 Saumitra Aditya
@@ -44,4 +51,5 @@ Saumitra Aditya
 Strong command over Python, basic understanding of computer networks and software design.
 
 **Deliverables**:  
-Various IPOP controller modules, encompassing above listed requirements.
+Various IPOP controller modules (CMM, SMM, TLFM, SPDM, SRUM), covering the above listed requirements.
+
