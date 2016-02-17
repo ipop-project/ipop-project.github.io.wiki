@@ -49,8 +49,7 @@ These instructions are derived from these links:
     gclient config --name=trunk https://webrtc.googlecode.com/svn/branches/3.52
     ```
     
-2.  Download libjingle and dependencies (this may take a while). 
-[You may probably see some errors like this: _`Error: Command 'svn checkout http://src.chromium.org/svn/trunk/src/third_party/expat@245382 /users/PengH/libjingle/trunk/third_party/expat --revision 245382 --non-interactive --force --ignore-externals' returned non-zero exit status 1 in /users/PengH/libjingle`_. This is because the chromium has moved the libjingle-3.52 from **http** to **https**. Please ignore it for now and follow the instruction.]
+2.  Download libjingle and dependencies (this may take a while). You may probably see some errors like this: _`Error: Command 'svn checkout http://src.chromium.org/svn/trunk/src/third_party/expat@245382 /users/PengH/libjingle/trunk/third_party/expat --revision 245382 --non-interactive --force --ignore-externals' returned non-zero exit status 1 in /users/PengH/libjingle`_. This is because the chromium has moved the libjingle-3.52 from **http** to **https**. Please ignore it for now and follow the instruction.
 
     ```bash
     gclient sync --force
@@ -92,13 +91,13 @@ These instructions are derived from these links:
     line13: "chromium_trunk" : "https://src.chromium.org/svn/trunk", 
     ```
 
-Run the **gclient sync** command again to continue the downloading libjingle libs and dependencies
+7. Run the **gclient sync** command again to continue the downloading libjingle libs and dependencies
     
     ```bash
     gclient sync --force
     ```
 
-7. From step 6, you will get two directories called **chromium_deps** and **chromium_gn** in the /path/to/libjingle/ directory (same dir with trunk). Now enter the chromium_deps dir to make some changes. 
+8. From step 6, you will get two directories called **chromium_deps** and **chromium_gn** in the /path/to/libjingle/ directory (same dir with trunk). Now enter the chromium_deps dir to make some changes. 
     
     ```bash
     cd ../chromium_deps
@@ -111,7 +110,7 @@ Run the **gclient sync** command again to continue the downloading libjingle lib
     line20: "llvm_url": "https://src.chromium.org/llvm-project", 
     ```
 
-Now you are good to go. Please run the **gclient sync** again to finish the downloading (this might take a while)
+9. Now you are good to go. Please run the **gclient sync** again to finish the downloading (this might take a while)
     
     ```bash
     cd ../trunk
@@ -140,4 +139,3 @@ Now you are good to go. Please run the **gclient sync** again to finish the down
 
 4.  The generated binary is located at `out/Release/ipop-tincan` or
     `out/Debug/ipop-tincan`
-
