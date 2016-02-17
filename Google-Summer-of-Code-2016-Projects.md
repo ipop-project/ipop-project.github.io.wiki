@@ -64,17 +64,20 @@ Features
  - Theoretically, unlimited number of flow table can be programmed. 
  - Requires separate thread to update table idle time and mean time traffic
 
-
 e.g.
  ![](https://cloud.githubusercontent.com/assets/3869507/13113814/c0004782-d55e-11e5-8098-e272b8c1106f.png)
 
-
 **Skills**:  
-C : 90% of coding would be done in C. Mostly on network programming with byte-level operations
-C++ : 5% of coding
-Python : 5% of coding
-Understanding on network protocols such as ARP, NDP, ICMP, TCP, UDP
+* C : 80% of code work. Mostly on network programming with byte-level operations
+* C++ : 5% of coding
+* Python : 15% of coding
+* Understanding on network protocols such as ARP, NDP, ICMP, TCP and UDP
+* A little understanding on software defined system
 
-
+**Deliverable**
+* Designing flow table structure
+* APIs for controller
+* Unittest alongside with any implementation
+ 
 
 
