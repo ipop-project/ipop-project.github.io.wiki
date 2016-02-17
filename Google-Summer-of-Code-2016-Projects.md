@@ -67,7 +67,7 @@ Features
 e.g.
  ![](https://cloud.githubusercontent.com/assets/3869507/13113814/c0004782-d55e-11e5-8098-e272b8c1106f.png)
 
-**Skills**:  
+**Skills needed**:  
 * C : 80% of code work. Mostly on network programming with byte-level operations
 * C++ : 5% of coding
 * Python : 15% of coding
@@ -77,7 +77,8 @@ e.g.
 **Deliverable**
 * Designing flow table structure
 * APIs for controller
-* Unittest alongside with any implementation
+* Separate thread for update the flow table traffic statistics (n_bytes, n_packets and Mbps)
+* Unit-test alongside with any implementation
  
 
 
