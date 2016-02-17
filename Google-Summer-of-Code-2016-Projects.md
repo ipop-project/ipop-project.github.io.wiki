@@ -53,10 +53,7 @@ Strong command over Python, basic understanding of computer networks and softwar
 **Deliverables**:  
 Various IPOP controller modules (CMM, SMM, TLFM, SPDM, SRUM), covering the above listed requirements.
 
-## 1) Overlay multicast and routing modules
-
-
-Traffic Based Upcall / Traffic Statistics Modules
+## 2) Traffic Based Upcall / Traffic Statistics Modules
 
 Ipop-tap resides in lowest level in ipop-tincan handling byte level logic operation and modification. It is hard for controller to know what kind of traffic (TCP or UDP) streams and how intense the stream is running through ipop-tap. So I propose software-defined approach of configurable flow table(Tentative) in ipop-tap.
 
