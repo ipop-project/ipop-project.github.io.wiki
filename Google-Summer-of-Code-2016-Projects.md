@@ -65,7 +65,7 @@ Features
  - Requires separate thread to update table idle time and mean time traffic
 
 e.g.
- ![](https://cloud.githubusercontent.com/assets/3869507/13113814/c0004782-d55e-11e5-8098-e272b8c1106f.png)
+ ![](https://cloud.githubusercontent.com/assets/3869507/13115070/592f5420-d564-11e5-908a-1801f4eda7fd.png)
 
 **Skills needed**:  
 * C : 80% of code work. Mostly on network programming with byte-level operations
