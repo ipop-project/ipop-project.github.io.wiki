@@ -67,7 +67,6 @@ Requires separate thread to check table idle time and mean time traffic
 
 e.g.
  ![](https://cloud.githubusercontent.com/assets/3869507/13113814/c0004782-d55e-11e5-8098-e272b8c1106f.png)
-![example](https://github.com/kyuhojeong/images/files/134539/upcall-module-example.pdf)
 
 
 Usability
