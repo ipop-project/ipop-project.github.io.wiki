@@ -49,9 +49,7 @@ These instructions are derived from these links:
     gclient config --name=trunk https://webrtc.googlecode.com/svn/branches/3.52
     ```
     
-2.  Download libjingle and dependencies (this may take a while). 
-
-You may probably see some errors like this: _`Error: Command 'svn checkout http://src.chromium.org/svn/trunk/src/third_party/expat@245382 /users/PengH/libjingle/trunk/third_party/expat --revision 245382 --non-interactive --force --ignore-externals' returned non-zero exit status 1 in /users/PengH/libjingle`_. This is because the chromium has moved the libjingle-3.52 from **http** to **https**. Please ignore it for now and follow the instruction.
+2.  Download libjingle and dependencies (this may take a while). You may probably see some errors like this: _`Error: Command 'svn checkout http://src.chromium.org/svn/trunk/src/third_party/expat@245382 /users/PengH/libjingle/trunk/third_party/expat --revision 245382 --non-interactive --force --ignore-externals' returned non-zero exit status 1 in /users/PengH/libjingle`_. This is because the chromium has moved the libjingle-3.52 from **http** to **https**. Please ignore it for now and follow the instruction.
 
     ```bash
     gclient sync --force
