@@ -59,18 +59,22 @@ Ipop-tap resides in lowest level in ipop-tincan handling byte level logic operat
 
 Features
  - Required to be configured through controller 
-Statistics can be retrieved tincan-controller API
-Upon programmed, ipop-tap counts the number of packets passed, byte size and table idle time. 
-Theoretically, unlimited number of flow table can be programmed. 
-Requires separate thread to check table idle time and mean time traffic
+ - Statistics can be retrieved tincan-controller API
+ - Upon programmed, ipop-tap counts the number of packets passed, byte size and table idle time. 
+ - Theoretically, unlimited number of flow table can be programmed. 
+ - Requires separate thread to update table idle time and mean time traffic
 
 
 e.g.
  ![](https://cloud.githubusercontent.com/assets/3869507/13113814/c0004782-d55e-11e5-8098-e272b8c1106f.png)
 
 
-Usability
-Prototype VIAS hardcoded to bypass certain stream. It is impractical, since it makes upcalls to controller and itself is big overhead to take up substantial resources.
-Scalable ARP. Controller decides to broadcast or reroute ARP message across multiple hop.
+**Skills**:  
+C : 90% of coding would be done in C. Mostly on network programming with byte-level operations
+C++ : 5% of coding
+Python : 5% of coding
+Understanding on network protocols such as ARP, NDP, ICMP, TCP, UDP
+
+
 
 
