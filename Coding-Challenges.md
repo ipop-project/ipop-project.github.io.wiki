@@ -2,11 +2,11 @@
 
 [IPOP](http://ipop-project.org) is an open-source user-centric software virtual network allowing end users to define and create their own virtual private networks (VPNs). IPOP virtual networks provide end-to-end IP tunneling over “TinCan” links setup and managed through a control API to create various software-defined VPN overlays. IPOP builds upon the Jingle WebRTC library to create such links, which are then use as a basis to create a P2P routing overlay for easy-to-deploy VPNs with P2P links.
 
-The IPOP project had a very successful participation in GSoC 2015, and we are looking forward to working with bright, motivated students for another summer.
+The IPOP project has a very successful participation in the undergrad and graduate volunteer community, and we are looking forward to working with bright, motivated students for another summer.
 
 One of the key outcomes of the GSoC'15 was a complete overhaul of the IPOP ``controller`` framework, where the logic related to configuration, creation, management of P2P VPN links, overlay construction and routing, virtual network address assignment/mapping, among others, is implemented (in Python). This is now part of the release 16.01 of the IPOP codebase. 
 
-The GSoC'16 projects fall largely into the category of design of useful modules that can plug into this new framework. These modules have different levels of complexity/expected coding time, but it is expected that a GSoC student will be able to take on several modules. These include:
+This summers projects fall largely into the category of design of useful modules that can plug into this new framework. These modules have different levels of complexity/expected coding time, and volunteers are free to take on one or more modules. These include:
 
 ## 1) Overlay multicast and routing modules
 
