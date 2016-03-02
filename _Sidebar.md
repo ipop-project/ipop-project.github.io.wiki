@@ -20,4 +20,4 @@
 * **General Documentation**  
   * [[FAQs]]
   * [[Planning Your Network]]
-  * [[Google Summer of Code|Google Summer of Code 2016 Projects]]
+  * [[Coding Challenges|Coding Challenges]]
