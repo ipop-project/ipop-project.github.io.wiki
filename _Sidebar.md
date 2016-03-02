@@ -13,7 +13,7 @@
 * **Development Guide**  
   * [[Development Workflow]]
   * [[Building the Code]]
-  * [[Testing your Build]]
+  * [[Testing Your Build]]
   * [[Controller-Framework]]
   * [[Controller API]]
 
