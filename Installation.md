@@ -1,11 +1,9 @@
 ### Installing IPOP-VPN
-We provide IPOP-VPN builds for Windows, Ubuntu, CentOS and OpenWRT. Additionally, there are two different modes for configuring and running IPOP-VPN, (1) Group VPN and (2) Social VPN.
+We provide IPOP-VPN builds for Windows, Ubuntu, CentOS and OpenWRT. Visit the [downloads repository](https://github.com/ipop-project/downloads/releases) to obtain IPOP builds for the desired platforms. Additionally, there independently maintained platform packages [available](http://software.opensuse.org/download/package?project=network:vpn:ipop&package=ipop) 
 
-Visit the [downloads repository](https://github.com/ipop-project/downloads/releases) to obtain IPOP builds for the desired platforms.
+Detailed guides for installing and configuring IPOP-VPN can be found at the following links:
 
-For additional guides visit the following links:
-
-[[Installing IPOP on Linux]]
+[[Installing IPOP on Linux (Ubuntu and CentOS)|Installing IPOP on Linux]]
 
 [[Installing IPOP on Windows]]
 
