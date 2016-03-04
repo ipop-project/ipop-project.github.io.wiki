@@ -20,3 +20,4 @@
   * [[Planning Your Network]]
   * [[Coding Challenges|Coding Challenges]]
   * [[Known Issues]]
+  * [[Getting Help]]
