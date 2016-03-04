@@ -20,7 +20,7 @@ To eliminate dependencies that are external to this system, one physical node as
 
 The host computer is able to command specific IPOP instances for network stimulation. For example, an IPOP instance can be run or stopped to simulate nodes entering or leaving the network; IPOP instances can be instructed to interact with other instances to simulate inter-node communication. Additionally, the IPOP instances provide local information about the network to the host computer to interpret the state of the network. For example, each IPOP instance can provide a list of its neighbouring peers so that the host computer can visualize the network topology; individual IPOP instances can report details such as transmission latency, packet loss, or resource utilization for performance and dependability analysis.
 
-`TODO`
+![](https://github.com/ipop-project/ipop-project.github.io/blob/master/wiki-images/ipop-scale-test-architecture.png)
 
 __Figure 1.__ IPOP scale-test architecture
 
@@ -28,6 +28,6 @@ __Figure 1.__ IPOP scale-test architecture
 
 To improve dependability of IPOP GroupVPN, a recovery mechanism is implemented to restore the structured peer-to-peer topology after it has been partitioned. Using the test suite, we are able to test the correctness of these feature, as shown in __Figure 2__. In (*a*), the network topology is well formed. In (*b*), four IPOP instances are stopped to simulate the partitioning of the network into two halves. In (*c*), after some time, the two network partitions have reunited and will eventually restore the network topology.
 
-`TODO`
+![](https://github.com/ipop-project/ipop-project.github.io/blob/master/wiki-images/ipop-topology-recovery.png)
 
 __Figure 2.__ Simulation the IPOP GroupVPN topology recovery
