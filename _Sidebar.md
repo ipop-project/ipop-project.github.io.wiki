@@ -16,6 +16,7 @@
 
 * **General Documentation**  
   * [[FAQs]]
+  * [[Troubleshooting]]
   * [[Planning Your Network]]
   * [[Coding Challenges|Coding Challenges]]
   * [[Known Issues]]
