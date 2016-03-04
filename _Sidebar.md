@@ -5,12 +5,10 @@
 
 * **Contributing to the IPOP Project**  
   * [[How to Contribute]]
-  * [[Submitting Bugs and Suggestions]]
-  * [[Code Organization]]
-  * [[Coding Guidelines]]
-	
+
 * **Development Guide**  
   * [[Development Workflow]]
+  * [[Coding Guidelines]]
   * [[Building the Code]]
   * [[Testing Your Build]]
   * [[Controller-Framework]]
@@ -20,3 +18,4 @@
   * [[FAQs]]
   * [[Planning Your Network]]
   * [[Coding Challenges|Coding Challenges]]
+  * [[Known Issues]]
