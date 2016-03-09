@@ -26,7 +26,7 @@ The STUN service is the preferred method of NAT traversal, because it is light-w
 
 A simple way of deploying a STUN service for a small-scale IPOP network is to enable ejabberd's built-in STUN service. For example, [here are instructions for Ubuntu](https://github.com/ipop-project/ipop-project.github.io/wiki/Deploying-XMPP-STUN-TURN-Services#using-ejabberd-xmppstun).
 
-If you want to deploy more than one STUN server - for load-balancing or fault tolerance - it is recommended to deploy STUN services that are not tied to ejabberd. For example, here is an open source STUN server called [STUNTMAN](http://www.stunprotocol.org/). 
+If you want to deploy more than one STUN server - for load-balancing or fault tolerance - it is recommended to deploy STUN services that are not tied to ejabberd. For example, [use your TURN server which supports the STUN service itself](https://github.com/ipop-project/ipop-project.github.io/wiki/Deploying-XMPP-STUN-TURN-Services#ipop-configuration-for-socialvpn-and-groupvpn).
 
 ## Deploying TURN
 
