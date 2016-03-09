@@ -91,6 +91,12 @@ These instructions are derived from these links:
     line13: "chromium_trunk" : "https://src.chromium.org/svn/trunk", 
     ```
 
+    ```
+    line17: "webkit_trunk" : "http://src.chromium.org/blink/trunk",
+    ->
+    line17: "webkit_trunk": "https://src.chromium.org/blink/trunk",
+    ```
+
 7. Run the **gclient sync** command again to continue the downloading libjingle libs and dependencies
     
     ```bash
