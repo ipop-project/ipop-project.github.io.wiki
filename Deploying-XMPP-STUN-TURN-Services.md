@@ -275,6 +275,14 @@ The following instructions are for Ubuntu 14.04 or higher.
 	        "stun": ["<ip-address-of-ejabberd>:3478"],
 	```
 
+2. If you want to use your own STUN service independent from ejabberd, just change the address to your STUN server address. For example, TURN itself supports STUN service, so just use the turnserver for STUN.
+
+	```json
+	...
+	    "TincanSender": {
+		"stun": ["<ip-address-of-your-turnserver>:19302"],
+	```
+
 2. Modify the `turn` flag to use the TURN service provided by turnserver
 
 	```json
