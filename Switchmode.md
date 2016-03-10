@@ -36,31 +36,21 @@ The following diagram illustrates an example where you'd repeat this process in 
 
 ![](http://www.acis.ufl.edu/~xetron/ipop-project/switchmode0.png)
 
-Changing lxcbr ip address. Modifies field "LXC_ADDR" of below two files.
-
-```
-/etc/default/lxc-net
-/etc/init/lxc-net.conf
-```
 
 Then restart lxc network
-
-```
-sudo service lxc-net restart
-```
 
 Add below fields at controller config file. 
 ```
    "switchmode": 1
 ```
-Run ipop-tincan and gvpn_controller. 
+Run ipop-tincan and controller. 
 Then, attach ipop tap device to lxcbr0 at both ends. 
 
 ```
 sudo brctl addif lxcbr0 ipop
 ```
 
-If you need to change the IP address of lxcbr0, then modify below files and restart the network service
+(OPTIONAL)If you need to change the IP address of lxcbr0, then modify below files and restart the network service
 ```
 sudo vi /etc/default/lxc-net
 sudo vi /etc/init/lxc-net.conf
