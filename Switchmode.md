@@ -1,6 +1,8 @@
 In switchmode, IPOP supports handling of layer-2 (L2) Ethernet frames. In this mode, IPOP nodes function as a switch and make all the connected IPOP nodes and associated interface virtually be on the same L2 link layer. 
 
-Note that in switchmode, the assignment of both IP and MAC addresses to virtual network interfaces needs to be done carefully to avoid conflicts. 
+Note that 
+
+in switchmode, the assignment of both IP and MAC addresses to virtual network interfaces needs to be done carefully to avoid conflicts. 
 
 ### Testing Tutorial of Switchmode with LXC
 
