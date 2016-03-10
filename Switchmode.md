@@ -62,7 +62,11 @@ After tincan connection established, you can ping from 10.0.3.5 to ping 10.0.3.7
 
 # Stand alone Switchmode 
 
-Although switchmode was intended to bind to multiple virtual network interface of the guest machine, IPOP switchmode can also run by itself providing layer 2 virutal network environment to the host machine.
+Although switchmode was intended to bind to multiple virtual network interface of the guest machine, IPOP switchmode can also run by itself providing layer 2 virutal network environment to the host machine. 
+By simply setting below fields, and run IPOP without attaching to the bridge.
+```
+   "switchmode": 1
+```
 
 
 # Switchmode under the hood
