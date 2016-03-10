@@ -70,3 +70,5 @@ By simply setting below fields, and run IPOP without attaching to the bridge.
 
 # Switchmode under the hood
 
+Unlike host mode, which maps IP address with TinCan link by controller. Switchmode maps MAC address to the TinCan link by the ARP traffic in the tap device. When 
+
