@@ -1,10 +1,8 @@
-In switchmode, IPOP supports handling of layer-2 (L2) Ethernet frames. In this mode, IPOP nodes function as a switch and make all the connected IPOP nodes and associated interface virtually be on the same L2 link layer. 
+In switchmode, IPOP supports handling of layer-2 (L2) Ethernet frames. In this mode, IPOP nodes function as a switch and make all the connected IPOP nodes and associated virtual network interface be on the same Layer 2 network.
+Note that IP and MAC address should be carefully assigned to avoid address conflicts.
 
-Note that 
 
-in switchmode, the assignment of both IP and MAC addresses to virtual network interfaces needs to be done carefully to avoid conflicts. 
-
-### Testing Tutorial of Switchmode with LXC
+# Testing Tutorial of Switchmode with LXC
 
 The configuration of IPOP in switchmode is to a large extent the same - the main difference is that IPOP's tap device should be bound to a bridge on the L2 segments that you plan to inter-connect.
 
@@ -72,5 +70,7 @@ If the lxcbr0 address does not update, reboot your machine.
 
 After tincan connection established, you can ping from 10.0.3.5 to ping 10.0.3.7.  
 
-### Stand alone Switchmode 
-### Switchmode under the hood
+# Stand alone Switchmode 
+
+# Switchmode under the hood
+
