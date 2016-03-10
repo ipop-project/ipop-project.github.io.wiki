@@ -1,15 +1,5 @@
 In switchmode, IPOP supports handling of layer-2 (L2) Ethernet frames. In this mode, IPOP nodes function as a switch and make all the connected IPOP nodes and associated interface virtually be on the same L2 link layer. 
 
-This feature is under development and not synced with the latest release yet. You may either download binaries from the links below, or compile by yourself from the latest "devel" branch. 
-
-(for Ubuntu)
-http://www.acis.ufl.edu/~xetron/ipop/ipop_ubuntu.tar.gz
-
-(for CentOS 7)
-http://www.acis.ufl.edu/~xetron/ipop/ipop_centos7.tar.gz
-
-
-
 Note that in switchmode, the assignment of both IP and MAC addresses to virtual network interfaces needs to be done carefully to avoid conflicts. 
 
 ### Testing
