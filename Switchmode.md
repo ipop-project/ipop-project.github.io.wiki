@@ -70,4 +70,5 @@ If the lxcbr0 address does not update, reboot your machine.
 
 After tincan connection established, you can ping from 10.0.3.5 to ping 10.0.3.7.  
 
+### Stand alone Switchmode 
 ### Switchmode under the hood
