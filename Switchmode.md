@@ -68,6 +68,5 @@ By simply setting below fields, and run IPOP without attaching to the bridge.
    "switchmode": 1
 ```
 
-
 # Switchmode under the hood
 
