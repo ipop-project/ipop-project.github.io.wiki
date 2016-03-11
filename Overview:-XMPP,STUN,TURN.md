@@ -9,6 +9,7 @@ It is also possible - and in many environments, desirable - for you to deploy yo
 The XMPP service is used to store information about users and their social network relationships. These are used by IPOP to determine who to establish links with. The ejabberd open-source XMPP server allows you to create a private OSN where you have the flexibility of creating your own users and managing your own relationships. These can be done either through a command-line interface, or a Web interface.
 
 Creating your private XMPP service entails the following tasks - for example, [here are instructions for Ubuntu](https://github.com/ipop-project/ipop-project.github.io/wiki/Deploying-XMPP-STUN-TURN-Services#using-ejabberd-xmppstun)
+
 1. Installing ejabberd on a Linux server that is going to be accessible by all IPOP nodes
 2. Configuring ejabberd with users and relationships
 3. Optionally configuring ejabberd to also serve as a STUN server
