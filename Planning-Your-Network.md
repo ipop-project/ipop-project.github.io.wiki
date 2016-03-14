@@ -14,5 +14,6 @@ In the above figure, note how each user uses the same subnet for all his devices
 ## Boots on the ground  
 Now let's get things started-To begin with you will need to  
 1. Have access to a XMPP server, Stun server and a Turn server, if you do not don't worry -you can follow the tutorials to set your own up.   
-[Deploying-XMPP-STUN-TURN-Services](https://github.com/ipop-project/ipop-project.github.io/wiki/Deploying-XMPP-STUN-TURN-Services) 
+[Deploying-XMPP-STUN-TURN-Services](https://github.com/ipop-project/ipop-project.github.io/wiki/Deploying-XMPP-STUN-TURN-Services)  
+ 
 2. Now depending upon SVPN/GVPN you will need to establish social relationships, if you are using a commercial XMPP service like dukgo.com, you should be able to set them up using a client like pidgin else for ejabberd follow instructions on the link in step-1.  
