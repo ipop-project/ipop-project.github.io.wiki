@@ -18,5 +18,5 @@ Now let's get things started-To begin with you will need to
 2. Now depending upon SVPN/GVPN you will need to establish social relationships, if you are using a commercial XMPP service like dukgo.com, you should be able to set them up using a client like pidgin else for ejabberd follow instructions on the link in step-1.  
 3. Now let us bring the IPOP network up, this can be done either by using an automated script (OR) manually [script-based](https://github.com/ipop-project/ipop-project.github.io/wiki/Installing-IPOP-on-Linux)/[Manual](https://github.com/ipop-project/ipop-project.github.io/wiki/Manual-Install-on-Linux)    
   
-## I want it my way.   
+## I want it my way   
 If your usage requirements are not met with topology/connectivity management offered by SVPN/GVPN or you think you can better optimize them ,IPOP's modular architecture makes it possible for you to write your own controller or extend ours without putting in too much effort, this would however require you to understand our controller framework, follow this link [Controller framework](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Framework) to get started, you can also contact us if you need further help.
