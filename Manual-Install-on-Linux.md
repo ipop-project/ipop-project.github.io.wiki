@@ -75,17 +75,15 @@ See the [configuration page](https://github.com/ipop-project/ipop-project.github
 	sudo sh -c './ipop-tincan &> tin.log &'
 	```
 
-2.  Run the controller using the appropriate configuration
+2.  Run the controller using the appropriate configuration (based on python2)
 
 	```bash
-	cd controllers
 	python -m controller.Controller -c config/gvpn-config.json &> ctl.log &
 	```
 
         or
 
 	```bash
-	cd controllers
 	python -m controller.Controller -c config/svpn-config.json &> ctl.log &
 	```
 
