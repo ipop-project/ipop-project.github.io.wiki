@@ -16,3 +16,4 @@ Now let's get things started-To begin with you will need to
 1. Have access to a XMPP server, Stun server and a Turn server, if you do not don't worry -you can follow the tutorials to set your own up.   
 [Deploying-XMPP-STUN-TURN-Services](https://github.com/ipop-project/ipop-project.github.io/wiki/Deploying-XMPP-STUN-TURN-Services)  
 2. Now depending upon SVPN/GVPN you will need to establish social relationships, if you are using a commercial XMPP service like dukgo.com, you should be able to set them up using a client like pidgin else for ejabberd follow instructions on the link in step-1.  
+3. Now let us bring the respective controller up, this can be done either by using an automated script (OR) manually [script-based](https://github.com/ipop-project/ipop-project.github.io/wiki/Installing-IPOP-on-Linux)/[Manual](https://github.com/ipop-project/ipop-project.github.io/wiki/Manual-Install-on-Linux)  
