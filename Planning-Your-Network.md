@@ -18,7 +18,7 @@ Switchmode GVPN is an advanced feature of GVPN, wherein IPOP software runs only 
   
 ## Boots on the ground  
 Now let's get things started.To begin with you will need to:  
-1. Have access to a XMPP server, Stun server and optionally a Turn server; if you do not don't worry - you can follow the [[tutorials|Overview:-XMPP,STUN,TURN]] understand their role and to set your own up.   
+1. Have access to a XMPP server, Stun server and optionally a Turn server; if you do not don't worry - you can follow the [[tutorials|Overview:-XMPP,STUN,TURN]] to understand their role and to set your own up.   
 2. Now depending upon SVPN/GVPN you will need to establish social relationships, if you are using a commercial XMPP service like dukgo.com, you should be able to set them up using a client like pidgin else for ejabberd follow these [[instructions|Deploying-XMPP-STUN-TURN-Services#using-ejabberd-xmppstun]].  
 3. Now let us bring the IPOP network up, this can be done either [[manually|Manual-Install-on-Linux]] or by using an [[automated script|Installing-IPOP-on-Linux]].
   
