@@ -3,20 +3,20 @@
 ### Acquire IPOP-VPN
 
 Download the appropriate IPOP-VPN package for your distribution, from the [downloads repository](https://github.com/ipop-project/downloads/releases). The current version is 16.01.0.
-###Ubuntu
-
+### Ubuntu
+        
 	```bash
 	wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_ubuntu.tar.gz
 	tar xf ipop-v16.01.0_ubuntu.tar.gz
 	```
-
+        
 ### CentOS
-
+        
 	```bash
 	wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_centos7.tar.gz
 	tar xf ipop-v16.01.0_centos7.tar.gz
 	```
-
+        
 ## Configuring IPOP-VPN
 
 Configure your controller according to the type of overlay VPN you want to run. See the [[Planning your network]] page for more information.
