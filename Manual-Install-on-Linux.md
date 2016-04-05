@@ -9,11 +9,12 @@ Download the appropriate IPOP-VPN package for your distribution, from the [downl
 	wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_ubuntu.tar.gz
 	tar xf ipop-v16.01.0_ubuntu.tar.gz
 	```
+
 ### CentOS
 
 	```bash
 	wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_centos7.tar.gz
-	tar xf ipop-v16.01.0_centos.tar.gz
+	tar xf ipop-v16.01.0_centos7.tar.gz
 	```
 
 ## Configuring IPOP-VPN
