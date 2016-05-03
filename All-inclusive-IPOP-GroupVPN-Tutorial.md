@@ -4,55 +4,33 @@ This tutorial guides you through the deployment of an IPOP GroupVPN virtual netw
 
 ## Usage
 
-#### Preparing physical nodes (using either remote or local virtual machine, tested on CloudLab and VirtualBox)
+#### Preparing your virtual machine
 
----
->The following steps are used for creating remote virtual machines on CloudLab
->
->If you are testing on a local machine, please make sure you can ssh to it from your host machine. 
+You will need a 64-bit Ubuntu 15.04 VM to run this tutorial. It has been tested on [this VMware image](http://www.osboxes.org/ubuntu/#ubuntu-15_04-vmware)
 
-##### Pre-defined profiles
+##### Getting your virtual machine ready
 
-Use any of the following pre-defined profiles:
+You will need to install a few packages:
 
-```
-IPOP_SCALE_TEST_1_VIVID
-IPOP_SCALE_TEST_2_VIVID
-IPOP_SCALE_TEST_5_VIVID
-```
-
-##### Create a profile
-
-Create a profile, with at least one node and each node containing the following properties:
-
-* Node Type ```raw-pc```
-
-* Hardware Type ```c220g2```
-
-* Disk Image ```Other...``` with URN ```urn:publicid:IDN+emulab.net+image+emulab-ops:UBUNTU15-04-64-STD```
-
-* Check the ```Publicly Routable IP``` option
-
-##### Create an experiment
-
-Note: ensure that the host's SSH keys are added to the CloudLab account.
-
-Instantiate this profile as to create an experiment.
-
->End of creating virtual machine on CloudLab
-
----
->The following are steps you may take to setup your local virtual machine
-
-##### Install the ssh service: 
     ```
+    sudo apt-get update
+    sudo apt-get install git
     sudo apt-get install ssh
+    sudo apt-get install python3-tk
     ```
-##### Enable the ssh from host to guest (virtual machine)
-Create a public&private key pair on the host machine: `ssh-keygen -t rsa`. Then copy it into the `~/.ssh/authorized_keys` (create one if not exists).
+
+##### Enable ssh from host to guest (virtual machine)
+Create a public/private key pair on the host machine: 
+
+    ```
+    ssh-keygen -t rsa    (enter a blank passphrase)
+    cd ~/.ssh
+    cp id_rsa.pub authorized_keys
+    chmod 600 authorized_keys
+    ```
 
 ##### Allow the nopasswd ssh
-Modify the `/etc/ssh/sshd_config` file to add/uncomment following lines: 
+Modify the `/etc/ssh/sshd_config` file to add/uncomment the following lines: 
 1. change `PasswordAuthentiation yes` -> `PasswordAuthentiation no`
 2. uncomment `# AuthorizedKeysFile    %h/.ssh/authorized_keys`
 
@@ -60,22 +38,32 @@ Modify the `/etc/sudoers.tmp` file to add/uncomment following lines:
 1. `sudo visudo` to open the file
 2. remove `Defaults requiretty` (removes restriction that all ssh sessions must require a tty instance)
 3. add `Defaults !authenticate`
-4. add `$USER ALL=(ALL) NOPASSWD: ALL` (user `$USER` has root privileges and does not need to login)
+4. add `osboxes ALL=(ALL) NOPASSWD: ALL` (user osboxes has root privileges and does not need to login)
 5. `sudo systemctl restart sshd` (restart ssh daemon)
 
->End of setting up virtual machine locally (VirtualBox)
 
----
-#### Using the automated test script
+#### Download the automated test script
+
+This tutorial uses scale-test, an automated test script that install and configures all software needed to run a test IPOP network of a few nodes.
+
+    ```
+    cd
+    git clone https://github.com/ssabogal/ipop-gvpn-scale-test.git
+    ```
 
 ##### Setup the configuration
-> If you are using only remote machines such as the CloudLab:
 
-Open the ```List View``` tab to view the connections. Copy the connections (of the form ```<username>@<hostname>```) into ```scale/scale.cfg``` as ```NODE```, ```SERVER```, or ```FORWARDER```. Also specify the ```SIZE``` (the number of IPOP instances)
+Now edit the scale.cfg file and configure it for your VM. 
 
-> If you are using only a local machine such as the VMware:
-
-Make sure you can ssh from your host machine to the local virtual machine. Then please copy the `username@ip` of the virtual machine (which can be reached from the host machine) into `scale/scale.cfg` as `NODE`,`SERVER`, and `FORWARDER`(optional for visualizer). Also specify the `SIZE` (the number of IPOP instances)
+    ```
+    cd ipop-gvpn-scale-test
+    vi scale/scale.cfg
+    
+    NODE      osboxes@IP1.IP2.IP3.IP4   - replace IP1.IP2.IP3.IP4 with your VM's eth0 address
+    SERVER    osboxes@IP1.IP2.IP3.IP4
+    FORWARDER osboxes@IP1.IP2.IP3.IP4
+    SIZE      20
+    ```
 
 ##### Run the bash script:
 
