@@ -13,7 +13,8 @@ wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v
 tar xf ipop-v16.01.0_centos7.tar.gz  
 ```  
 ## Configuring IPOP-VPN  
-Configure your controller according to the type of overlay VPN you want to run. See the [[Planning your network]] page for more information.  
+Configure your controller according to the type of overlay VPN you want to run. See the [[Planning your network]] page for more information.If you have not yet set up your XMPP account you can get some pointers on doing it from [[Installation of pidgin and creation of account on XMPP server at dukgo.com]]  page. You can either use any of the public XMPP servers or set up your own, if you are feeling adventurous.  
+
 ### Configure for GroupVPN:  
 Create a configuration file for GroupVPN  
 ```
