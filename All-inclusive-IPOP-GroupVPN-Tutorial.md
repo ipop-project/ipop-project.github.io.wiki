@@ -12,22 +12,18 @@ You will need a 64-bit Ubuntu 15.04 VM to run this tutorial. It has been tested 
 
 You will need to install a few packages:
 
-    ```
     sudo apt-get update
     sudo apt-get install git
     sudo apt-get install ssh
     sudo apt-get install python3-tk
-    ```
 
 ##### Enable ssh from host to guest (virtual machine)
 Create a public/private key pair on the host machine: 
 
-    ```
     ssh-keygen -t rsa    (enter a blank passphrase)
     cd ~/.ssh
     cp id_rsa.pub authorized_keys
     chmod 600 authorized_keys
-    ```
 
 ##### Allow the nopasswd ssh
 Modify the `/etc/ssh/sshd_config` file to add/uncomment the following lines: 
@@ -46,16 +42,13 @@ Modify the `/etc/sudoers.tmp` file to add/uncomment following lines:
 
 This tutorial uses scale-test, an automated test script that install and configures all software needed to run a test IPOP network of a few nodes.
 
-    ```
     cd
     git clone https://github.com/ssabogal/ipop-gvpn-scale-test.git
-    ```
 
 ##### Setup the configuration
 
 Now edit the scale.cfg file and configure it for your VM. 
 
-    ```
     cd ipop-gvpn-scale-test
     vi scale/scale.cfg
     
@@ -63,54 +56,33 @@ Now edit the scale.cfg file and configure it for your VM.
     SERVER    osboxes@IP1.IP2.IP3.IP4
     FORWARDER osboxes@IP1.IP2.IP3.IP4
     SIZE      20
-    ```
 
 ##### Run the bash script:
 
-`bash scale/scale.bash`
+    bash scale/scale.bash
 
 Enter the following commands:
 
-```
-download  # retrieves the latest release of IPOP
-accept    # enter 'yes' if prompted
-install	  # install all dependencies
-init	  # initialize all Linux Containers (LXC) in the virtual machine
-source	  # copy configuration files to all LXCs
-config <gvpn | svpn> [options]
-run all   # run the test
-```
 
-#### Configuration
+    download      # retrieves the latest release of IPOP
+    accept        # enter 'yes' if prompted
+    install	  # install all dependencies
+    init	  # initialize all Linux Containers (LXC) in the virtual machine
+    source	  # copy configuration files to all LXCs
+    config gvpn 2 3 8 10 60 30 180 60 128
 
-The ```config``` command supports user-configurable options for generating highly customized IPOP configurations.
+The ```config``` command above will configure the 20-node IPOP network with up to 2 successors, 3 chords, 8 on-demand links, and 10 in-bound links. Initializing links have a time-to-live of 60 seconds before they are trimmed; established links have a time-to-live of 30 seconds before they are trimmed; chords have a time-to-live of 180 seconds before they may be replaced; 
+on-demand links have a time-to-live of 60 seconds before they undergoes a threshold test; and, on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed. 
 
-+ For GroupVPN:
+Please refer to the IPOP white paper for more information on these parameters. The syntax for the config command in scale-test is:
 
-	```
 	config gvpn <num_successors> <num_chords> <num_on_demand> <num_inbound> <ttl_link_initial> <ttl_link_pulse> <ttl_chord> <ttl_on_demand> <threshold_on_demand>
-	```
 
-	+ Example: ```config gvpn 2 3 2 8 60 30 180 60 128``` defines a GroupVPN topology with the follow characteristics:
+#### Run IPOP
 
-		+ about 2 successors
-		+ up to 3 chords
-		+ up to 2 on-demand links
-		+ about 8 in-bound links
-		+ initializing links have a time-to-live of 60 seconds before they are trimmed
-		+ established links have a time-to-live of 30 seconds before they are trimmed
-		+ chords have a time-to-live of 180 seconds before they may be replaced
-		+ on-demand links have a time-to-live of 60 seconds before they undergoes a threshold test
-		+ on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed
+To run all 20 IPOP nodes in different containers, simply type the following command on the scale.bash prompt:
 
-+ For SocialVPN:
-
-	```
-	config svpn
-	```
-
-	+ Example: ```config svpn``` defines a SocialVPN topology.
-
+    run all
 
 #### Using the visualizer:
 
