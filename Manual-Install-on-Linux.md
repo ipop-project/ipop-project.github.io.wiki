@@ -1,110 +1,77 @@
-#Manually Installing IPOP-VPN
-
-### Acquire IPOP-VPN
-
+#Manually Installing IPOP-VPN  
+  
+### Get IPOP-VPN  
 Download the appropriate IPOP-VPN package for your distribution, from the [downloads repository](https://github.com/ipop-project/downloads/releases). The current version is 16.01.0.
-### Ubuntu
-        
-	```bash
-	wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_ubuntu.tar.gz
-	tar xf ipop-v16.01.0_ubuntu.tar.gz
-	```
-        
-### CentOS
-        
-	```bash
-	wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_centos7.tar.gz
-	tar xf ipop-v16.01.0_centos7.tar.gz
-	```
-        
-## Configuring IPOP-VPN
-
-Configure your controller according to the type of overlay VPN you want to run. See the [[Planning your network]] page for more information.
-
-### Configure for GroupVPN:
-1. Create a configuration file for GroupVPN
-
-	```bash
-	cp config/sample-gvpn-config.json config/gvpn-config.json
-	```
-
-2. Update `config/gvpn-config.json` according to your needs. The `ip4`, `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; GroupVPN currently supports static IPv4 address assignment and thus `ip4` should be different for each machine. See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for GroupVPN.
-
-	```bash
-	nano config/gvpn-config.json
-	```
-
-	```json
-	...
-	    "CFx": {
+### Ubuntu  
+```  
+wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_ubuntu.tar.gz  
+tar xf ipop-v16.01.0_ubuntu.tar.gz  
+```  
+### CentOS  
+```  
+wget https://github.com/ipop-project/Downloads/releases/download/v16.01.0/ipop-v16.01.0_centos7.tar.gz  
+tar xf ipop-v16.01.0_centos7.tar.gz  
+```  
+## Configuring IPOP-VPN  
+Configure your controller according to the type of overlay VPN you want to run. See the [[Planning your network]] page for more information.  
+### Configure for GroupVPN:  
+Create a configuration file for GroupVPN  
+```
+cp config/sample-gvpn-config.json config/gvpn-config.json  
+```  
+Update `config/gvpn-config.json` according to your needs. The `ip4`, `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; GroupVPN currently supports static IPv4 address assignment and thus `ip4` should be different for each machine. See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for GroupVPN.  
+```nano config/gvpn-config.json```
+```
+"CFx": {
 	        "xmpp_username": "username@dukgo.com",
 	        "xmpp_password": "password123",
 	        "xmpp_host": "dukgo.com",
-	```
-	```json
-	...
-	    "BaseTopologyManager": {
+```  
+```
+"BaseTopologyManager": {
 	         "ip4": "172.31.0.100",
-	```
-
-### Configure for SocialVPN:
-1. Create a configuration file for SocialVPN
-
-	```bash
-	cp config/sample-svpn-config.json config/svpn-config.json
-	```
-
-2. Update `config/svpn-config.json` according to your needs. The `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; SocialVPN currently **doesn't** support static IPv4 address assignment (the IPv4 address here will not be used for actual communication). Please assign every machine the same `ip4` address as a baseline (e.g 172.31.0.100 for everyone) so that a unique address based on this baseline will be assigned to the machine for actual communication. For example, everyone itself is 172.31.0.**100**, then its first peer will be 172.31.0.**101**; the second peer will be 172.31.0.**102**; so on so forth... 
-See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for SocialVPN.
-
-	```bash
-	nano config/svpn-config.json
-	```
-
-	```json
-	...
-	    "CFx": {
+```  
+### Configure for SocialVPN:  
+Create a configuration file for SocialVPN  
+```  
+cp config/sample-svpn-config.json config/svpn-config.json  
+```  
+Update `config/svpn-config.json` according to your needs. The `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; SocialVPN currently **doesn't** support static IPv4 address assignment (the IPv4 address here will not be used for actual communication). Please assign every machine the same `ip4` address as a baseline (e.g 172.31.0.100 for everyone) so that a unique address based on this baseline will be assigned to the machine for actual communication. For example, everyone itself is 172.31.0.**100**, then its first peer will be 172.31.0.**101**; the second peer will be 172.31.0.**102**; so on so forth... 
+See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for SocialVPN.  
+``` 
+nano config/svpn-config.json  
+```
+```  
+"CFx": {
 	        "xmpp_username": "username@dukgo.com",
 	        "xmpp_password": "password123",
-	        "xmpp_host": "dukgo.com",
-	```
+	        "xmpp_host": "dukgo.com",  
+```  
+## Running IPOP-VPN  
+Launch the ipop-tincan program  
+```
+sudo sh -c './ipop-tincan &> tin.log &'
+```
+Run the controller using the appropriate configuration (based on python2)  
+```  
+python -m controller.Controller -c config/gvpn-config.json &> ctl.log &  
+```  
+OR  
+```  
+python -m controller.Controller -c config/svpn-config.json &> ctl.log &  
+```  
+Check the network devices and IPv4 address for your device  
+```  
+ifconfig ipop  
+```  
+Check on the current status of your network using netcat  
+```  
+echo -e '\x02\x01{"m":"get_state"}' | netcat -q 1 -u 127.0.0.1 5800  
+```  
+Run IPOP-VPN on another machine -- you can use the same credentials -- and they will connect to each other.  
+##Terminate IPOP-VPN  
+```  
+sudo killall ipop-tincan  
+ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9 
+```
 
-## Running IPOP-VPN
-1.  Launch the ipop-tincan program
-
-	```bash
-	sudo sh -c './ipop-tincan &> tin.log &'
-	```
-
-2.  Run the controller using the appropriate configuration (based on python2)
-
-	```bash
-	python -m controller.Controller -c config/gvpn-config.json &> ctl.log &
-	```
-
-        or
-
-	```bash
-	python -m controller.Controller -c config/svpn-config.json &> ctl.log &
-	```
-
-3.  Check the network devices and IPv4 address for your device
-
-    ```bash
-    ifconfig ipop
-    ```
-
-4.  Check on the current status of your network using netcat
-
-    ```bash
-    echo -e '\x02\x01{"m":"get_state"}' | netcat -q 1 -u 127.0.0.1 5800
-    ```
-
-5. Run IPOP-VPN on another machine -- you can use the same credentials -- and they will connect to each other.
-
-##Terminate IPOP-VPN (Optional)
-
-        ```bash
-	sudo killall ipop-tincan
-	ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9
-        ```
