@@ -97,29 +97,32 @@ To run all 20 IPOP nodes in different containers, simply type the following comm
 
     run all
 
+#### Visualizing the IPOP topology
+
+The scale-test script also has a topology visualizer that shows which nodes are online/offline, and their links to other nodes. This will give you a peek into how IPOP nodes self-organize into a structured P2P overlay topology:
+
+In scale.bash, setup forwarding for the visualizer:
+
+    forward 44444
+    visualize 44444 gvpn
+
+
+When you see a structured P2P topology formed with all the 20 nodes, proceed to the next step
+
 #### Check IPOP nodes within containers
 
-There are 20 LXC containers running in your VM now, named node1 - node20. You can attach to the terminal of one of them; from a new terminal window:
+There are 20 LXC containers running in your VM now, named node0 - node19. You can attach to the terminal of one of them; from a new terminal window:
 
     sudo lxc-attach --name node2
 
 Check its IPOP virtual address:
 
-    ifconfig tapipop
+    ifconfig ipop
 
-Now ping other IPOP nodes, e.g. nodes 10 and 15. By default, in this tutorial, IPOP addresses are in the 172.31.0.xx address space, and the node number matches the last byte xx of the virtual IP address in the tap device
+Now ping other IPOP nodes, e.g. nodes 10 and 15. By default, in this tutorial, IPOP addresses are in the 172.31.0.xx address space, and the node number matches the last byte xx of the virtual IP address in the tap ipop device
 
     ping 172.31.0.10
     ping 172.31.0.15
-
-#### Visualizing the IPOP topology
-
-The scale-test script also has a topology visualizer that shows which nodes are online/offline, and their links to other nodes. This will give you a peek into how IPOP nodes self-organize into a structured P2P overlay topology:
-
-In scale.bash:
-
-    forward 44444
-    visualize 44444 gvpn
 
 #### Emulating faults, churn, and establishing on-demand links
 
