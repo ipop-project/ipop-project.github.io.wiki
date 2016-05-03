@@ -25,18 +25,20 @@ Create a public/private key pair on the host machine:
     cp id_rsa.pub authorized_keys
     chmod 600 authorized_keys
 
-##### Allow the nopasswd ssh
-Modify the `/etc/ssh/sshd_config` file to add/uncomment the following lines: 
-1. change `PasswordAuthentiation yes` -> `PasswordAuthentiation no`
-2. uncomment `# AuthorizedKeysFile    %h/.ssh/authorized_keys`
+##### Configure sudo and ssh
 
 Modify the `/etc/sudoers.tmp` file to add/uncomment following lines: 
-1. `sudo visudo` to open the file
-2. remove `Defaults requiretty` (removes restriction that all ssh sessions must require a tty instance)
-3. add `Defaults !authenticate`
-4. add `osboxes ALL=(ALL) NOPASSWD: ALL` (user osboxes has root privileges and does not need to login)
-5. `sudo systemctl restart sshd` (restart ssh daemon)
 
+    sudo visudo      (to open the file)
+    remove `Defaults requiretty` (if this line exists; removes restriction that all ssh sessions must require a tty instance)
+    add `Defaults !authenticate`
+    add `osboxes ALL=(ALL) NOPASSWD: ALL` (user osboxes has root privileges and does not need to login)
+
+Check that you can ssh and sudo locally to your VM - the following commands should work:
+
+    ssh osboxes@localhost
+    sudo ifconfig
+    exit
 
 #### Download the automated test script
 
@@ -95,6 +97,17 @@ forward <forwarder port>
 visualize <forwarder port> <gvpn | svpn>
 ```
 
+#### Misc
+
+If you are using a different Ubuntu 15.04 image and cannot ssh to your VM, you may need to perform the following extra steps:
+
+Modify the `/etc/ssh/sshd_config` file to add/uncomment the following lines: 
+
+    change `PasswordAuthentiation yes` -> `PasswordAuthentiation no`
+    uncomment `# AuthorizedKeysFile    %h/.ssh/authorized_keys`
+
+Then:
+    sudo systemctl restart sshd (restart ssh daemon)
 
 #### References
 
