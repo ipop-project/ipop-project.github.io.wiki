@@ -13,6 +13,8 @@ This project composes a set of scripts for automating the deployment and simulat
 
 [3] [Scale-Test concept](https://github.com/ipop-project/ipop-project.github.io/wiki/Testing-Your-Build) 
 
+[4] [More about scale-test](https://github.com/ipop-project/Release-Management/tree/master/Test/ipop-scale-test)
+
 ## Usage
 
 #### Preparing physical nodes (using either remote or local virtual machine, tested on CloudLab and VirtualBox)
@@ -145,11 +147,3 @@ In scale.bash:
 forward <forwarder port>
 visualize <forwarder port> <gvpn | svpn>
 ```
-
-### Other
-
-#### Using the Ubuntu 14.04 LTS
-
-By default, Scale-Test only supports Ubuntu 15.04. To use Ubuntu 14.04 LTS, modify ```scale/node/node.bash``` and set the variable ```NEW_TEST``` to ```false``` prior to deployment. The usage for Scale-Test is the same.
-
-A reference profile with one physical-node and 20 LXC-nodes is available: ```IPOP_SCALE_TEST_1_TRUSTY```
