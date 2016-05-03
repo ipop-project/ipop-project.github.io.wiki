@@ -121,7 +121,20 @@ In scale.bash:
     forward 44444
     visualize 44444 gvpn
 
-#### Misc
+#### Emulating faults, churn, and establishing on-demand links
+
+You can kill and run individual IPOP nodes, and check how the topology reacts:
+
+In scale.bash:
+
+    kill 3 5
+    (wait several seconds and check that the nodes are red and disconnected in the visualizer)
+    run 3 5
+    (wait several seconds and check that the nodes are green and reconnected in the visualizer)
+
+To establish an on-demand link, check two nodes in the visualizer that do not have a direct link to each other. lxc-attach to one of them, and ping the other. You should see an on-demand link appear in the visualizer after a few seconds.
+
+#### Miscellaneous hints
 
 If you are using a different Ubuntu 15.04 image and cannot ssh to your VM, you may need to perform the following extra steps:
 
