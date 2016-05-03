@@ -63,7 +63,7 @@ Now edit the scale.cfg file and configure it for your VM.
 
     bash scale/scale.bash
 
-Enter the following commands:
+scale.bash has its own command prompt. Enter the following commands (not the comments) to prepare your environment:
 
 
     download      # retrieves the latest release of IPOP
@@ -71,14 +71,19 @@ Enter the following commands:
     install	  # install all dependencies
     init	  # initialize all Linux Containers (LXC) in the virtual machine
     source	  # copy configuration files to all LXCs
+
+Now enter the following command to configure your IPOP network:
+
     config gvpn 2 3 8 10 60 30 180 60 128
 
-The ```config``` command above will configure the 20-node IPOP network with up to 2 successors, 3 chords, 8 on-demand links, and 10 in-bound links. Initializing links have a time-to-live of 60 seconds before they are trimmed; established links have a time-to-live of 30 seconds before they are trimmed; chords have a time-to-live of 180 seconds before they may be replaced; 
+The ```config``` command will configure the 20-node IPOP network with up to 2 successors, 3 chords, 8 on-demand links, and 10 in-bound links. Initializing links have a time-to-live of 60 seconds before they are trimmed; established links have a time-to-live of 30 seconds before they are trimmed; chords have a time-to-live of 180 seconds before they may be replaced; 
 on-demand links have a time-to-live of 60 seconds before they undergoes a threshold test; and, on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed. 
 
 Please refer to the IPOP white paper for more information on these parameters. The syntax for the config command in scale-test is:
 
-	config gvpn <num_successors> <num_chords> <num_on_demand> <num_inbound> <ttl_link_initial> <ttl_link_pulse> <ttl_chord> <ttl_on_demand> <threshold_on_demand>
+	config gvpn <num_successors> <num_chords> <num_on_demand> <num_inbound> 
+                    <ttl_link_initial> <ttl_link_pulse> <ttl_chord> <ttl_on_demand> 
+                    <threshold_on_demand>
 
 #### Run IPOP
 
@@ -88,14 +93,10 @@ To run all 20 IPOP nodes in different containers, simply type the following comm
 
 #### Using the visualizer:
 
-Note: the visualizer depends on TKinter, use ```pacman -S tk``` (in Archlinux) or ```apt-get install python3-tk``` (in Ubuntu/Debian).
-
 In scale.bash:
 
-```
-forward <forwarder port>
-visualize <forwarder port> <gvpn | svpn>
-```
+    forward <forwarder port>
+    visualize <forwarder port> gvpn
 
 #### Misc
 
