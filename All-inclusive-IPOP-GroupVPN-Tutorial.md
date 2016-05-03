@@ -27,12 +27,18 @@ Create a public/private key pair on the host machine:
 
 ##### Configure sudo and ssh
 
-Modify the `/etc/sudoers.tmp` file to add/uncomment following lines: 
+Modify the `/etc/sudoers.tmp`: 
 
     sudo visudo      (to open the file)
-    remove `Defaults requiretty` (if this line exists; removes restriction that all ssh sessions must require a tty instance)
-    add `Defaults !authenticate`
-    add `osboxes ALL=(ALL) NOPASSWD: ALL` (user osboxes has root privileges and does not need to login)
+
+Add the following lines (replace "osboxes" by the proper user name if you are using a different Ubuntu image)
+
+    Defaults !authenticate
+    osboxes ALL=(ALL) NOPASSWD: ALL
+
+Remove the following line (if it exists):
+
+    Defaults requiretty
 
 Check that you can ssh and sudo locally to your VM - the following commands should work:
 
@@ -63,7 +69,7 @@ Now edit the scale.cfg file and configure it for your VM.
 
     bash scale/scale.bash
 
-scale.bash has its own command prompt. Enter the following commands (not the comments) to prepare your environment:
+The scale.bash script has its own command prompt. Enter the following commands (not the comments) to prepare your environment (it may take a while for each command to complete)
 
 
     download      # retrieves the latest release of IPOP
@@ -87,16 +93,33 @@ Please refer to the IPOP white paper for more information on these parameters. T
 
 #### Run IPOP
 
-To run all 20 IPOP nodes in different containers, simply type the following command on the scale.bash prompt:
+To run all 20 IPOP nodes in different containers, simply type the following command in the scale.bash prompt:
 
     run all
 
-#### Using the visualizer:
+#### Check IPOP nodes within containers
+
+There are 20 LXC containers running in your VM now, named node1 - node20. You can attach to the terminal of one of them; from a new terminal window:
+
+    sudo lxc-attach --name node2
+
+Check its IPOP virtual address:
+
+    ifconfig tapipop
+
+Now ping other IPOP nodes, e.g. nodes 10 and 15. By default, in this tutorial, IPOP addresses are in the 172.31.0.xx address space, and the node number matches the last byte xx of the virtual IP address in the tap device
+
+    ping 172.31.0.10
+    ping 172.31.0.15
+
+#### Visualizing the IPOP topology
+
+The scale-test script also has a topology visualizer that shows which nodes are online/offline, and their links to other nodes. This will give you a peek into how IPOP nodes self-organize into a structured P2P overlay topology:
 
 In scale.bash:
 
-    forward <forwarder port>
-    visualize <forwarder port> gvpn
+    forward 44444
+    visualize 44444 gvpn
 
 #### Misc
 
