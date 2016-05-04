@@ -1,6 +1,6 @@
 ## Description
 
-This tutorial guides you through the deployment of an IPOP GroupVPN virtual network to provide you with a hands-on experience of the system's functionality and how to configure/run IPOP. It is pre-configured to work within a single Ubuntu 15.04 VMware/VirtualBox VM to make it easy for anyone to reproduce it on their own computers and test-drive IPOP for the first time. The tutorial deploys all services IPOP uses (XMPP, STU, TURN), as well as 20 IPOP nodes on 20 LXC containers within the VM. 
+This tutorial guides you through the deployment of an IPOP GroupVPN virtual network to provide you with a hands-on experience of the system's functionality and how to configure/run IPOP. It is pre-configured to work within a single Ubuntu 15.04 VMware/VirtualBox VM to make it easy for anyone to reproduce it on their own computers and test-drive IPOP for the first time. The tutorial deploys all services IPOP uses (XMPP, STUN, TURN), as well as 20 IPOP nodes on 20 LXC containers within the VM. 
 
 ## Usage
 
