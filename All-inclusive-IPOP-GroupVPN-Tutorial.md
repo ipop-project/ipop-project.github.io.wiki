@@ -10,7 +10,7 @@ You will need a 64-bit Ubuntu 15.04 VM to run this tutorial. It has been tested 
 
 ##### Getting your virtual machine ready
 
-You will need to install a few packages:
+You will need to install a few packages (note: if you use the osboxes image, the default root password is: osboxes.org )
 
     sudo apt-get update
     sudo apt-get install git
