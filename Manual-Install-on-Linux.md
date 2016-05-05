@@ -9,7 +9,7 @@ tar xf ipop-v16.01.1_ubuntu.tar.gz
 ```  
 ### CentOS  
 ```  
-wget https://github.com/ipop-project/Downloads/releases/download/v16.01.01/ipop-v16.01.01_centos7.tar.gz  
+wget https://github.com/ipop-project/Downloads/releases/download/v16.01.1/ipop-v16.01.1_centos7.tar.gz  
 tar xf ipop-v16.01.1_centos7.tar.gz  
 ```  
 ## Configuring IPOP-VPN  
