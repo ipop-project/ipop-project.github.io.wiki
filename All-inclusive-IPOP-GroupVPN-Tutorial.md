@@ -6,11 +6,11 @@ This tutorial guides you through the deployment of an IPOP GroupVPN virtual netw
 
 #### Preparing your virtual machine
 
-You will need a 64-bit Ubuntu 15.04 VM to run this tutorial. It has been tested on [this VMware image](http://www.osboxes.org/ubuntu/#ubuntu-15_04-vmware)
+You will need a 64-bit Ubuntu 15.04 VM to run this tutorial. It has been tested on [this osboxes.org VMware image](http://www.osboxes.org/ubuntu/#ubuntu-15_04-vmware)
 
 ##### Getting your virtual machine ready
 
-You will need to install a few packages (note: if you use the osboxes image, the default root password is: osboxes.org )
+You will need to install a few packages (note: if you use the osboxes.org VMware Ubuntu 15.04 image, the default root password is: osboxes.org )
 
     sudo apt-get update
     sudo apt-get install git
