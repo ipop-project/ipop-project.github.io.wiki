@@ -114,7 +114,7 @@ In the scale.bash command prompt, use the following two commands to start the gr
     visualize 44444 gvpn
 
 
-When you see a structured P2P topology formed with all the 20 nodes, proceed to the next step
+When you see a structured P2P topology formed with all the 20 nodes displayed as green circles, proceed to the next step
 
 #### Check IPOP nodes within containers
 
