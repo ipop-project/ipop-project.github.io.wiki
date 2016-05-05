@@ -57,17 +57,18 @@ This tutorial uses scale-test, an automated test script that install and configu
 
 Now edit the scale.cfg file and configure it for your VM. 
 
-*Notes*: replace IP1.IP2.IP3.IP4 with your VM's eth0 address, and make sure you configure v16.01.1
+*Note 1*: replace IP1.IP2.IP3.IP4 with your VM's eth0 address
+*Note 2*: make sure you configure v16.01.1
 
     cd ipop-gvpn-scale-test
     vi scale/scale.cfg
     
-    NODE      osboxes@IP1.IP2.IP3.IP4   - 
+    NODE      osboxes@IP1.IP2.IP3.IP4   # your eth0 IP address here
     SERVER    osboxes@IP1.IP2.IP3.IP4
     FORWARDER osboxes@IP1.IP2.IP3.IP4
     SIZE      20
 
-    CONTROLLER v16.01.1
+    CONTROLLER v16.01.1   # make sure you have this version
     TINCAN     v16.01.1
 
 ##### Run the bash script:
