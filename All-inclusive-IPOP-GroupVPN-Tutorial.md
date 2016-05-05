@@ -108,7 +108,7 @@ To run all 20 IPOP nodes in different containers, simply type the following comm
 
 The scale-test script also has a topology visualizer that shows which nodes are online/offline, and their links to other nodes. This will give you a peek into how IPOP nodes self-organize into a structured P2P overlay topology:
 
-In scale.bash, setup forwarding for the visualizer:
+In the scale.bash command prompt, use the following two commands to start the graphic visualizer (it will show in a separate window):
 
     forward 44444
     visualize 44444 gvpn
