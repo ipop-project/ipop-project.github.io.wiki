@@ -135,14 +135,19 @@ Now ping other IPOP nodes, e.g. nodes 10 and 15. By default, in this tutorial, I
 
 You can kill and run individual IPOP nodes, and check how the topology reacts:
 
-In scale.bash:
+Open another terminal, and run scale.bash:
 
+    bash scale/scale.bash
     kill 3 5
-    (wait several seconds and check that the nodes are red and disconnected in the visualizer)
+    (wait several seconds, and check that the nodes are red and disconnected in the visualizer)
     run 3 5
-    (wait several seconds and check that the nodes are green and reconnected in the visualizer)
+    (wait several seconds, and check that the nodes are green and reconnected in the visualizer)
 
-To establish an on-demand link, check two nodes in the visualizer that do not have a direct link to each other. lxc-attach to one of them, and ping the other. You should see an on-demand link appear in the visualizer after a few seconds.
+To establish an on-demand link, check two nodes in the visualizer that do not have a direct link to each other. lxc-attach to one of them, and ping the other. You should see an on-demand link appear in the visualizer after a few seconds. The following color coding is used for links in the visualizer:
+
+1. Yellow: successor link
+2. White: Chord link
+3. Orange: on-demand link
 
 #### Miscellaneous hints
 
