@@ -1,16 +1,16 @@
 #Manually Installing IPOP-VPN  
   
 ### Get IPOP-VPN  
-Download the appropriate IPOP-VPN package for your distribution, from the [downloads repository](https://github.com/ipop-project/downloads/releases). The current version is 16.01.01.
+Download the appropriate IPOP-VPN package for your distribution, from the [downloads repository](https://github.com/ipop-project/downloads/releases). The current version is 16.01.1.
 ### Ubuntu  
 ```  
-wget https://github.com/ipop-project/Downloads/releases/download/v16.01.01/ipop-v16.01.01_ubuntu.tar.gz  
-tar xf ipop-v16.01.01_ubuntu.tar.gz  
+wget https://github.com/ipop-project/Downloads/releases/download/v16.01.1/ipop-v16.01.1_ubuntu.tar.gz  
+tar xf ipop-v16.01.1_ubuntu.tar.gz  
 ```  
 ### CentOS  
 ```  
 wget https://github.com/ipop-project/Downloads/releases/download/v16.01.01/ipop-v16.01.01_centos7.tar.gz  
-tar xf ipop-v16.01.01_centos7.tar.gz  
+tar xf ipop-v16.01.1_centos7.tar.gz  
 ```  
 ## Configuring IPOP-VPN  
 Configure your controller according to the type of overlay VPN you want to run. See the [[Planning your network]] page for more information.If you have not yet set up your XMPP account you can get some pointers on doing it from [[Installation of pidgin  and creation of account on XMPP server at dukgo.com]]  page. You can either use any of the public XMPP servers or If you are feeling adventurous you can set up your own [[Deploying XMPP STUN TURN Services]]  
