@@ -58,6 +58,7 @@ This tutorial uses scale-test, an automated test script that install and configu
 Now edit the scale.cfg file and configure it for your VM. 
 
 *Note 1*: replace IP1.IP2.IP3.IP4 with your VM's eth0 address
+
 *Note 2*: make sure you configure v16.01.1
 
     cd ipop-gvpn-scale-test
