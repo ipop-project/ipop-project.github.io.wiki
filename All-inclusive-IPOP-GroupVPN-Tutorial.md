@@ -150,6 +150,19 @@ To establish an on-demand link, check two nodes in the visualizer that do not ha
 2. White: Chord link
 3. Orange: on-demand link
 
+#### Reconfiguring an all-to-all topology 
+
+Let's stop IPOP on all nodes, reconfigure the overlay, and restart with an all-to-all mesh topology:
+
+Open another terminal, and run scale.bash:
+
+    bash scale/scale.bash
+    kill all
+    config gvpn 20 20 20 20 60 30 180 60 128
+    run all
+
+Wait until the visualizer stabilizes to show all the links in the new topology
+
 #### Miscellaneous hints
 
 If you are using a different Ubuntu 15.04 image and cannot ssh to your VM, you may need to perform the following extra steps:
