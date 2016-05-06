@@ -124,14 +124,14 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
 ```
 A network of users with this configuration creates a structured peer-to-peer topology with the following properties:
 
-* about 2 successors (can temporarily be up to two times more)
-* up to 3 chords
-* up to 2 on-demand links
-* about 8 in-bound links (can temporarily be up to 
+* about 8 successors (can temporarily be up to two times more)
+* up to 8 chords
+* up to 20 on-demand links
+* about 40 in-bound links (max number of links can be up to 76 = 8+8+20+40) 
 * initializing links have a time-to-live of 60 seconds before they are trimmed
 * established links have a time-to-live of 30 seconds before they are trimmed
 * chords have a time-to-live of 180 seconds before they may be replaced
-* on-demand links have a time-to-live of 60 seconds before they undergoes a threshold test
+* on-demand links have a time-to-live of 6000 seconds before they undergoes a threshold test
 * on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed
 
 
