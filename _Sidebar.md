@@ -1,8 +1,11 @@
 * **Deploying IPOP-VPN**  
-  * [[GroupVPN Tutorial|All inclusive IPOP GroupVPN Tutorial]]
   * [[Installation]]
   * [[Configuration]]
   * [[Deploying XMPP STUN TURN Services]]
+
+* **Tutorials**
+  * [[GroupVPN Tutorial|All inclusive IPOP GroupVPN Tutorial]]
+  * [[Running IPOP with Dukgo account|Manual Install on Linux]]
 
 * **Contributing to the IPOP Project**  
   * [[How to Contribute]]
