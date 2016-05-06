@@ -20,7 +20,7 @@ Create a configuration file for GroupVPN
 ```
 cp config/sample-gvpn-config.json config/gvpn-config.json  
 ```  
-Update `config/gvpn-config.json` according to your needs. The `ip4`, `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; GroupVPN currently supports static IPv4 address assignment and thus `ip4` should be different for each machine. See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for GroupVPN.  
+Update `config/gvpn-config.json` according to your needs. The `ip4`, `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; GroupVPN currently supports static IPv4 address assignment and thus `ip4` should be different for each machine. See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Configuration) for more information about the configuration options available for GroupVPN.  
 ```nano config/gvpn-config.json```
 ```
 "CFx": {
@@ -38,7 +38,7 @@ Create a configuration file for SocialVPN
 cp config/sample-svpn-config.json config/svpn-config.json  
 ```  
 Update `config/svpn-config.json` according to your needs. The `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; SocialVPN currently **doesn't** support static IPv4 address assignment (the IPv4 address here will not be used for actual communication). Please assign every machine the same `ip4` address as a baseline (e.g 172.31.0.100 for everyone) so that a unique address based on this baseline will be assigned to the machine for actual communication. For example, everyone itself is 172.31.0.**100**, then its first peer will be 172.31.0.**101**; the second peer will be 172.31.0.**102**; so on so forth... 
-See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for SocialVPN.  
+See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Configuration) for more information about the configuration options available for SocialVPN.  
 ``` 
 nano config/svpn-config.json  
 ```
