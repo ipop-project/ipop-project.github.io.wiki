@@ -93,7 +93,7 @@ The ```config``` command will configure the 20-node IPOP network with up to 2 su
 
 The remaining configuration deals with policy/trimming time-outs. Initializing links have a time-to-live of 60 seconds before they are trimmed; established links have a time-to-live of 30 seconds before they are trimmed; chords have a time-to-live of 180 seconds before they may be replaced; on-demand links have a time-to-live of 60 seconds before they undergoes a threshold test; and, on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed. 
 
-Please refer to the IPOP white paper for more information on these parameters. The syntax for the config command in scale-test is:
+Note that these values are used as an example to illustrate the workings of IPOP for this tutorial - in a real deployment, you will want to customize these based on your target application/environment. Please refer to the IPOP white paper for more information on these parameters. The syntax for the config command in scale-test is:
 
 	config gvpn <num_successors> <num_chords> <num_on_demand> <num_inbound> 
                     <ttl_link_initial> <ttl_link_pulse> <ttl_chord> <ttl_on_demand> 
