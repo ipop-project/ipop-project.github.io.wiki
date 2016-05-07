@@ -26,7 +26,7 @@ __Figure 1.__ IPOP scale-test architecture
 
 ### Example
 
-To improve dependability of IPOP GroupVPN, a recovery mechanism is implemented to restore the structured peer-to-peer topology after it has been partitioned. Using the test suite, we are able to test the correctness of these feature, as shown in __Figure 2__. In (*a*), the network topology is well formed. In (*b*), four IPOP instances are stopped to simulate the partitioning of the network into two halves. In (*c*), after some time, the two network partitions have reunited and will eventually restore the network topology.
+To improve the dependability of IPOP GroupVPN, a recovery mechanism is implemented to restore the structured peer-to-peer topology after the network has been partitioned. Using the test suite, we are able to test the correctness of this mechanism, as shown in __Figure 2__. In (*a*), the network topology is well formed. In (*b*), four IPOP instances are stopped to simulate the partitioning of the network into two halves. In (*c*), after some time, the two network partitions have reunited and will eventually restore the network topology.
 
 ![](https://github.com/ipop-project/ipop-project.github.io/blob/master/wiki-images/ipop-topology-recovery.png)
 
