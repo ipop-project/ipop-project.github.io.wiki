@@ -30,4 +30,4 @@ To improve the dependability of IPOP GroupVPN, a recovery mechanism is implement
 
 ![](https://github.com/ipop-project/ipop-project.github.io/blob/master/wiki-images/ipop-topology-recovery.png)
 
-__Figure 2.__ Simulation the IPOP GroupVPN topology recovery
+__Figure 2.__ Simulation of the IPOP GroupVPN recovery mechanism
