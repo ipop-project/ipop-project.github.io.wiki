@@ -90,11 +90,13 @@ Next we need to configure the controller, setting up the xmpp credentias, IPv4 a
   }
 }
 ```   
-Next start the controller.  
+Next start the controller.   
+ 
 ```bash  
 python -m controller.Controller -c config/gvpn-config.json &> ctl.log &
 ```   
-Now the outer interface should have the IP and range assigned to it.  
+Now the outer interface should have the IP and range assigned to it. 
+  
 ```bash
 tunnel-tap Link encap:Ethernet  HWaddr 42:c0:41:21:31:b3  
           inet addr:192.168.1.100  Bcast:192.168.255.255  Mask:255.255.0.0
@@ -182,7 +184,7 @@ Next we are going to start the controller, To force InnerIPoP to use the tap int
 }
 ```   
 Start the controller-  
-``bash
+```bash
 python -m controller.Controller -c config/gvpn-config.json &> ctl.log &
 ```   
 Both the interfaces should be up and configured--
