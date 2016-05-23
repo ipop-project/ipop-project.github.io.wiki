@@ -276,7 +276,24 @@ Now attach the bridged interface to InnerIPoP tap interface
 sudo brctl addif lxcbr0 ipop
 ``` 
 
-Repeat the same procedure , with corresponding IPv4 addresses on the peer machine. If everything worked fine the bridged instances should be able to connect to each other successfully.
+Repeat the same procedure , with corresponding IPv4 addresses on the peer machine. If everything worked fine the bridged instances should be able to connect to each other successfully. As pointed out before now you can choose a IPSec framework of your choice to enforce IPSec policies on IPv4 addresses of the OuterIPoP interfaces, static outer IPv4 addresses makes the process of making configurations for IPSec much more convenient and hassle free. To verify if traffic is being encapsulated try to capture the traffic on OuterIPoP interface while sending traffic between the containers/bridged nodes on either sides, you would see something like below--  
+```bash
+sudo tcpdump -i tunnel-tap
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on looptap, link-type EN10MB (Ethernet), capture size 65535 bytes
+15:31:33.873408 IP 192.168.1.101 > 192.168.1.100: ESP(spi=0x0d54f597,seq=0x1a3a), length 156
+15:31:33.953127 IP 192.168.1.100 > 192.168.1.101: ESP(spi=0x0bc67d72,seq=0x1a44), length 108
+15:31:33.978360 IP 192.168.1.100 > 192.168.1.101: ESP(spi=0x0bc67d72,seq=0x1a45), length 156
+15:31:33.978527 IP 192.168.1.101 > 192.168.1.100: ESP(spi=0x0d54f597,seq=0x1a3b), length 108
+15:31:34.354032 IP 192.168.1.101 > 192.168.1.100: ESP(spi=0x0d54f597,seq=0x1a3c), length 156
+15:31:34.434340 IP 192.168.1.100 > 192.168.1.101: ESP(spi=0x0bc67d72,seq=0x1a46), length 108
+15:31:34.459079 IP 192.168.1.100 > 192.168.1.101: ESP(spi=0x0bc67d72,seq=0x1a47), length 156
+15:31:34.459236 IP 192.168.1.101 > 192.168.1.100: ESP(spi=0x0d54f597,seq=0x1a3d), length 108
+15:31:34.508294 IP 192.168.1.100 > 192.168.1.101: ESP(spi=0x0bc67d72,seq=0x1a48), length 100
+15:31:34.508376 IP 192.168.1.101 > 192.168.1.100: ESP(spi=0x0d54f597,seq=0x1a3e), length 100
+15:31:34.833661 IP 192.168.1.101 > 192.168.1.100: ESP(spi=0x0d54f597,seq=0x1a3f), length 156
+```  
+Here 192.168.1.101 and 192.168.1.100 are the IPv4 addresses of outer IPoP network.
 
 
 
