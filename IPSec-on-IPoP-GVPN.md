@@ -112,6 +112,10 @@ sudo /etc/init.d/racoon start
 To check current security associations.  
 ```bash
  setkey -DP
+```  
+In case you made a mistake while setting up configuration, you can purge the policies by using  
+```bash
+echo "spdflush; flush;" | sudo setkey -c
 ```    
  The below IPsec logs depict successful set up of IPsec
 ```bash
