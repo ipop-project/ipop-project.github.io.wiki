@@ -293,7 +293,9 @@ listening on looptap, link-type EN10MB (Ethernet), capture size 65535 bytes
 15:31:34.508376 IP 192.168.1.101 > 192.168.1.100: ESP(spi=0x0d54f597,seq=0x1a3e), length 100
 15:31:34.833661 IP 192.168.1.101 > 192.168.1.100: ESP(spi=0x0d54f597,seq=0x1a3f), length 156
 ```  
-Here 192.168.1.101 and 192.168.1.100 are the IPv4 addresses of outer IPoP network.
+Here 192.168.1.101 and 192.168.1.100 are the IPv4 addresses of outer IPoP network.  
+The page below shows the procedure to configure IPSec using Racoon in recursive IPoP environment.  
+[IPSec on IPoP GVPN](https://github.com/ipop-project/ipop-project.github.io/wiki/IPSec-on-IPoP-GVPN)
 
 
 
