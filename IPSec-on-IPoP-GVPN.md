@@ -1,6 +1,7 @@
 # Introduction  
 
-This article describes how to deploy IPsec/Racoon on an LXC-Ubuntu/OpenWRT+IPOP device operating in L2-IPOP switch-mode. With IPoP running in recursive mode it is now possible to create certificates, and configure racoon with the OuterIPoP endpoints.   
+This article describes how to deploy IPsec/Racoon on an LXC-Ubuntu/OpenWRT+IPOP device operating in L2-IPOP switch-mode. With IPoP running in recursive mode it is now possible to create certificates, and configure racoon with the OuterIPoP endpoints.The below link demonstrates how to setup IPoP in recursive mode.  
+[IPoP in recursive mode](https://github.com/ipop-project/ipop-project.github.io/wiki/Running-IPoP-in-recursive-mode)   
 
   
 ## Installation and Configuration 
