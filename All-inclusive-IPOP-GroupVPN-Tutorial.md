@@ -173,6 +173,7 @@ You can kill and run individual IPOP nodes, and check how the topology reacts:
 Open another terminal, and run scale.bash:
 
     bash scale/scale.bash
+    accept
     kill 3 5
     (wait several seconds, and check that the nodes are red and disconnected in the visualizer)
     run 3 5
@@ -190,7 +191,8 @@ Let's stop IPOP on all nodes, reconfigure the overlay, and restart with an all-t
 
 Open another terminal, and run scale.bash:
 
-    bash scale/scale.bash
+    bash scale/scale.bash  
+    accept
     kill all
     config gvpn 20 20 20 20 60 30 180 60 128
     run all
