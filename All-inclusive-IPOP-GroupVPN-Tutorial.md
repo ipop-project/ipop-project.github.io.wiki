@@ -14,20 +14,54 @@ You will need to install a few packages (note: if you use the osboxes.org VMware
 
     sudo apt-get update
     sudo apt-get install git
-    sudo apt-get install ssh
-    sudo apt-get install python3-tk
+    sudo apt-get install openssh-server 
+    sudo apt-get install python3-tk  
+  
+Now, you have to enable ssh on GuestVM, to do this follow the below steps  
+  
+`sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.factory-defaults`  
+`sudo chmod a-w /etc/ssh/sshd_config.factory-defaults`  
+   
+If using Ubuntu 14.04  
+    `sudo restart ssh`  
+If using Ubuntu15.04 or higher  
+   `sudo systemctl restart ssh`  
+Logout and Login to the guest, find out the address on which guest is running-  
+```bash
+osboxes@osboxes:~$ ifconfig -a
+eth0      Link encap:Ethernet  HWaddr 00:0c:29:a9:31:84  
+          inet addr:172.16.215.129  Bcast:172.16.215.255  Mask:255.255.255.0
+          inet6 addr: fe80::20c:29ff:fea9:3184/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:29546 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:13160 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:43722537 (43.7 MB)  TX bytes:835758 (835.7 KB)
 
-##### Enable ssh from host to guest (virtual machine)
-Create a public/private key pair on the host machine: 
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:485 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:485 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:55516 (55.5 KB)  TX bytes:55516 (55.5 KB)
+```  
+Now you should be able to ssh normally to the Guest from Host with the password of your Guest.  
+```bash  
+ssh osboxes@172.16.215.129
+```  
+ 
+##### Enable Public-key based ssh from host to guest (virtual machine)
+Create a public/private key pair on the host machine and load it to Guest: 
 
     ssh-keygen -t rsa    (enter a blank passphrase)
-    cd ~/.ssh
-    cp id_rsa.pub authorized_keys
-    chmod 600 authorized_keys
+    cat ~/.ssh/id_rsa.pub | ssh osboxes@172.16.215.129 "mkdir -p ~/.ssh && cat >>  ~/.ssh/authorized_keys"  
+Now you should be able to ssh into the guest from host without needing to enter the password, also on your first ssh attempt, your OS will add "172.16.215.129" to list of known hosts.
 
-##### Configure sudo and ssh
+##### Configure sudo on the Guest
 
-Modify the `/etc/sudoers.tmp`: 
+On the Guest modify the `/etc/sudoers.tmp`: 
 
     sudo visudo      (to open the file)
 
@@ -40,13 +74,13 @@ Remove the following line (if it exists):
 
     Defaults requiretty
 
-Check that you can ssh and sudo locally to your VM - the following commands should work:
+Check that you can ssh and sudo locally to your VM - the following commands should work,type them in the guest:
 
     ssh osboxes@localhost
     sudo ifconfig
     exit
 
-#### Download the automated test script
+#### Download the automated test script on Host
 
 This tutorial uses scale-test, an automated test script that install and configures all software needed to run a test IPOP network of a few nodes.
 
