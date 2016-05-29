@@ -121,7 +121,7 @@ The scale.bash script has its own command prompt. Enter the following commands (
 
 Now enter the following command to configure your IPOP network:
 
-    config gvpn 2 3 8 10 60 30 180 60 128
+    config gvpn 2 3 8 10 360 30 180 60 128
 
 The ```config``` command will configure the 20-node IPOP network with up to 2 successors, 3 chords, 8 on-demand links, and 10 in-bound links. With this configuration, each node is expected to have at least 5 links (2+3), will initiate on-demand links based on virtual IP traffic to up to 8 other nodes, and will have a maximum of 23 (2+3+8+10) links. 
 
@@ -192,7 +192,7 @@ Open another terminal, and run scale.bash:
 
     bash scale/scale.bash  
     kill all
-    config gvpn 20 20 20 20 60 30 180 60 128
+    config gvpn 20 20 20 20 360 30 180 60 128
     run all
 
 Wait until the visualizer stabilizes to show all the links in the new topology
