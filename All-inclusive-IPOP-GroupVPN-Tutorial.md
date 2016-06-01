@@ -103,7 +103,7 @@ Now edit the scale.cfg file and configure it for your VM.
     FORWARDER osboxes@IP1.IP2.IP3.IP4
     SIZE      20
 
-    CONTROLLER v16.01.01   # make sure you have this string
+    CONTROLLER v16.01.1   # make sure you have this string
     TINCAN     v16.01.1
 
 ##### Run the bash script:
