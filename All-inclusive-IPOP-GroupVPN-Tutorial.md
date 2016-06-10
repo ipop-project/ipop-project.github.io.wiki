@@ -121,11 +121,11 @@ The scale.bash script has its own command prompt. Enter the following commands (
 
 Now enter the following command to configure your IPOP network:
 
-    config gvpn 2 3 8 10 360 30 180 60 128
+    config gvpn 2 3 8 20 120 180 180 60 128
 
 The ```config``` command will configure the 20-node IPOP network with up to 2 successors, 3 chords, 8 on-demand links, and 10 in-bound links. With this configuration, each node is expected to have at least 5 links (2+3), will initiate on-demand links based on virtual IP traffic to up to 8 other nodes, and will have a maximum of 23 (2+3+8+10) links. 
 
-The remaining configuration deals with policy/trimming time-outs. Initializing links have a time-to-live of 60 seconds before they are trimmed; established links have a time-to-live of 30 seconds before they are trimmed; chords have a time-to-live of 180 seconds before they may be replaced; on-demand links have a time-to-live of 60 seconds before they undergoes a threshold test; and, on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed. 
+The remaining configuration deals with policy/trimming time-outs. Initializing links have a time-to-live of 120 seconds before they are trimmed; established links have a time-to-live of 180 seconds before they are trimmed; chords have a time-to-live of 180 seconds before they may be replaced; on-demand links have a time-to-live of 60 seconds before they undergoes a threshold test; and, on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed. 
 
 Note that these values are used as an example to illustrate the workings of IPOP for this tutorial - in a real deployment, you will want to customize these based on your target application/environment. Please refer to the IPOP white paper for more information on these parameters. The syntax for the config command in scale-test is:
 
@@ -192,7 +192,7 @@ Open another terminal, and run scale.bash:
 
     bash scale/scale.bash  
     kill all
-    config gvpn 20 20 20 20 360 30 180 60 128
+    config gvpn 20 20 20 20 120 180 180 60 128 
     run all
 
 Wait until the visualizer stabilizes to show all the links in the new topology
