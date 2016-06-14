@@ -4,9 +4,9 @@ Note that IP and MAC address should be carefully assigned to avoid address confl
 
 # Testing Tutorial of Switchmode with LXC
 
-The configuration of IPOP in switchmode is to a large extent the same - the main difference is that IPOP's tap device should be bound to a bridge on the L2 segments that you plan to inter-connect.
+The configuration of IPOP in switchmode is to a large extent the same - [you can follow this tutorial as a starting point](https://github.com/ipop-project/ipop-project.github.io/wiki/Manual-Install-on-Linux) and run two IPOP nodes on two VMs. The main difference is that IPOP's tap device should be bound to a bridge on the L2 segments that you plan to inter-connect.
 
-To test IPOP with switchmode test, we recommend following the example below using LXC containers with ubuntu 14.04 - this is the easiest way to run containers in VM. But, since switchmode works with Linux bridge, it works with any other cloud solutions such as openstack, ec2. 
+To test IPOP with switchmode test, we recommend following the example below using LXC containers with ubuntu 14.04 or 15.04 - this is the easiest way to run containers in VM. But, since switchmode works with Linux bridge, it works with any other cloud solutions such as openstack, ec2. 
 
 First, bring up a Ubuntu VM and install LXC in it:
 
@@ -58,7 +58,13 @@ sudo service lxc-net restart
 ```
 If the lxcbr0 address does not update, reboot your machine. 
 
-After tincan connection established, you can ping from 10.0.3.5 to ping 10.0.3.7.  
+Make sure you run LXC containers on both VMs, and change their MTUs to 1280:
+```
+sudo lxc-attach --name c1
+ifconfig eth0 mtu 1280
+```
+
+Check the IP addresses assigned to the eth0 interfaces of both containers (e.g. 10.0.3.5 and 10.0.3.7 in the diagram). After the IPOP tincan connection is established, you should be able to ping from 10.0.3.5 to ping 10.0.3.7.  
 
 # Stand alone Switchmode 
 
