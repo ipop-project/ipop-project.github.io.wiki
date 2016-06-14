@@ -6,6 +6,7 @@
 * **Tutorials**
   * [[GroupVPN Tutorial|All inclusive IPOP GroupVPN Tutorial]]
   * [[Running IPOP with Dukgo account|Manual Install on Linux]]
+  * [[Running IPOP in Switchmode|Switchmode with LXC]]
 
 * **Contributing to the IPOP Project**  
   * [[How to Contribute]]
