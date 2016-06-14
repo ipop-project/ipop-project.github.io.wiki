@@ -17,7 +17,7 @@ You will need to install a few packages (note: if you use the osboxes.org VMware
     sudo apt-get install openssh-server 
     sudo apt-get install python3-tk  
   
-Now, you have to enable ssh on GuestVM, to do this follow the below steps  
+Now, you have to enable ssh on the VM. To do this, follow the below steps  
   
 `sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.factory-defaults`  
 `sudo chmod a-w /etc/ssh/sshd_config.factory-defaults`  
@@ -52,16 +52,17 @@ Now you should be able to ssh normally to the Guest from Host with the password 
 ssh osboxes@172.16.215.129
 ```  
  
-##### Enable Public-key based ssh from host to guest (virtual machine)
-Create a public/private key pair on the host machine and load it to Guest: 
+##### Enable Public-key based ssh 
+Create a public/private key pair and place it on the proper directory. 
 
     ssh-keygen -t rsa    (enter a blank passphrase)
     cat ~/.ssh/id_rsa.pub | ssh osboxes@172.16.215.129 "mkdir -p ~/.ssh && cat >>  ~/.ssh/authorized_keys"  
-Now you should be able to ssh into the guest from host without needing to enter the password, also on your first ssh attempt, your OS will add "172.16.215.129" to list of known hosts.
 
-##### Configure sudo on the Guest
+Now you should be able to ssh into the guest VM without needing to enter the password. Also, on your first ssh attempt, your OS will add "172.16.215.129" to list of known hosts.
 
-On the Guest modify the `/etc/sudoers.tmp`: 
+##### Configure sudo on the VM
+
+On the VM modify the `/etc/sudoers.tmp`: 
 
     sudo visudo      (to open the file)
 
