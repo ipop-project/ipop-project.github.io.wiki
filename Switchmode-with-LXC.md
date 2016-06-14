@@ -2,9 +2,11 @@ In switchmode, IPOP supports handling of layer-2 (L2) Ethernet frames. In this m
 Note that IP and MAC address should be carefully assigned to avoid address conflicts.
 
 
-# Testing Tutorial of Switchmode with LXC
+# IPOP Switchmode Tutorial
 
-The configuration of IPOP in switchmode is to a large extent the same - [you can follow this tutorial as a starting point](https://github.com/ipop-project/ipop-project.github.io/wiki/Manual-Install-on-Linux) and run two IPOP nodes on two VMs. The main difference is that IPOP's tap device should be bound to a bridge on the L2 segments that you plan to inter-connect.
+The configuration of IPOP in L2/switchmode is to a large extent the same as the default L3 IPOP setup - so first, make sure you are able to run two IPOP nodes and ping each other in the default L3 configuration before trying out switchmode. [You can follow this tutorial as a starting point](https://github.com/ipop-project/ipop-project.github.io/wiki/Manual-Install-on-Linux), run two IPOP nodes on two VMs, and make sure they get connected. 
+
+The main difference is that IPOP's configuration needs to enable switchmode, and the tap device should be bound to a bridge on the L2 segments that you plan to inter-connect.
 
 To test IPOP with switchmode test, we recommend following the example below using LXC containers with ubuntu 14.04 or 15.04 - this is the easiest way to run containers in VM. But, since switchmode works with Linux bridge, it works with any other cloud solutions such as openstack, ec2. 
 
