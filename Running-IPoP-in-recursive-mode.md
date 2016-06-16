@@ -32,7 +32,7 @@ Next we need to configure the controller, setting up the xmpp credentias, IPv4 a
     "tincan_logging": 2,
     "vpn_type": "GroupVPN",
     "ip4_mask": 16,
-    "network_ignore_list":["ipop"],
+    "network_ignore_list":["ipop", "lxcbr0"],
     "contr_port": 5801
   },
   "Logger": {
