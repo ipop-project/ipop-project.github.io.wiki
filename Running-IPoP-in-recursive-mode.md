@@ -114,7 +114,11 @@ Please note OuterIPoP has to be started before InnerIPoP, Start tincan for Inner
 sudo sh -c './ipop-tincan ipop 5805 1> out.log 2> err.log &'
 ```  
 tap interface name "ipop" is created and tincan listens on UDP port 5805.  
-Next we are going to start the controller, To force InnerIPoP to use the tap interface set up by OuterIPoP as the only gateway we need to put all other gateway interfaces like eth0 etc in the Network_Ignore_List. Also note that if switch-mode is being used the IPv4 address/range for this interface has to match with that of the bridged network. In this example we are using switchmode in LXC setup. Below is the config file for gvpn, make sure that svpn_port and contr_port do not conflict with OuterIPoP or any other applications.--  
+Next we are going to start the controller, To force InnerIPoP to use the tap interface set up by OuterIPoP as the only gateway we need to put all other gateway interfaces like eth0 etc in the Network_Ignore_List. Also note that if switch-mode is being used the IPv4 address/range for this interface has to match with that of the bridged network. In this example we are using switchmode in LXC setup. 
+
+Note that the lxcbr0 and eth0 interfaces are ignored, and that the address given to the STUN service is simply pointing to a dummy endpoint in the tunnel-tap address space - there does not need to be any STUN server running, this configuration entry is just to ensure that InnerIPOP nodes only advertise endpoints in the tunnel-tap address space to peers. Since these address are not NATed, there is no need for a STUN service.
+
+Below is the configuration file for gvpn. Make sure that svpn_port and contr_port do not conflict with OuterIPoP or any other applications.--  
 ```bash  
 {
   "CFx": {
@@ -125,7 +129,7 @@ Next we are going to start the controller, To force InnerIPoP to use the tap int
     "tincan_logging": 2,
     "vpn_type": "GroupVPN",
     "ip4_mask": 24,
-    "network_ignore_list":["eth0"],
+    "network_ignore_list":["eth0", "lxcbr0"],
     "contr_port": 5806
   },
   "Logger": {
@@ -141,6 +145,7 @@ Next we are going to start the controller, To force InnerIPoP to use the tap int
   "TincanSender": {
     "switchmode": 1,
     "svpn_port": 5805,
+    "stun": ["192.168.1.100:19302"],
     "dependencies": ["Logger"]
   },
   "BaseTopologyManager": {
