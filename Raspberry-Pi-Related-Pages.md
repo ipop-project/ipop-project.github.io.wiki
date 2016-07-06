@@ -1,1 +1,1 @@
-[Installing-Phoronix-Test-Suite-on-Raspberry-Pi](https://github.com/ipop-project/ipop-project.github.io/wiki/Installing-Phoronix-Test-Suite-on-Raspberry-Pi)
+[Installing Phoronix Test Suite on Raspberry Pi](/ipop-project/ipop-project.github.io/wiki/Installing-Phoronix-Test-Suite-on-Raspberry-Pi)
