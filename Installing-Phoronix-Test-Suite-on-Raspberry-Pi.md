@@ -26,4 +26,4 @@ Install it using the installer script:
 
 **Note:** For other Phoronox Test Suite releases:
 
-`http://phoronix-test-suite.com/releases/`
+[http://phoronix-test-suite.com/releases/](http://phoronix-test-suite.com/releases/)
