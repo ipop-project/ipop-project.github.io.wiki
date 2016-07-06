@@ -8,14 +8,14 @@
 ***
 
 
-**Download the source code package:**
+Download the source code package:
 
 `wget http://phoronix-test-suite.com/releases/phoronix-test-suite-6.4.0.tar.gz`
 
-**Decompress the package:**
+Decompress the package:
 
 `tar -zxvf phoronix-test-suite-6.4.0.tar.gz`
 
-**Install it using the installer script:**
+Install it using the installer script:
 
 `./phoronix-test-suite/install.sh`
