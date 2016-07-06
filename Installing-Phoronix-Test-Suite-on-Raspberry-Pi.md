@@ -8,6 +8,10 @@
 ***
 
 
+Switch to root:
+
+`sudo -i`
+
 Download the source code package:
 
 `wget http://phoronix-test-suite.com/releases/phoronix-test-suite-6.4.0.tar.gz`
@@ -20,6 +24,6 @@ Install it using the installer script:
 
 `./phoronix-test-suite/install.sh`
 
-For other Phoronox Test Suite releases:
+**Note:** For other Phoronox Test Suite releases:
 
 `http://phoronix-test-suite.com/releases/`
