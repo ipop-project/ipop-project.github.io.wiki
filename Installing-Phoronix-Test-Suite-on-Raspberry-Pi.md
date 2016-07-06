@@ -19,3 +19,7 @@ Decompress the package:
 Install it using the installer script:
 
 `./phoronix-test-suite/install.sh`
+
+For other Phoronox Test Suite releases:
+
+`http://phoronix-test-suite.com/releases/`
