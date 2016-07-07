@@ -1,1 +1,1 @@
-[[Installing Phoronix Test Suite on Raspberry Pi]]
+[[Installing Phoronix Test Suite on Raspberry Pi 3]]
