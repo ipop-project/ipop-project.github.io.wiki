@@ -16,7 +16,7 @@ These instructions are derived from following links:
   sudo apt-get install libexpat1-dev libgtk2.0-dev libnss3-dev libssl-dev 
   ```
 
-2.  Install the Chromium depot tolls
+2.  Install the Chromium depot tools
 
   _Before fetch depot_tools, confirm git is installed. git 2.2.1+ recommended._
 
