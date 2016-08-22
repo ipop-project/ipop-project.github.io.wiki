@@ -226,70 +226,76 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
 
 **Example 3** Configuration for SocialVPN
 ```
-{ 
-  "CFx": { 
-    "xmpp_username": "ipopuser@dukgo.com", 
-    "xmpp_password": "password", 
-    "xmpp_host": "dukgo.com", 
-    "xmpp_port": 5222, 
-    "tincan_logging": 0, 
-    "vpn_type": "SocialVPN", 
-    "ip4_mask": 24, 
-    "stat_report": true 
-  }, 
-  "Logger": { 
-    "controller_logging": "ERROR" 
-  }, 
-  "TincanSender": { 
-    "dependencies": ["Logger"] 
-  }, 
-  "Monitor": { 
-    "trigger_con_wait_time": 120, 
-    "timer_interval": 5, 
-    "use_central_visualizer": false, 
-    "dependencies": ["Logger"] 
-  }, 
-  "Watchdog": { 
-    "timer_interval": 10, 
-    "dependencies": ["Logger"] 
-  }, 
-  "AddressMapper": { 
-    "ip4": "172.31.0.100", 
-    "dependencies": ["Logger"] 
-  }, 
-  "BaseTopologyManager": { 
-    "sec": true, 
-    "multihop": false, 
-    "link_trimmer_wait_time": 30, 
-    "on-demand_connection": false, 
-    "on-demand_inactive_timeout": 600, 
-    "timer_interval": 15, 
-    "dependencies": ["Logger"] 
-  }, 
-  "LinkManager": { 
-    "dependencies": ["Logger"] 
-  }, 
-  "TincanDispatcher": { 
-    "dependencies": ["Logger"] 
-  }, 
-  "TincanListener" : { 
-    "socket_read_wait_time": 15, 
-    "dependencies": ["Logger", "TincanDispatcher"] 
-  }, 
-  "StatReport": { 
-    "stat_report": true, 
-    "stat_server": "metrics.ipop-project.org", 
-    "stat_server_port": 8080, 
-    "timer_interval": 200, 
-    "dependencies": ["Logger"] 
-  }, 
-  "CentralVisualizer": { 
-    "enabled": false, 
-    "name": "", 
-    "central_visualizer_addr": "", 
-    "central_visualizer_port": 51234, 
-    "dependencies": ["Logger"] 
-  } 
+{
+  "CFx": {
+    "tincan_logging": 2,
+    "vpn_type": "SocialVPN",
+    "ip4_mask": 24
+  },
+  "Logger": {
+    "controller_logging": "DEBUG"
+  },
+  "TincanDispatcher": {
+    "dependencies": ["Logger"]
+  },
+  "TincanListener" : {
+    "socket_read_wait_time": 15,
+    "dependencies": ["Logger", "TincanDispatcher"]
+  },
+  "TincanSender": {
+    "dependencies": ["Logger"]
+  },
+  "Monitor": {
+    "trigger_con_wait_time": 120,
+    "use_central_visualizer": false,
+    "dependencies": ["Logger"]
+  },
+  "BaseTopologyManager": {
+    "link_trimmer_wait_time": 30,
+    "on-demand_connection": false,
+    "on-demand_inactive_timeout": 600,
+    "multihop": false,
+    "sec": true,
+    "timer_interval": 15,
+    "dependencies": ["Logger"]
+  },
+  "LinkManager": {
+    "dependencies": ["Logger"]
+  },
+  "AddressMapper": {
+    "ip4": "172.31.0.100",
+    "dependencies": ["Logger"]
+  },
+  "Watchdog": {
+    "timer_interval": 10,
+    "dependencies": ["Logger"]
+  },
+  "StatReport": {
+    "enabled": true,
+    "stat_server": "metrics.ipop-project.org",
+    "stat_server_port": 8080,
+    "timer_interval": 200,
+    "dependencies": ["Logger"]
+  },
+  "CentralVisualizer": {
+    "enabled": false,
+    "name": "",
+    "central_visualizer_addr": "",
+    "central_visualizer_port": 51234,
+    "dependencies": ["Logger"]
+  },
+  "XmppClient": {
+    "enabled": true,
+    "xmpp_username": "",
+    "xmpp_password": "",
+    "xmpp_host": "",
+    "xmpp_port": 5222,
+    "xmpp_authentication_method": "password",
+    "xmpp_accept_untrusted_server": false,
+    "truststore": "/etc/ssl/certs/ca-certificates.crt",
+    "timer_interval": 15,
+    "dependencies": ["Logger"]
+  }
 }
 ```
 A network of users with this configuration creates a social network. Stat reporting is enabled to send statistical information to metrics.ipop-project.org.
