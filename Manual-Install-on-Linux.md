@@ -6,7 +6,7 @@ Download the appropriate IPOP-VPN package for your distribution, from the [downl
 ```  
 sudo apt-get install python-pip
 sudo pip install sleekxmpp
-wget https://github.com/ipop-project/Downloads/releases/download/v16.01.1/ipop-v16.08.1_ubuntu.tar.gz  
+wget https://github.com/ipop-project/Downloads/releases/download/v16.08.1/ipop-v16.08.1_ubuntu.tar.gz  
 tar xf ipop-v16.08.1_ubuntu.tar.gz  
 ```  
 ### CentOS  
