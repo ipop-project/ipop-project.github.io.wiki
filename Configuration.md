@@ -147,28 +147,30 @@ A network of users with this configuration creates a structured peer-to-peer top
 
 **Example 2**  Configuration for GroupVPN
 ```
-{ 
-  "CFx": { 
-    "xmpp_username": "ipopuser@dukgo.com", 
-    "xmpp_password": "password", 
-    "xmpp_host": "dukgo.com", 
-    "xmpp_port": 5222, 
-    "tincan_logging": 0, 
-    "vpn_type": "GroupVPN", 
-    "ip4_mask": 16, 
-    "stat_report": false 
-  }, 
-  "Logger": { 
-    "controller_logging": "ERROR" 
-  }, 
-  "TincanSender": { 
+{
+  "CFx": {
+    "tincan_logging": 2,
+    "vpn_type": "GroupVPN",
+    "ip4": "172.31.0.100",
+    "ip4_mask": 16
+  },
+  "Logger": {
+    "controller_logging": "DEBUG"
+  },
+  "TincanDispatcher": {
+    "dependencies": ["Logger"]
+  },
+  "TincanListener" : {
+    "socket_read_wait_time": 15,
+    "dependencies": ["Logger", "TincanDispatcher"]
+  },
+ "TincanSender": { 
     "switchmode": 1, 
     "stun": ["stun.l.google.com:19302"],
     "turn": [{"server": "129.114.33.157:19302", "user": "svpnjingle", "pass": "password"}],
     "dependencies": ["Logger"] 
   }, 
   "BaseTopologyManager": { 
-    "ip4": "172.31.0.100", 
     "sec": true, 
     "multihop": false, 
     "num_successors": 20, 
@@ -187,31 +189,36 @@ A network of users with this configuration creates a structured peer-to-peer top
     "num_pings": 5, 
     "interval_ping": 300, 
     "dependencies": ["Logger"] 
-  }, 
-  "LinkManager": { 
-    "dependencies": ["Logger"] 
-  }, 
-  "TincanDispatcher": { 
-    "dependencies": ["Logger"] 
-  }, 
-  "TincanListener" : { 
-    "socket_read_wait_time": 15, 
-    "dependencies": ["Logger", "TincanDispatcher"] 
-  }, 
-  "StatReport": { 
-    "stat_report": false, 
-    "stat_server": "metrics.ipop-project.org", 
-    "stat_server_port": 8080, 
-    "timer_interval": 200, 
-    "dependencies": ["Logger"] 
-  }, 
-  "CentralVisualizer": { 
-    "enabled": false, 
-    "name": "", 
-    "central_visualizer_addr": "", 
-    "central_visualizer_port": 51234, 
-    "dependencies": ["Logger"] 
-  } 
+  },
+  "LinkManager": {
+    "dependencies": ["Logger"]
+  },
+  "StatReport": {
+    "enabled": true,
+    "stat_server": "metrics.ipop-project.org",
+    "stat_server_port": 8080,
+    "timer_interval": 200,
+    "dependencies": ["Logger"]
+  },
+  "CentralVisualizer": {
+    "enabled": false,
+    "name": "",
+    "central_visualizer_addr": "",
+    "central_visualizer_port": 51234,
+    "dependencies": ["Logger"]
+  },
+"XmppClient": {
+    "enabled": true,
+    "xmpp_username": "",
+    "xmpp_password": "",
+    "xmpp_host": "",
+    "xmpp_port": 5222,
+    "xmpp_authentication_method": "password",
+    "xmpp_accept_untrusted_server": false,
+    "truststore": "/etc/ssl/certs/ca-certificates.crt",
+    "timer_interval": 15,
+    "dependencies": ["Logger"]
+  }
 }
 ```
 A network of (up to 20) users with this configuration creates an all-to-all topology. The stun and turn flags are explicitly provided. IPOP is operating in switchmode.
