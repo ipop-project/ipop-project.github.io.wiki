@@ -5,13 +5,19 @@ In the page, we explain the flags of the configuration file in details. The defa
 ### Required Flags
 These flags are required and must be defined in the configuration file.
 
-Flag                  | Description
-----------------------|------------
-ip4                   | Virtual IPv4 address of the IPOP local
-xmpp_username         | XMPP credential user ID
-xmpp_password         | XMPP credential password
-xmpp_host             | XMPP server domain or IP address
-xmpp_port             | XMPP port
+Flag                        | Description
+----------------------------|------------
+ip4                         | Virtual IPv4 address of the IPOP local
+xmpp_host                   | XMPP server domain or IP address
+xmpp_port                   | XMPP port
+xmpp_authentication_method  | Node Authentication Mode ("password or x509")
+xmpp_accept_untrusted_server| Trusted XMPP server (Default= False) 
+xmpp_username               | XMPP credential user ID (Present only when xmpp_authentication_method="password")
+xmpp_password               | XMPP credential password(Present only when xmpp_authentication_method="password")
+truststore                  | Truststore path containing XMPP server certificate file
+certdirectory               | Certificate directory path 
+certfile                    | IPOP Node Public key filename (Present only when xmpp_authentication_method="x509")
+keyfile                     | IPOP NodePrivate key filename (Present only when xmpp_authentication_method="x509")
 
 ### Optional Flags
 **SocialVPN and GroupVPN flags**
@@ -145,7 +151,7 @@ A network of users with this configuration creates a structured peer-to-peer top
 * on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed
 
 
-**Example 2**  Configuration for GroupVPN
+**Example 2**  Configuration for GroupVPN (Password based authentication)
 ```
 {
   "CFx": {
@@ -223,8 +229,86 @@ A network of users with this configuration creates a structured peer-to-peer top
 ```
 A network of (up to 20) users with this configuration creates an all-to-all topology. The stun and turn flags are explicitly provided. IPOP is operating in switchmode.
 
+**Example 3**  Configuration for GroupVPN (x509 Authentication Mode)
+```
+{
+  "CFx": {
+    "tincan_logging": 2,
+    "vpn_type": "GroupVPN",
+    "ip4": "172.31.0.100",
+    "ip4_mask": 16
+  },
+  "Logger": {
+    "controller_logging": "DEBUG"
+  },
+  "TincanDispatcher": {
+    "dependencies": ["Logger"]
+  },
+  "TincanListener" : {
+    "socket_read_wait_time": 15,
+    "dependencies": ["Logger", "TincanDispatcher"]
+  },
+ "TincanSender": { 
+    "switchmode": 1, 
+    "stun": ["stun.l.google.com:19302"],
+    "turn": [{"server": "129.114.33.157:19302", "user": "svpnjingle", "pass": "password"}],
+    "dependencies": ["Logger"] 
+  }, 
+  "BaseTopologyManager": { 
+    "sec": true, 
+    "multihop": false, 
+    "num_successors": 20, 
+    "num_chords": 0, 
+    "num_on_demand": 0, 
+    "num_inbound": 20, 
+    "ttl_link_initial": 60, 
+    "ttl_link_pulse": 30, 
+    "ttl_chord": 180, 
+    "ttl_on_demand": 6000, 
+    "threshold_on_demand": 128, 
+    "timer_interval": 1, 
+    "interval_management": 15, 
+    "use_central_visualizer": false, 
+    "interval_central_visualizer": 5, 
+    "num_pings": 5, 
+    "interval_ping": 300, 
+    "dependencies": ["Logger"] 
+  },
+  "LinkManager": {
+    "dependencies": ["Logger"]
+  },
+  "StatReport": {
+    "enabled": true,
+    "stat_server": "metrics.ipop-project.org",
+    "stat_server_port": 8080,
+    "timer_interval": 200,
+    "dependencies": ["Logger"]
+  },
+  "CentralVisualizer": {
+    "enabled": false,
+    "name": "",
+    "central_visualizer_addr": "",
+    "central_visualizer_port": 51234,
+    "dependencies": ["Logger"]
+  },
+"XmppClient": {
+    "enabled": true,
+    "xmpp_host": "xyz@xyz.com",
+    "xmpp_port": 5222,
+    "xmpp_authentication_method": "x509",
+    "xmpp_accept_untrusted_server": false,
+    "truststore": "/etc/ssl/certs/ca-certificates.crt",
+    "certdirectory": "/home/certs/"
+    "certfile": "publickey.crt"
+    "keyfile": "priavetkey.crt"
+    "timer_interval": 15,
+    "dependencies": ["Logger"]
+  }
+}
+```
+A network of (up to 20) users with this configuration creates an all-to-all topology. The stun and turn flags are explicitly provided. IPOP is operating in switchmode.
 
-**Example 3** Configuration for SocialVPN
+**Example 4** Configuration for SocialVPN
 ```
 {
   "CFx": {
