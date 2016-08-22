@@ -60,26 +60,28 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
 ### Examples
 **Example 1**  Configuration for GroupVPN
 ```
-{ 
-  "CFx": { 
-    "xmpp_username": "ipopuser@dukgo.com", 
-    "xmpp_password": "password", 
-    "xmpp_host": "dukgo.com", 
-    "xmpp_port": 5222, 
-    "tincan_logging": 0, 
-    "vpn_type": "GroupVPN", 
-    "ip4_mask": 16, 
-    "stat_report": false 
-  }, 
-  "Logger": { 
-    "controller_logging": "ERROR" 
-  }, 
-  "TincanSender": { 
-    "switchmode": 0, 
-    "dependencies": ["Logger"] 
-  }, 
+{
+  "CFx": {
+    "tincan_logging": 2,
+    "vpn_type": "GroupVPN",
+    "ip4": "172.31.0.100",
+    "ip4_mask": 16
+  },
+  "Logger": {
+    "controller_logging": "DEBUG"
+  },
+  "TincanDispatcher": {
+    "dependencies": ["Logger"]
+  },
+  "TincanListener" : {
+    "socket_read_wait_time": 15,
+    "dependencies": ["Logger", "TincanDispatcher"]
+  },
+  "TincanSender": {
+    "switchmode": 0,
+    "dependencies": ["Logger"]
+  },
   "BaseTopologyManager": { 
-    "ip4": "172.31.0.100", 
     "sec": true, 
     "multihop": false, 
     "num_successors": 8, 
@@ -98,31 +100,36 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
     "num_pings": 5, 
     "interval_ping": 300, 
     "dependencies": ["Logger"] 
-  }, 
-  "LinkManager": { 
-    "dependencies": ["Logger"] 
-  }, 
-  "TincanDispatcher": { 
-    "dependencies": ["Logger"] 
-  }, 
-  "TincanListener" : { 
-    "socket_read_wait_time": 15, 
-    "dependencies": ["Logger", "TincanDispatcher"] 
-  }, 
-  "StatReport": { 
-    "stat_report": false, 
-    "stat_server": "metrics.ipop-project.org", 
-    "stat_server_port": 8080, 
-    "timer_interval": 200, 
-    "dependencies": ["Logger"] 
-  }, 
-  "CentralVisualizer": { 
-    "enabled": false, 
-    "name": "", 
-    "central_visualizer_addr": "", 
-    "central_visualizer_port": 51234, 
-    "dependencies": ["Logger"] 
-  } 
+  },
+  "LinkManager": {
+    "dependencies": ["Logger"]
+  },
+  "StatReport": {
+    "enabled": true,
+    "stat_server": "metrics.ipop-project.org",
+    "stat_server_port": 8080,
+    "timer_interval": 200,
+    "dependencies": ["Logger"]
+  },
+  "CentralVisualizer": {
+    "enabled": false,
+    "name": "",
+    "central_visualizer_addr": "",
+    "central_visualizer_port": 51234,
+    "dependencies": ["Logger"]
+  },
+"XmppClient": {
+    "enabled": true,
+    "xmpp_username": "",
+    "xmpp_password": "",
+    "xmpp_host": "",
+    "xmpp_port": 5222,
+    "xmpp_authentication_method": "password",
+    "xmpp_accept_untrusted_server": false,
+    "truststore": "/etc/ssl/certs/ca-certificates.crt",
+    "timer_interval": 15,
+    "dependencies": ["Logger"]
+  }
 }
 ```
 A network of users with this configuration creates a structured peer-to-peer topology with the following properties:
