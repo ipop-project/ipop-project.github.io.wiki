@@ -15,9 +15,9 @@ xmpp_accept_untrusted_server| Trusted XMPP server (Default= False)
 xmpp_username               | XMPP credential user ID (Present only when xmpp_authentication_method="password")
 xmpp_password               | XMPP credential password(Present only when xmpp_authentication_method="password")
 truststore                  | Truststore path containing XMPP server certificate file
-certdirectory               | Certificate directory path 
+certdirectory               | IPOP Node Certificate directory (Present only when xmpp_authentication_method="x509")
 certfile                    | IPOP Node Public key filename (Present only when xmpp_authentication_method="x509")
-keyfile                     | IPOP NodePrivate key filename (Present only when xmpp_authentication_method="x509")
+keyfile                     | IPOP Node Private key filename (Present only when xmpp_authentication_method="x509")
 
 ### Optional Flags
 **SocialVPN and GroupVPN flags**
@@ -296,11 +296,10 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
     "xmpp_host": "xyz@xyz.com",
     "xmpp_port": 5222,
     "xmpp_authentication_method": "x509",
-    "xmpp_accept_untrusted_server": false,
     "truststore": "/etc/ssl/certs/ca-certificates.crt",
-    "certdirectory": "/home/certs/"
-    "certfile": "publickey.crt"
-    "keyfile": "priavetkey.crt"
+    "certdirectory": "/home/certs/",
+    "certfile": "publickey.crt",
+    "keyfile": "priavetkey.crt",
     "timer_interval": 15,
     "dependencies": ["Logger"]
   }
