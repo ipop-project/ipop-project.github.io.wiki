@@ -120,9 +120,9 @@ interval_ping         | Interval (in seconds) to ping other nodes for availabili
   },
 "XmppClient": {
     "enabled": true,
-    "xmpp_username": "",
-    "xmpp_password": "",
-    "xmpp_host": "",
+    "xmpp_username": "xyz",
+    "xmpp_password": "xyz",
+    "xmpp_host": "xyz@xyz.com",
     "xmpp_port": 5222,
     "xmpp_authentication_method": "password",
     "xmpp_accept_untrusted_server": false,
@@ -209,9 +209,9 @@ A network of users with this configuration creates a structured peer-to-peer top
   },
 "XmppClient": {
     "enabled": true,
-    "xmpp_username": "",
-    "xmpp_password": "",
-    "xmpp_host": "",
+    "xmpp_username": "xyz",
+    "xmpp_password": "xyz",
+    "xmpp_host": "xyz@xyz.com",
     "xmpp_port": 5222,
     "xmpp_authentication_method": "password",
     "xmpp_accept_untrusted_server": false,
@@ -284,11 +284,11 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
     "central_visualizer_port": 51234,
     "dependencies": ["Logger"]
   },
-  "XmppClient": {
+ "XmppClient": {
     "enabled": true,
-    "xmpp_username": "",
-    "xmpp_password": "",
-    "xmpp_host": "",
+    "xmpp_username": "xyz",
+    "xmpp_password": "xyz",
+    "xmpp_host": "xyz@xyz.com",
     "xmpp_port": 5222,
     "xmpp_authentication_method": "password",
     "xmpp_accept_untrusted_server": false,
