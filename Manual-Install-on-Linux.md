@@ -1,14 +1,18 @@
 #Manually Installing IPOP-VPN  
   
 ### Get IPOP-VPN  
-Download the appropriate IPOP-VPN package for your distribution, from the [downloads repository](https://github.com/ipop-project/downloads/releases). The current version is 16.01.1.
+Download the appropriate IPOP-VPN package for your distribution, from the [downloads repository](https://github.com/ipop-project/downloads/releases). The current version is 16.08.1.
 ### Ubuntu  
 ```  
+sudo apt-get install python-pip
+sudo pip install sleekxmpp
 wget https://github.com/ipop-project/Downloads/releases/download/v16.01.1/ipop-v16.01.1_ubuntu.tar.gz  
 tar xf ipop-v16.01.1_ubuntu.tar.gz  
 ```  
 ### CentOS  
 ```  
+sudo yum -y install python-pip  
+sudo pip install sleekxmpp  
 wget https://github.com/ipop-project/Downloads/releases/download/v16.01.1/ipop-v16.01.1_centos7.tar.gz  
 tar xf ipop-v16.01.1_centos7.tar.gz  
 ```  
