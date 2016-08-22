@@ -23,14 +23,24 @@ cp config/sample-gvpn-config.json config/gvpn-config.json
 Update `config/gvpn-config.json` according to your needs. The `ip4`, `xmpp_username`, `xmpp_password`, and `xmpp_host` flags are required; GroupVPN currently supports static IPv4 address assignment and thus `ip4` should be different for each machine. See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Configuration) for more information about the configuration options available for GroupVPN.  
 ```nano config/gvpn-config.json```
 ```
-"CFx": {
-	        "xmpp_username": "username@dukgo.com",
-	        "xmpp_password": "password123",
-	        "xmpp_host": "dukgo.com",
+XmppClient": {
+    "enabled": true,
+    "xmpp_username": "xyz@dukgo.com",
+    "xmpp_password": "xyz",
+    "xmpp_host": "dukgo.com",
+    "xmpp_port": 5222,
+    "xmpp_authentication_method": "password",
+    "xmpp_accept_untrusted_server": false,
+    "truststore": "/etc/ssl/certs/ca-certificates.crt",
+    "timer_interval": 15,
+    "dependencies": ["Logger"]
+  }
 ```  
 ```
-"BaseTopologyManager": {
-	         "ip4": "172.31.0.100",
+CFx": {
+    "tincan_logging": 2,
+    "vpn_type": "GroupVPN",
+    "ip4": "172.31.0.100",
 ```  
 ### Configure for SocialVPN:  
 Create a configuration file for SocialVPN  
@@ -43,10 +53,18 @@ See the [configuration page](https://github.com/ipop-project/ipop-project.github
 nano config/svpn-config.json  
 ```
 ```  
-"CFx": {
-	        "xmpp_username": "username@dukgo.com",
-	        "xmpp_password": "password123",
-	        "xmpp_host": "dukgo.com",  
+XmppClient": {
+    "enabled": true,
+    "xmpp_username": "xyz@dukgo.com",
+    "xmpp_password": "xyz",
+    "xmpp_host": "dukgo.com",
+    "xmpp_port": 5222,
+    "xmpp_authentication_method": "password",
+    "xmpp_accept_untrusted_server": false,
+    "truststore": "/etc/ssl/certs/ca-certificates.crt",
+    "timer_interval": 15,
+    "dependencies": ["Logger"]
+  }
 ```  
 ## Running IPOP-VPN  
 Launch the ipop-tincan program  
