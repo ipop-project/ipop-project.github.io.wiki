@@ -11,7 +11,7 @@ Next , you will have to install sleekxmpp
 ```bash
 pip install sleekxmpp
 ```  
-In order for sleekxmpp to verify the identity of XMPP server using TLS you will have to set up SSL certificates, sleekxmpp tries to loof for them in /etc/ssl/certs, you can follow the following link to set them up-  
+In order for sleekxmpp to verify the identity of XMPP server using TLS you will have to set up SSL certificates, sleekxmpp tries to look for them in /etc/ssl/certs, you can follow the following link to set them up-  
 [SSL and Certificates in wget](https://wiki.openwrt.org/doc/howto/wget-ssl-certs)    
 However, it still does not create a ca-certificates.crt file, a quick work around is to copy the file from some other TRUSTED machine.
 
