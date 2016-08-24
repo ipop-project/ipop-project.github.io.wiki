@@ -4,7 +4,7 @@ This documentation applies to generic Openwrt based routers, has been tested on 
 
 ## Get dependency packages  
 ```bash  
- opkg update; opkg install python-mini librt libstdcpp kmod-tun kmod-ipv6 libpthread wget python-pip 
+ opkg update; opkg install python python-mini librt libstdcpp kmod-tun kmod-ipv6 libpthread wget python-pip 
 ``` 
 If you have enough storage, one way is to have extFS on uSD card or USB drive, i would suggest installing the full python package. Also some times a reboot is required to bring kernel modules online.  
 Next , you will have to install sleekxmpp  
