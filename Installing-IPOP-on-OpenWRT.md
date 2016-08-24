@@ -93,7 +93,7 @@ root@OpenWrt:/etc/controllers/controller/modules# cat gvpn-config.json
 ```bash
   root@OpenWrt:/etc/controllers# pwd
   /etc/controllers
-  root@OpenWrt:/etc/controllers# ipop-tincan &> tin.log &
+  root@OpenWrt:/etc/controllers# ../ipop-tincan &> tin.log &
   root@OpenWrt:/etc/controllers# python -m controller.Controller -c controller/modules/gvpn-config.json &> log.txt &
 ```  
 Now you should be able to see the below interface up, in a few seconds--  
