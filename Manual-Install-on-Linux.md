@@ -75,13 +75,14 @@ Launch the ipop-tincan program
 ```
 sudo sh -c './ipop-tincan &> tin.log &'
 ```
-Run the controller using the appropriate configuration (based on python2)  
+Run the controller using the appropriate configuration,paths are relative (based on python2)  
 ```  
-python -m controller.Controller -c config/gvpn-config.json &> ctl.log &  
+cd controllers
+python -m controller.Controller -c ../config/gvpn-config.json &> ctl.log &  
 ```  
 OR  
 ```  
-python -m controller.Controller -c config/svpn-config.json &> ctl.log &  
+python -m controller.Controller -c ../config/svpn-config.json &> ctl.log &  
 ```  
 Check the network devices and IPv4 address for your device  
 ```  
