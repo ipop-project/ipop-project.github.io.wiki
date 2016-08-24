@@ -75,7 +75,7 @@ Launch the ipop-tincan program
 ```
 sudo sh -c './ipop-tincan &> tin.log &'
 ```
-Run the controller using the appropriate configuration,paths are relative (based on python2)  
+Run the controller using the appropriate configuration, paths are relative (based on python2).  
 ```  
 cd controllers
 python -m controller.Controller -c ../config/gvpn-config.json &> ctl.log &  
