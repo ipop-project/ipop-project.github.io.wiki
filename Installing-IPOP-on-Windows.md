@@ -46,7 +46,7 @@ If you are using an earlier version of Windows such as 7, 8, Server 2008, or 201
 
 1. Rename the TAP-Windows Adapter to _ipop_. From the Control Panel choose _View network status and tasks_ under Network and Internet. On the right side-bar click _change adapter settings_. Select the _TAP Windows Adapter V9_ and rename it to "ipop".
 
-1. Configure the IPOP Adapter IPv4 interface with a static IP address and subnet mask that will be use for the virtual network.
+1. Configure the IPOP Adapter IPv4 interface with a static IP address and subnet mask that will be use for the virtual network. Alternatively you can download download [set_interface](https://github.com/ipop-project/Release-Management/blob/master/Deployment/win/setup_interface.bat) and [win32_netsh_setup] (https://github.com/ipop-project/Release-Management/blob/master/Deployment/win/win32_netsh_setup.py) to your IPOP directory and run the _setup_interface.bat _ batch file as Admin.
 
 1. Finally, double click ipop-start to run IPOP
 
