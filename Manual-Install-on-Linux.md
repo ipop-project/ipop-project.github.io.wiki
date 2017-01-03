@@ -13,7 +13,7 @@ tar xf ipop-v16.08.1_ubuntu.tar.gz
 ```  
 sudo yum -y install python-pip  
 sudo pip install sleekxmpp  
-wget https://github.com/ipop-project/Downloads/releases/download/v16.08.1/ipop-v16.08.1_centos7.tar.gz  
+wget https://github.com/ipop-project/Downloads/releases/download/v16.08.0/ipop-v16.08.0_ubuntu.tar.gz  
 tar xf ipop-v16.08.1_centos7.tar.gz  
 ```  
 ## Configuring IPOP-VPN  
