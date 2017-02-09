@@ -20,6 +20,8 @@ The most convenient way to get IPOP installed on Windows 10 is run the _ipop-set
 
 1. Finally, double click ipop-start to run IPOP. Closing this console window will terminate IPOP.
 
+1. Also make sure the Windows Firewall settings have been done so that it doesn't block the ipop-tincan from executing. 
+
 ##TLDR
 If you are using an earlier version of Windows such as 7, 8, Server 2008, or 2012, you will need to manually setup IPOP. Below are the necessary steps to accomplish this.
 
