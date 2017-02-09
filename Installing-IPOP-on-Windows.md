@@ -16,7 +16,7 @@ The most convenient way to get IPOP installed on Windows 10 is run the _ipop-set
 ```
 1. Follow the prompts to install and setup IPOP
 
-1. While installing Social VPN, make sure you copy the line "ip4": "172.31.0.100" in Address Mapper and paste that line in "CFx" 
+1. While installing Social VPN, in it's config file, make sure you copy the line "ip4": "172.31.0.100" in Address Mapper and paste that line in "CFx" 
 
 1. Finally, double click ipop-start to run IPOP. Closing this console window will terminate IPOP.
 
