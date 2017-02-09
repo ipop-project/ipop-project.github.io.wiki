@@ -10,17 +10,20 @@ The most convenient way to get IPOP installed on Windows 10 is run the _ipop-set
 1. Start an Admin Windows Powershell and change to the ipop-vpn directory previously created
 
 1. Enter the following commands:
-```
+    ```
     PowerShell -ExecutionPolicy Unrestricted
     .\ipop-setup
-```
+    ```
 1. Follow the prompts to install and setup IPOP
 
-1. While installing Social VPN, in it's config file, make sure you copy the line "ip4": "172.31.0.100" in Address Mapper and paste that line in "CFx" 
 
+1. While installing Social VPN, copy the "ip4" entry from "AddressMapper" to "CFx", e.g.,
+    ```
+    ip4": "172.31.0.100" 
+    ```
 1. Finally, double click ipop-start to run IPOP. Closing this console window will terminate IPOP.
 
-1. Also make sure the Windows Firewall settings have been done so that it doesn't block the ipop-tincan from executing. 
+Note: A Windows Firewall exception is created for IPOP-VPN, but you have to create your own for exceptions for other services such as ICMP Echo (ping).
 
 ##TLDR
 If you are using an earlier version of Windows such as 7, 8, Server 2008, or 2012, you will need to manually setup IPOP. Below are the necessary steps to accomplish this.
