@@ -6,7 +6,7 @@
 
       sudo apt-get update
       sudo apt-get install git make gcc g++ python devtools
-      sudo apt-get install libexpat1-dev libgtk2.0-dev libnss3-dev libssl-dev
+      sudo apt-get install libexpat1-dev 
 
  b. For CentOS
 
