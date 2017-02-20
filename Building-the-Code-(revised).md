@@ -16,4 +16,5 @@
       yum install expat-devel
 
 ## Download Source Code
-    
+      
+      git clone https://github.com/ipop-project/ipop-tincan.git
