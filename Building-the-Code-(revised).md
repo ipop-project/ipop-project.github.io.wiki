@@ -18,3 +18,9 @@
 ## Download Source Code
       
       git clone https://github.com/ipop-project/ipop-tincan.git
+
+```
+sudo yum install -y centos-release-scl devtoolset-3-gcc devtoolset-3-gcc-c++ rh-python35 git expat-devel nss-devel openssl-devel
+sudo yum install rh-python35 -y
+scl enable rh-python35 bash
+scl enable devtoolset-3 bash
