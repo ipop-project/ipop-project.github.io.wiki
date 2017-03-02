@@ -69,3 +69,30 @@ Terminate IPOP-VPN
 ```
 sudo killall ipop-tincan  
 ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9 
+```
+
+
+On Windows 10
+Requires Visual Studio 15 Community Ed or greater with C++ tools and Win 10 SDK.
+
+```
+  mkdir -p workspace/ipop-project
+  mkdir -p workspace/ipop-vpn/config
+  cd workspace/ipop-project/
+  git clone https://github.com/ipop-project/ipop-tincan
+  git clone https://github.com/ipop-project/controllers
+  cd ipop-tincan
+  git checkout v2_wip
+  cd ../controllers
+  git checkout v2_wip
+```
+
+Grab this [zip](https://www.dropbox.com/s/1tonispv0autc91/ipop-vpn_windlls.zip?dl=0)
+and extract to workspace/ipop-vpn.
+
+Run power shell window as admin
+```
+PowerShell.exe -ExecutionPolicy Unrestricted
+ipop-setup.ps1
+```
+
