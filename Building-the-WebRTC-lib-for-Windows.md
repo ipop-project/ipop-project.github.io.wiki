@@ -57,7 +57,7 @@ These instructions are derived from following links:
   git branch -r
   git checkout <branch_name>
   ```
-  Example: `git checkout branch-heads/56`
+  Example: `git checkout branch-heads/50`
 3.  Download the code
   ```bash
   gclient sync
@@ -65,23 +65,12 @@ These instructions are derived from following links:
 
   **Note:** _The dowload will take a long time because it downloads the whole Chromium repository and dependencies, which are several gigabytes. Do not interrupt this step or you may need to start all over agan (a new gclient sync may be enough, but you might also need to start over cleanly)._
 
-## Update your checkout
-To update an existing checkout, you can run
-```
-git rebase-update
-gclient sync
-```
-The first command updates the primary Chromium source repository and rebases any of your local branches on top of tip-of-tree (aka the Git branch origin/master). If you don't want to use this script, you can also just use git pull or other common Git commands to update the repo.
-
-The second command syncs the subrepositories to the appropriate versions and re-runs the hooks as needed.
-
 ## Building WebRTC library
 1.  After downloading the code, you can start building the WebRTC library(standing in `src/`).
 
   To build 64-bit libs, you need to run the following command first:
   ```bash
   python webrtc/build/gyp_webrtc.py -Dtarget_arch=x64
-  gn gen out/Deug_x64
   ```
   **Note:** _Please run this command with Python2.x, Python3 is currently not supported._
   
