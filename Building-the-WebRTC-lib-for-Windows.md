@@ -1,4 +1,4 @@
-Tested on Windows 10 64bit
+This guide is specific to the WebRTC release that is being compiled. It has been tested on 64-bit Windows 10 to build WebRTC branch-head/58.
 
 These instructions are derived from following links:
 
@@ -6,17 +6,18 @@ These instructions are derived from following links:
 * [https://webrtc.org/native-code/development/prerequisite-sw/](https://webrtc.org/native-code/development/prerequisite-sw/)
 * [http://dev.chromium.org/developers/how-tos/install-depot-tools](http://dev.chromium.org/developers/how-tos/install-depot-tools)
 * [https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md](https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md)
+* [https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs/quick_start.md](https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs/quick_start.md)
+
 
 ## Download dependencies
-1.  Install dependencies
-
-  Install Visual Studio 2015 Update 2 or later - Community Edition should work if its license is appropriate for you. Use the Custom Install option and select:
+1.  Install Visual Studio 2015 Update 2 or later - Community Edition should work if its license is appropriate for you. Use the Custom Install option and select:
 
     * Visual C++, which will select three sub-categories including MFC
     * Universal Windows Apps Development Tools > Tools
     * Universal Windows Apps Development Tools > Windows 10 SDK (10.0.10586)
 
-2.  Install the Chromium depot tolls
+
+1.  Install the Chromium depot tolls
 
   1. Download [depot_tools.zip](https://storage.googleapis.com/chrome-infra/depot_tools.zip) and decompress it.
   2. Add depot_tools to the end of your PATH:
@@ -32,15 +33,8 @@ These instructions are derived from following links:
 
       * Add a PATH user variable: `%PATH%;C:\path\to\depot_tools`
 
-  3. Run `gclient` from the cmd shell (Run as Administrator). The first time it is run, it will install its own copy of svn and other   tools.
+  3. Run `gclient` from the cmd shell. The first time it is run, it will install its own copy various tools.
 
-  4. Run following commands to set necessary environment variables:
-  
-    ```bash
-    set DEPOT_TOOLS_WIN_TOOLCHAIN=0
-    set GYP_MSVS_VERSION=2015
-    set GYP_DEFINES=component=shared_library
-    ```
 
 ## Download the source code
 1.  Create a working directory, enter it, and run fetch webrtc:
@@ -51,28 +45,37 @@ These instructions are derived from following links:
   fetch --nohooks webrtc
   ```
 
-2.  Optionally you can choose the stable release rather than the most recent release by enter:
+2.  Choose the stable release 58 rather than the most recent release by entering:
   ```bash
   cd src
   git branch -r
-  git checkout <branch_name>
+  git checkout branch-heads/58
   ```
-  Example: `git checkout branch-heads/50`
+
 3.  Download the code
   ```bash
   gclient sync
   ```
 
-  **Note:** _The dowload will take a long time because it downloads the whole Chromium repository and dependencies, which are several gigabytes. Do not interrupt this step or you may need to start all over agan (a new gclient sync may be enough, but you might also need to start over cleanly)._
+  **Note:** _The download will take a while, but it no longer downloads the Chromium repository after branch-head/56. Do not interrupt this step or you may need to start all over again (a new gclient sync may be enough, but you might also need wipe your webrtc_checkout\src folder and start over)._
+
+## Update your checkout
+To update an existing checkout, you can run
+```
+git rebase-update
+gclient sync
+```
+The first command updates the primary Chromium source repository and rebases any of your local branches on top of tip-of-tree (aka the Git branch origin/master). If you don't want to use this script, you can also just use git pull or other common Git commands to update the repo.
+
+The second command syncs the subrepositories to the appropriate versions and re-runs the hooks as needed.
 
 ## Building WebRTC library
-1.  After downloading the code, you can start building the WebRTC library(standing in `src/`).
+1.  After downloading the code, you can start building the WebRTC library(in working directory `src/`).
 
-  To build 64-bit libs, you need to run the following command first:
+  To build 64-bit libs, you need to run the following commands first:
   ```bash
-  python webrtc/build/gyp_webrtc.py -Dtarget_arch=x64
+  gn gen out/Debug_x64
   ```
-  **Note:** _Please run this command with Python2.x, Python3 is currently not supported._
   
   Then compile with:
 
@@ -80,29 +83,18 @@ These instructions are derived from following links:
   ```bash
   ninja -C out/Debug_x64
   ```
-  Release:
+  To create a 64 bit Release build you must edit the GN args and set is_debug = true, the default is x64 :
   ```bash
+  gn arg out/Release_x64
+  is_debug = false
+  target_cpu = "x64"
+  gn gen out/Release_x64
   ninja -C out/Release_x64
   ```
 
-  If you meet errors like this:
 
-  `warning C4334: '<<': result of 32-bit shift implicitly converted to 64 bits (was 64-bit shift intended?)`
-
-  You need to add modify tag `'OS=="win" and MSVS_VERSION == "2015"'` in file `/src/build/common.gypi`by adding following lines:
-  ```bash
-  'msvs_disabled_warnings': [
-  4334,  # result of 32-bit shift implicitly converted to 64 bits 
-  ],
-  ```
-  So this warning will be ignored during building.
-
-2.  Extract the static library from out/Debug_x64 and out/Release_x64. Currently the library we need are:
+1.  Extract the static libraries from out/Debug_x64 and out/Release_x64. Currently the library we need are:
   
   ```bash
-  boringssl.dll.lib boringssl_asm.lib field_trial_default.lib jsoncpp.lib 
-
-  rtc_base.lib rtc_base_approved.lib rtc_p2p.lib rtc_xmllite.lib 
-
-  rtc_xmpp.lib
+  boringssl.dll.lib field_trial_default.lib jsoncpp.lib rtc_base.lib rtc_base_approved.lib rtc_p2p.lib
   ```
