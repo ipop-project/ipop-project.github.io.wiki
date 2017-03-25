@@ -91,7 +91,8 @@ The second command syncs the subrepositories to the appropriate versions and re-
   ```
   ninja -C out/debug_openWRT/ webrtc/p2p:p2p
   ```  
-  static libraries - librtc_p2p.a
+  static libraries - librtc_p2p.a  
+
   To create a 64 bit Release build you must edit the GN args and set is_debug = true, the default is x64 :
   ```bash
   gn arg out/Release_x64
