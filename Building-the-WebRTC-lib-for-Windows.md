@@ -82,7 +82,16 @@ The second command syncs the subrepositories to the appropriate versions and re-
   Debug:
   ```bash
   ninja -C out/Debug_x64
+  ```  
+  To build specific targets from webrtc use below patterns as examples, paths/targets/groups could be figured    by looking at Build.gn files.  
   ```
+  ninja -C out/debug_openWRT/ webrtc/base:base
+  ```  
+  This would generate static libraries  -librtc_base.a,  librtc_base_approved.a .
+  ```
+  ninja -C out/debug_openWRT/ webrtc/p2p:p2p
+  ```  
+  static libraries - librtc_p2p.a
   To create a 64 bit Release build you must edit the GN args and set is_debug = true, the default is x64 :
   ```bash
   gn arg out/Release_x64
