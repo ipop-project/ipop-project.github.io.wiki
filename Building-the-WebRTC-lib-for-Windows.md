@@ -1,4 +1,4 @@
-This guide is specific to the WebRTC release that is being compiled. It has been tested on 64-bit Windows 10 to build WebRTC branch-head/56.
+This guide is specific to the WebRTC release that is being compiled. It has been tested on 64-bit Windows 10 to build WebRTC branch-head/57.
 
 These instructions are derived from following links:
 
@@ -37,7 +37,7 @@ These instructions are derived from following links:
 
 
 ## Download the source code
-1.  Create a working directory, enter it, and run fetch webrtc:
+1.  Create a working directory, enter it, and run fetch webrtc. This guide assumes a specific working folder structure. This operation starts from a base directory, eg., workspace and proceeds from there. References made later on expect the Tincan repo to be cloned into workspace/ipop-project/
 
   ```bash
   mkdir webrtc-checkout
@@ -45,11 +45,11 @@ These instructions are derived from following links:
   fetch --nohooks webrtc
   ```
 
-2.  Choose the stable release 56 rather than the most recent release by entering:
+2.  Choose the stable release 57 rather than the most recent release by entering:
   ```bash
   cd src
   git branch -r
-  git checkout branch-heads/56
+  git checkout branch-heads/57
   ```
 
 3.  Download the code
@@ -57,7 +57,7 @@ These instructions are derived from following links:
   gclient sync
   ```
 
-  **Note:** _The download will take a while, but it no longer downloads the Chromium repository after branch-head/56. Do not interrupt this step or you may need to start all over again (a new gclient sync may be enough, but you might also need wipe your webrtc_checkout\src folder and start over)._
+  **Note:** _The download will take a while, but it no longer downloads the Chromium repository after branch-head/57. Do not interrupt this step or you may need to start all over again (a new gclient sync may be enough, but you might also need wipe your webrtc_checkout\src folder and start over)._
 
 ## Update your checkout
 To update an existing checkout, you can run
@@ -70,60 +70,66 @@ The first command updates the primary Chromium source repository and rebases any
 The second command syncs the subrepositories to the appropriate versions and re-runs the hooks as needed.
 
 ## Building WebRTC library
-1.  After downloading the code, you can start building the WebRTC library(in working directory `src/`). Edit build/config/compiler/BUILD.gn and set use_rtti = true. You can set build/config/BUILDCONFIG.gn is_debug=false for a release build.
+1.  After downloading the code, you can start you can optionally edit build/config/compiler/BUILD.gn and set use_rtti = true. You can also set build/config/BUILDCONFIG.gn is_debug=false for a release build.
 
   The default configuration is for a 64-bit debug build:
   ```bash
-  gn gen out/Debug_x64
+  gn gen out/Debug_x64 "--args=use_rtti=true"
   ninja -C out/Debug_x64 rtc_base
   ninja -C out/Debug_x64 p2p
   ninja -C out/Debug_x64 field_trial_default
+  ninja -C out/Debug_x64 protobuf_full
   ```  
   To create a 64-bit release build you must edit the GN args and set is_debug = true
   ```bash
-  gn arg out/Release_x64
-  is_debug = false
+  gn gen out/Release_x64 "--args=is_debug = false use_rtti=true"
   ninja -C out/Release_x64 rtc_base
   ninja -C out/Release_x64 p2p
   ninja -C out/Release_x64 field_trial_default
+  ninja -C out/Release_x64 protobuf_full
   ```
 
 
 ## Extract the static libraries 
 
 Currently the libraries we need from out/Debug_x64 and out/Release_x64 are:  
+boringssl.lib;field_trial_default.lib;protobuf_full.lib;rtc_base.lib;
+rtc_base_approved.lib;rtc_p2p.lib;json_writer.obj;json_value.obj;json_reader.obj
   ```bash
-cp ./Debug_x64/boringssl.dll.lib ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/boringssl.lib
-cp ./Debug_x64/obj/webrtc/system_wrappers/field_trial_default.lib ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/third_party/jsoncpp/json_reader.obj ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/third_party/jsoncpp/json_writer.obj ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/third_party/jsoncpp/json_value.obj ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/webrtc/base/rtc_base.lib ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/webrtc/base/rtc_base_approved.lib ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/webrtc/p2p/rtc_p2p.lib ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/boringssl.dll.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/boringssl.lib
+cp ./out/Debug_x64/obj/webrtc/system_wrappers/field_trial_default.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/webrtc/base/rtc_base.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/webrtc/base/rtc_base_approved.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/webrtc/p2p/rtc_p2p.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/third_party/protobuf/protobuf_full.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/third_party/jsoncpp/jsoncpp/json_reader.obj ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/third_party/jsoncpp/jsoncpp/json_writer.obj ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/third_party/jsoncpp/jsoncpp/json_value.obj ../../ipop-project/Tincan/external/lib/debug_x64/win/
 
-cp ./Debug_x64/boringssl.dll.pdb ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/boringssl.pdb
-cp ./Debug_x64/obj/webrtc/system_wrappers/field_trial_default_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/third_party/jsoncpp/jsoncpp_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/webrtc/base/rtc_base_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/webrtc/base/rtc_base_approved_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
-cp ./Debug_x64/obj/webrtc/p2p/rtc_p2p_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/boringssl.dll.pdb ../../ipop-project/Tincan/external/lib/debug_x64/win/boringssl.pdb
+cp ./out/Debug_x64/obj/third_party/jsoncpp/jsoncpp_cc.pdb ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/third_party/protobuf/protobuf_full.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/webrtc/p2p/rtc_p2p_cc.pdb ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/webrtc/base/rtc_base_cc.pdb ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/webrtc/base/rtc_base_approved_cc.pdb ../../ipop-project/Tincan/external/lib/debug_x64/win/
+cp ./out/Debug_x64/obj/webrtc/system_wrappers/field_trial_default_cc.pdb ../../ipop-project/Tincan/external/lib/debug_x64/win/
 
+cp ./out/Release_x64/obj/third_party/boringssl/boringssl.lib ../../ipop-project/Tincan/external/lib/release_x64/win/boringssl.lib
+cp ./out/Release_x64/obj/webrtc/system_wrappers/field_trial_default.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/webrtc/base/rtc_base.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/webrtc/base/rtc_base_approved.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/webrtc/p2p/rtc_p2p.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/third_party/protobuf/protobuf_full.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/third_party/jsoncpp/jsoncpp/json_reader.obj ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/third_party/jsoncpp/jsoncpp/json_writer.obj ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/third_party/jsoncpp/jsoncpp/json_value.obj ../../ipop-project/Tincan/external/lib/release_x64/win/
 
-cp ./Release_x64/obj/third_party/boringssl/boringssl.lib ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/boringssl.lib
-cp ./Release_x64/obj/webrtc/system_wrappers/field_trial_default.lib ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/third_party/jsoncpp/json_reader.obj ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/third_party/jsoncpp/json_writer.obj ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/third_party/jsoncpp/json_value.obj ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/webrtc/base/rtc_base.lib ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/webrtc/base/rtc_base_approved.lib ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/webrtc/p2p/rtc_p2p.lib ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-
-cp ./Release_x64/obj/third_party/boringssl/boringssl_c.pdb ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/webrtc/system_wrappers/field_trial_default_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/third_party/jsoncpp/jsoncpp_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/webrtc/base/rtc_base_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/webrtc/base/rtc_base_approved_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
-cp ./Release_x64/obj/webrtc/p2p/rtc_p2p_cc.pdb ../../workspace/ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/third_party/boringssl/boringssl_c.pdb ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/webrtc/system_wrappers/field_trial_default_cc.pdb ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/third_party/jsoncpp/jsoncpp_cc.pdb ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/webrtc/base/rtc_base_cc.pdb ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/webrtc/base/rtc_base_approved_cc.pdb ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/webrtc/p2p/rtc_p2p_cc.pdb ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/third_party/protobuf/protobuf_full.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/
   ```
 ## Copy the header files for this branch-head
