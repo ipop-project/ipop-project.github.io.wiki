@@ -93,7 +93,7 @@ The second command syncs the subrepositories to the appropriate versions and re-
 ## Extract the static libraries 
 
 Currently the libraries we need from out/Debug_x64 and out/Release_x64 are:  
-boringssl.lib;field_trial_default.lib;protobuf_full.lib;rtc_base.lib;
+boringssl.lib;field_trial_default.lib;protobuf_full.lib;rtc_base.lib;boringssl_asm.lib;
 rtc_base_approved.lib;rtc_p2p.lib;json_writer.obj;json_value.obj;json_reader.obj
   ```bash
 cp ./out/Debug_x64/boringssl.dll.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/boringssl.lib
@@ -114,7 +114,8 @@ cp ./out/Debug_x64/obj/webrtc/base/rtc_base_cc.pdb ../../ipop-project/Tincan/ext
 cp ./out/Debug_x64/obj/webrtc/base/rtc_base_approved_cc.pdb ../../ipop-project/Tincan/external/lib/debug_x64/win/
 cp ./out/Debug_x64/obj/webrtc/system_wrappers/field_trial_default_cc.pdb ../../ipop-project/Tincan/external/lib/debug_x64/win/
 
-cp ./out/Release_x64/obj/third_party/boringssl/boringssl.lib ../../ipop-project/Tincan/external/lib/release_x64/win/boringssl.lib
+cp ./out/Release_x64/obj/third_party/boringssl/boringssl.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
+cp ./out/Release_x64/obj/third_party/boringssl/boringssl_asm.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
 cp ./out/Release_x64/obj/webrtc/system_wrappers/field_trial_default.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
 cp ./out/Release_x64/obj/webrtc/base/rtc_base.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
 cp ./out/Release_x64/obj/webrtc/base/rtc_base_approved.lib ../../ipop-project/Tincan/external/lib/release_x64/win/
@@ -133,3 +134,21 @@ cp ./out/Release_x64/obj/webrtc/p2p/rtc_p2p_cc.pdb ../../ipop-project/Tincan/ext
 cp ./out/Release_x64/obj/third_party/protobuf/protobuf_full.lib ../../ipop-project/Tincan/external/lib/debug_x64/win/
   ```
 ## Copy the header files for this branch-head
+
+  ```bash
+
+mkdir ..\..\ipop-project\Tincan\external\include\webrtc\base
+mkdir ..\..\ipop-project\Tincan\external\include\webrtc\p2p\client
+mkdir ..\..\ipop-project\Tincan\external\include\webrtc\p2p\base
+mkdir ..\..\ipop-project\Tincan\external\include\webrtc\api\video
+mkdir ..\..\ipop-project\Tincan\external\include\webrtc\system_wrappers
+mkdir ..\..\ipop-project\Tincan\external\include\json
+
+cp ./webrtc/*.h ../../ipop-project/Tincan/external/include/webrtc/
+cp ./webrtc/base/*.h ../../ipop-project/Tincan/external/include/webrtc/base
+cp ./webrtc/p2p/client/*.h ../../ipop-project/Tincan/external/include/webrtc/p2p/client
+cp ./webrtc/p2p/base/*.h ../../ipop-project/Tincan/external/include/webrtc/p2p/base
+cp ./third_party/jsoncpp/source/include/json/*.h ../../ipop-project/Tincan/external/include/json
+cp ./webrtc/api/video/video_rotation.h ../../ipop-project/Tincan/external/include/webrtc/api/video/
+cp ./webrtc/system_wrappers/include/stringize_macros.h ../../ipop-project/Tincan/external/include/webrtc/system_wrappers/include
+  ```
