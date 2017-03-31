@@ -11,9 +11,10 @@ These instructions are derived from following links:
 1.  Install dependencies
 
   ```bash
-  sudo apt-get update
-  sudo apt-get install default-jdk pkg-config git subversion make gcc g++ python
-  sudo apt-get install libexpat1-dev libgtk2.0-dev libnss3-dev libssl-dev 
+  sudo apt-get -y update
+  sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9
+  sudo rm /usr/bin/g++
+  sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
   ```
 
 2.  Install the Chromium depot tools
@@ -44,50 +45,72 @@ These instructions are derived from following links:
   ```bash
   cd src
   git branch -r
-  git checkout <branch_name>
+  git checkout branch-heads/57
   ```
 3.  Download the code
   ```bash
   gclient sync
   ```
 
-  **Note:** _The dowload will take a long time because it downloads the whole Chromium repository and dependencies, which are several gigabytes. Do not interrupt this step or you may need to start all over agan (a new gclient sync may be enough, but you might also need to start over cleanly)._
+  **Note:** _The download will take a while, but it no longer downloads the Chromium repository after branch-head/57. Do not interrupt this step or you may need to start all over again (a new gclient sync may be enough, but you might also need wipe your webrtc_checkout\src folder and start over)._
 
-4.  Run dependencies installation script:
-  ```bash
-  ./build/install-build-deps.sh
-  ```
+
+## Update your checkout
+To update an existing checkout, you can run
+```
+git rebase-update
+gclient sync
+```
+The first command updates the primary Chromium source repository and rebases any of your local branches on top of tip-of-tree (aka the Git branch origin/master). If you don't want to use this script, you can also just use git pull or other common Git commands to update the repo.
+
+The second command syncs the subrepositories to the appropriate versions and re-runs the hooks as needed.
 
 ## Building WebRTC library
 1.  After downloading the code, you can start building the WebRTC library(standing in `src/`).
 
   Compile with:
 
-  Debug:
+  The default configuration is for a 64-bit debug build:
   ```bash
-  ninja -C out/Debug
-  ```
-  Release:
+  gn gen out/Debug_x64 "--args=use_rtti=true"
+  ninja -C out/Debug_x64 rtc_base
+  ninja -C out/Debug_x64 p2p
+  ninja -C out/Debug_x64 field_trial_default
+  ninja -C out/Debug_x64 protobuf_full
+  ```  
+  To create a 64-bit release build you must edit the GN args and set is_debug = true
   ```bash
-  ninja -C out/Release
+  gn gen out/Release_x64 "--args=is_debug = false use_rtti=true"
+  ninja -C out/Release_x64 rtc_base
+  ninja -C out/Release_x64 p2p
+  ninja -C out/Release_x64 field_trial_default
+  ninja -C out/Release_x64 protobuf_full
   ```
 
-2.  Extract the static library from out/Debug and out/Release. Currently the libraries we need are:
+## Extract the static libraries 
+
+Currently the libraries we need from out/Debug_x64 and out/Release_x64 are: 
   
   ```bash
-  libboringssl.a libboringssl_asm.a libfield_trial_default.a libjsoncpp.a 
+cp ./out/Debug_x64/libboringssl.so ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+cp ./out/Debug_x64/obj/webrtc/system_wrappers/libfield_trial_default.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+cp ./out/Debug_x64/obj/webrtc/base/librtc_base.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+cp ./out/Debug_x64/obj/webrtc/base/librtc_base_approved.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+cp ./out/Debug_x64/obj/webrtc/p2p/librtc_p2p.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+cp ./out/Debug_x64/obj/third_party/protobuf/libprotobuf_full.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+cp ./out/Debug_x64/obj/third_party/jsoncpp/jsoncpp/json_reader.o ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+cp ./out/Debug_x64/obj/third_party/jsoncpp/jsoncpp/json_writer.o ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+cp ./out/Debug_x64/obj/third_party/jsoncpp/jsoncpp/json_value.o ../../ipop-project/Tincan/external/lib/debug_x64/linux/
 
-  librtc_base.a librtc_base_approved.a librtc_p2p.a librtc_xmllite.a 
 
-  librtc_xmpp.a
+cp ./out/Release_x64/obj/third_party/boringssl/libboringssl.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
+cp ./out/Release_x64/obj/webrtc/system_wrappers/libfield_trial_default.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
+cp ./out/Release_x64/obj/webrtc/base/librtc_base.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
+cp ./out/Release_x64/obj/webrtc/base/librtc_base_approved.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
+cp ./out/Release_x64/obj/webrtc/p2p/librtc_p2p.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
+cp ./out/Release_x64/obj/third_party/protobuf/libprotobuf_full.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
+cp ./out/Release_x64/obj/third_party/jsoncpp/jsoncpp/json_reader.o ../../ipop-project/Tincan/external/lib/release_x64/linux/
+cp ./out/Release_x64/obj/third_party/jsoncpp/jsoncpp/json_writer.o ../../ipop-project/Tincan/external/lib/release_x64/linux/
+cp ./out/Release_x64/obj/third_party/jsoncpp/jsoncpp/json_value.o ../../ipop-project/Tincan/external/lib/release_x64/linux/
   ```
 
-## Building ipop-tincan for Linux
-
-1.  Copy static libraries extracted in previous step to `lib` directory of ipop-tincan repository.
-2.  Build ipop-tincan by entering:
-
-  ```bash
-  make
-  ```
-3.  Then you can get the executable file called `ipop-tincan` in the root directory of the repository.
