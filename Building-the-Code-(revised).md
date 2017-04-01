@@ -11,7 +11,7 @@ You will need a valid configuration file (ipop-config.json) to run ipop!
       sudo apt-get update -y
       sudo apt-get -y upgrade
       sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
-      sudo apt-get install -y python3 python-pip python-dev libexpat1-dev unzip
+      sudo apt-get install -y python3 python-pip python-dev
       sudo pip install sleekxmpp psutil
       sudo rm /usr/bin/g++
       sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
@@ -22,7 +22,7 @@ You will need a valid configuration file (ipop-config.json) to run ipop!
       yum -y update
       yum install -y centos-release-scl-rh
       yum install -y devtoolset-3-gcc-c++ rh-python35
-      yum install -y git expat-devel nss-devel openssl-devel
+      yum install -y git nss-devel openssl-devel
       scl enable devtoolset-3 bash
       scl enable rh-python35 bash
       curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
