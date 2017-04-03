@@ -12,7 +12,7 @@ You will need a valid configuration file (ipop-config.json) to run ipop!
       sudo apt-get -y upgrade
       sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
       sudo apt-get install -y python3 python-pip python-dev
-      sudo pip install sleekxmpp psutil
+      sudo pip install sleekxmpp psutil pystun
       sudo rm /usr/bin/g++
       sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
 
@@ -28,7 +28,7 @@ You will need a valid configuration file (ipop-config.json) to run ipop!
       curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
       python get-pip.py
       yum install -y python-devel.x86_64
-      pip install sleekxmpp psutil
+      pip install sleekxmpp psutil pystun
 
 
 Open a new terminal as the regular (non-root) user
