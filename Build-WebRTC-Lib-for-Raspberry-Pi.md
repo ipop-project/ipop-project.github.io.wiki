@@ -1,3 +1,4 @@
+It should be similar to [Building the WebRTC lib for Linux].
 Run the following commands:
 
 ```
@@ -53,4 +54,5 @@ cp ./out/release-x64/obj/webrtc/p2p/librtc_p2p.a ../../ipop-project/Tincan/exter
 cp ./out/release-x64/obj/third_party/protobuf/libprotobuf_lite.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
 ```
 
-https://github.com/ipop-project/ipop-project.github.io/wiki/Building-the-WebRTC-lib-for-Linux
+
+[Building the WebRTC lib for Linux]: https://github.com/ipop-project/ipop-project.github.io/wiki/Building-the-WebRTC-lib-for-Linux
