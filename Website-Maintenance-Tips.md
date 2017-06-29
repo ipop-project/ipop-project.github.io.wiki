@@ -11,3 +11,7 @@ While using custom or unsupported plugins, it is necessary to upload the static 
 # Change GitHub Settings
 
 ```Settings > GitHub Pages > Source > gh-pages branch > Save```
+
+# Page Layouts
+
+Page layout for pages without the sidebar is 'splash' and for pages with the sidebar is 'single'. Default page layout is 'single' which can be changed in '_config.yml'.
