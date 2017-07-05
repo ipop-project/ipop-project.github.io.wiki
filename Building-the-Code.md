@@ -32,4 +32,6 @@ If building on CentOS 7 update line 13 of your Makefile.
   make
   ```
 
-The generated binary _ipop-tincan_ is located at `~/workspace/ipop-project/Tincan/trunk/out/release/x64`
+The created binary is at `~/workspace/ipop-project/Tincan/trunk/out/release/x64/ipop-tincan`
+
+The next step is to use this executable to [deploy and run](https://github.com/ipop-project/ipop-project.github.io/wiki/Running-a-development-build) an IPOP-VPN instance.
