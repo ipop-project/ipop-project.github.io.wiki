@@ -1,4 +1,4 @@
-These instructions are only for building the source code at the HEAD of the Tincan repository Master branch.  
+### NOTE: These instructions are only for building the [source code](https://github.com/ipop-project/Tincan) at the HEAD of the Tincan repository Master branch. We are unable to provide instructions for building previous versions. 
 ## Install dependencies
 1.  On Ubuntu 16.04  
     ```bash   
