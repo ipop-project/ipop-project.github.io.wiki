@@ -5,7 +5,7 @@ Note: Current version only tested on Ubuntu 16.04 VM
 #### Modes
 * IPOP GroupVPN test
     * Create a separate instance of IPOP-VPN in GroupVPN Mode in each specified lxc container
-* IPOP Switch-Mode test
+* IPOP Switch-Mode test ( In Development) 
    * Create instance of IPOP-VPN on host machine which is added to lxc-bridge to connect unmanaged containers to IPOP-VPN
 #### Setup for IPOP GroupVPN test
 1. Run scale test script, Enter `./scale_test.sh`
