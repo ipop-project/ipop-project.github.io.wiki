@@ -13,7 +13,7 @@ Note: Current version only tested on Ubuntu 16.04 VM
 2. Run scale test script, Enter `./scale_test.sh`
 3. When prompted for mode selection, type `classic-mode`
 4. Run `configure` (Install dependencies needed on host machine and for default container from which nodes are cloned from with the `containers-create` command)
-5. Next `containers-create` (Create and start specified number of containers, build ipop src, and copy built ipop files to each container)
+5. Next `containers-create` (Create and start specified number of containers, build ipop src, choose ipop network topology configuration and copy built ipop files to each container)
 6. If visualizer option was enabled while running `containers-create` command run `visualizer-start` (Starts up two processes on host machine one running Net Visualizer found at http://localhost:8888/IPOP)
 7. Run `ipop-run`(Start up ipop processes on lxc nodes)
 #### Setup for IPOP Switch-Mode
