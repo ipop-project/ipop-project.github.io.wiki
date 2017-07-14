@@ -1,4 +1,6 @@
 # IPOP Scale Test
+Scale-Test can be found in Release Management Repo under test directory: https://github.com/ipop-project/Release-Management
+
 Note: Current version only tested on Ubuntu 16.04 VM
 #### Modes
 * IPOP GroupVPN test
