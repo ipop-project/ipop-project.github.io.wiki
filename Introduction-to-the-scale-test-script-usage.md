@@ -8,12 +8,14 @@ Note: Current version only tested on Ubuntu 16.04 VM
 * IPOP Switch-Mode test ( In Development) 
    * Create instance of IPOP-VPN on host machine which is added to lxc-bridge to connect unmanaged containers to IPOP-VPN
 #### Setup for IPOP GroupVPN test
-1. Run scale test script, Enter `./scale_test.sh`
-2. When prompted for mode selection, type `classic-mode`
-3. Run `configure` (Install dependencies needed on host machine and for default container from which nodes are cloned from with the `containers-create` command)
-4. Next `containers-create` (Create and start specified number of containers, build ipop src, and copy built ipop files to each container)
-5. If visualizer option was enabled while running `containers-create` command run `visualizer-start` (Starts up two processes on host machine one running Net Visualizer found at http://localhost:8888/IPOP)
-6. Run `ipop-run`(Start up ipop processes on lxc nodes)
+1. `git clone https://github.com/ipop-project/Release-Management`
+2. `cd  ./Release-Management/Test/ipop-scale-test`
+2. Run scale test script, Enter `./scale_test.sh`
+3. When prompted for mode selection, type `classic-mode`
+4. Run `configure` (Install dependencies needed on host machine and for default container from which nodes are cloned from with the `containers-create` command)
+5. Next `containers-create` (Create and start specified number of containers, build ipop src, and copy built ipop files to each container)
+6. If visualizer option was enabled while running `containers-create` command run `visualizer-start` (Starts up two processes on host machine one running Net Visualizer found at http://localhost:8888/IPOP)
+7. Run `ipop-run`(Start up ipop processes on lxc nodes)
 #### Setup for IPOP Switch-Mode
 * The steps for setting up IPOP-VPN in scale test environment are the same as setting up the scale test for GroupVPN Mode with exception to:
     * When prompted for mode selection, type `switch-mode`
