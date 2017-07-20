@@ -11,20 +11,30 @@ Note: Current version only tested on Ubuntu 16.04 VM
 1. `git clone https://github.com/ipop-project/Release-Management`
 2. `cd  ./Release-Management/Test/ipop-scale-test`
 2. Run scale test script, Enter `./scale_test.sh`
-3. When prompted for mode selection, type `classic-mode`
+3. When prompted for mode selection, type `classic`
 4. Run `configure` (Install dependencies needed on host machine and for default container from which nodes are cloned from with the `containers-create` command)
 5. Next `containers-create` (Create and start specified number of containers, build IPOP src, choose IPOP network topology configuration and copy built IPOP files to each container)
 6. If visualizer option was enabled while running `containers-create` command run `visualizer-start` (Starts up two processes on host machine one running Net Visualizer found at http://localhost:8888/IPOP)
 7. Run `ipop-run`(Start up IPOP processes on lxc nodes)
 #### Setup for IPOP Switch-Mode
 * The steps for setting up IPOP-VPN in scale test environment are the same as setting up the scale test for GroupVPN Mode with exception to:
-    * When prompted for mode selection, type `switch-mode`
+    * When prompted for mode selection, type `switch`
     * Between `configure` and `containers-create` commands run `configure-external-node`. This command will setup an instance of IPOP switch-mode on the specified host. A xmpp server address must be given which should be the ip address of the current server reachable by the external host.
     * After IPOP has been run, the ipop-tap network interface must be added to the lxc bridge with `brctl addif lxcbr0 ipop_tap0`
 
 #### Testing Environment
 *  `logs` aggregates controller and tincan logs on host machine under logs directory along with a file with information on the status of each lxc container
-* `ipop-test` begins a IPOP scale testing shell to carry out connectivity and performance testing built on tools such as iperf and ping (Currently only for group-vpn testing between lxc-containers). Once in the interactive shell type `help` for more information about the commands available.
+* `ipop-test` begins a IPOP scale testing shell to carry out connectivity and performance testing built on tools such as iperf and ping (Currently only for group-vpn testing between lxc-containers). Once in the interactive shell type `help` for more information about the commands available. Data from tests are stored in local mongodb program.
+   * Instructions for viewing data from tests with Robomongo GUI
+       1. To download and run 
+          ```bash
+          wget https://download.robomongo.org/1.1.1/linux/robo3t-1.1.1-linux-x86_64-c93c6b0.tar.gz #Download zipped src
+          tar -xf robo3t-1.1.1-linux-x86_64-c93c6b0.tar.gz #Unzip src to sub directory
+          ./robo3t-1.1.1-linux-x86_64-c93c6b0/bin/robo3t #Run Robomongo
+          ```
+       4. Create new connection to localhost:27017 and connect. Data will be in ipopdb database under iperf and ping collections
+
+
 #### Tear Down
 * Run `containers-del` (Destroy all lxc node labeled containers)
 * Run `visualizer-stop` (Stop visualizer processes)
@@ -65,6 +75,8 @@ All commands/arguments are optional upon script call. If no command/argument is 
     * Kill IPOP processes on specified node for group-vpn or on host for switch-mode
     * Arguments:
         1. [container_to_kill] - Only for group-vpn mode. Enter number of node to kill IPOP on or # to kill IPOP on all nodes.
+* `ipop-status`
+    * View status of ipop processes for each container. Currently only for group-vpn mode
 * `ipop-tests`
     * Run testing shell. Currently only for testing group-vpn mode
 * `logs`
@@ -73,3 +85,5 @@ All commands/arguments are optional upon script call. If no command/argument is 
     * Start visualizer on host machine
 * `visualizer-stop`
     * Stop visualizer process on host machine
+* `visualizer-status`
+    * View status of visualizer
