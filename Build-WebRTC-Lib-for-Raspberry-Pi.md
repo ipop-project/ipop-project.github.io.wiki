@@ -20,10 +20,9 @@ cd src/
 git checkout branch-heads/57
 ./build/install-build-deps.sh
 ./build/linux/sysroot_scripts/install-sysroot.py --arch=arm
-gclient sync
-gclient runhooks
 
 gn gen out/debug-x64 --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=true'
+gclient runhooks
 ninja -C out/debug-x64 boringssl field_trial_default protobuf_lite p2p base jsoncpp
 
 gn gen out/release-x64 --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=false'
