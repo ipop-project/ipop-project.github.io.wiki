@@ -28,6 +28,7 @@ gclient runhooks
 ninja -C out/debug-x64 boringssl field_trial_default protobuf_lite p2p base jsoncpp
 
 gn gen out/release-x64 --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=false'
+gclient runhooks
 ninja -C out/release-x64 boringssl field_trial_default protobuf_lite p2p base jsoncpp
 ```
 ## Extract the Static Libraries
