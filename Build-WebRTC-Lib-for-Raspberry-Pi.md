@@ -10,26 +10,25 @@ sudo git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git 
 echo "export PATH=/opt/depot_tools:\$PATH" | sudo tee /etc/profile.d/depot_tools.sh
 sudo git clone https://github.com/raspberrypi/tools.git /opt/rpi_tools
 echo "export PATH=/opt/rpi_tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin:\$PATH" | sudo tee /etc/profile.d/rpi_tools.sh
-sudo chown vd:vd /opt/depot_tools /opt/rpi_tools
+sudo chown -R vd:vd /opt/depot_tools /opt/rpi_tools
 source /etc/profile
 sudo debootstrap --arch armhf --foreign --include=g++,libasound2-dev,libpulse-dev,libudev-dev,libexpat1-dev,libnss3-dev,libgtk2.0-dev wheezy rootfs
 sudo cp /usr/bin/qemu-arm-static rootfs/usr/bin/
 sudo chroot rootfs /debootstrap/debootstrap --second-stage
 find rootfs/usr/lib/arm-linux-gnueabihf -lname '/*' -printf '%p %l\n' | while read link target; do sudo ln -snfv "../../..${target}" "${link}"; done
 find rootfs/usr/lib/arm-linux-gnueabihf/pkgconfig -printf "%f\n" | while read target; do sudo ln -snfv "../../lib/arm-linux-gnueabihf/pkgconfig/${target}" rootfs/usr/share/pkgconfig/${target}; done
-fetch --no-history --nohooks webrtc
+fetch webrtc
 cd src/
 git checkout branch-heads/57
+gclient sync
 ./build/install-build-deps.sh
 ./build/linux/sysroot_scripts/install-sysroot.py --arch=arm
 
-gn gen out/debug-x64 --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=true'
-gclient runhooks
-ninja -C out/debug-x64 boringssl field_trial_default protobuf_lite p2p base jsoncpp
+gn gen out/debug --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=true'
+ninja -C out/debug boringssl field_trial_default protobuf_lite p2p base jsoncpp
 
-gn gen out/release-x64 --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=false'
-gclient runhooks
-ninja -C out/release-x64 boringssl field_trial_default protobuf_lite p2p base jsoncpp
+gn gen out/release --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=false'
+ninja -C out/release boringssl field_trial_default protobuf_lite p2p base jsoncpp
 ```
 ## Extract the Static Libraries
 ```
