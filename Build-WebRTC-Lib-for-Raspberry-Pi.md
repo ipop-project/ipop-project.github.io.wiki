@@ -11,9 +11,7 @@ sudo git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git 
 echo "export PATH=/opt/depot_tools:\$PATH" | sudo tee /etc/profile.d/depot_tools.sh
 
 sudo git clone https://github.com/raspberrypi/tools.git /opt/rpi_tools
-echo "export PATH=/opt/rpi_tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin:\$PATH" | sudo tee 
-
-/etc/profile.d/rpi_tools.sh
+echo "export PATH=/opt/rpi_tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin:\$PATH" | sudo tee /etc/profile.d/rpi_tools.sh
 
 sudo chmod -R 755 /opt/depot_tools /opt/rpi_tools
 source /etc/profile
