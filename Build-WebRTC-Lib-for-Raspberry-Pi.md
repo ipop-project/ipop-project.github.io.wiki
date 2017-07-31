@@ -4,7 +4,7 @@
 ```
 sudo apt update && sudo apt install debootstrap qemu-user-static
 
-mkdir -p webrtc-checkout && cd webrtc-checkout/
+mkdir -p workspace/webrtc-checkout && cd workspace/webrtc-checkout/
 
 sudo git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git /opt/depot_tools
 echo "export PATH=/opt/depot_tools:\$PATH" | sudo tee /etc/profile.d/depot_tools.sh
