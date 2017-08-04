@@ -10,7 +10,7 @@ If you want to build WebRTC libraries for IPOP, follow the instructions. It has 
 ```
 sudo apt update && sudo apt install debootstrap qemu-user-static
 
-mkdir -p ~/workspace/webrtc-checkout && cd ~/workspace/webrtc-checkout/
+mkdir -p webrtc-checkout && cd webrtc-checkout/
 
 sudo git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git /opt/depot_tools
 echo "export PATH=/opt/depot_tools:\$PATH" | sudo tee /etc/profile.d/depot_tools.sh
@@ -46,29 +46,44 @@ gn gen out/release --args='target_os="linux" target_cpu="arm" enable_iterator_de
 ninja -C out/release boringssl field_trial_default protobuf_lite p2p base jsoncpp
 ```
 ## Extract the Static Libraries for Building IPOP TinCan
+
+### Get TinCan Codebase
+
 ```
-ar -rcs /home/$USER/workspace/ipop-project/Tincan/external/lib/debug_x64/linux/libboringssl_asm.a out/debug/obj/third_party/boringssl/boringssl_asm/aes-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/aesni-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/bsaes-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/vpaes-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/rsaz-avx2.o out/debug/obj/third_party/boringssl/boringssl_asm/x86_64-mont.o out/debug/obj/third_party/boringssl/boringssl_asm/x86_64-mont5.o out/debug/obj/third_party/boringssl/boringssl_asm/chacha-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/p256-x86_64-asm.o out/debug/obj/third_party/boringssl/boringssl_asm/md5-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/aesni-gcm-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/ghash-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/rdrand-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/sha1-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/sha256-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/sha512-x86_64.o out/debug/obj/third_party/boringssl/boringssl_asm/x25519-asm-x86_64.o
+cd ~/workspace/
+git clone https://github.com/ipop-project/Tincan.git
+```
+### Copy the WebRTC Libraries to TinCan
 
-ar -rcs /home/$USER/workspace/ipop-project/Tincan/external/lib/debug_x64/linux/libjsoncpp.a out/debug/obj/third_party/jsoncpp/jsoncpp/json_reader.o out/debug/obj/third_party/jsoncpp/jsoncpp/json_value.o out/debug/obj/third_party/jsoncpp/jsoncpp/json_writer.o
+Switch to the workspace directory:
+```
+cd ~/workspace/
+```
+**Debug Libraries**
+```
+ar -rcs ipop-project/Tincan/external/lib/debug/arm7/rpi/libboringssl_asm.a webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/aes-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/armv4-mont.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/chacha-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/ghashv8-armx32.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/sha1-armv4-large.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/sha512-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/aesv8-armx32.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/bsaes-armv7.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/ghash-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/poly1305_arm_asm.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/sha256-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/x25519-asm-arm.o
 
-cp ./out/debug/obj/third_party/boringssl/libboringssl.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
-cp ./out/debug/obj/webrtc/system_wrappers/libfield_trial_default.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
-cp ./out/debug/obj/webrtc/base/librtc_base.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
-cp ./out/debug/obj/webrtc/base/librtc_base_approved.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
-cp ./out/debug/obj/webrtc/p2p/librtc_p2p.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
-cp ./out/debug/obj/third_party/protobuf/libprotobuf_lite.a ../../ipop-project/Tincan/external/lib/debug_x64/linux/
+ar -rcs ipop-project/Tincan/external/lib/debug/arm7/rpi/libjsoncpp.a webrtc-checkout/src/out/debug/obj/third_party/jsoncpp/jsoncpp/json_reader.o webrtc-checkout/src/out/debug/obj/third_party/jsoncpp/jsoncpp/json_value.o webrtc-checkout/src/out/debug/obj/third_party/jsoncpp/jsoncpp/json_writer.o
 
+cp webrtc-checkout/src/out/debug/obj/third_party/boringssl/libboringssl.a ipop-project/Tincan/external/lib/debug/arm7/rpi/
+cp webrtc-checkout/src/out/debug/obj/webrtc/system_wrappers/libfield_trial_default.a ipop-project/Tincan/external/lib/debug/arm7/rpi/
+cp webrtc-checkout/src/out/debug/obj/webrtc/base/librtc_base.a ipop-project/Tincan/external/lib/debug/arm7/rpi/
+cp webrtc-checkout/src/out/debug/obj/webrtc/base/librtc_base_approved.a ipop-project/Tincan/external/lib/debug/arm7/rpi/
+cp webrtc-checkout/src/out/debug/obj/webrtc/p2p/librtc_p2p.a ipop-project/Tincan/external/lib/debug/arm7/rpi/
+cp webrtc-checkout/src/out/debug/obj/third_party/protobuf/libprotobuf_lite.a ipop-project/Tincan/external/lib/debug/arm7/rpi/
+```
+**Release Libraries**
+```
+ar -rcs ipop-project/Tincan/external/lib/release/arm7/rpi/libboringssl_asm.a webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/aes-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/armv4-mont.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/chacha-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/ghashv8-armx32.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/sha1-armv4-large.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/sha512-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/aesv8-armx32.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/bsaes-armv7.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/ghash-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/poly1305_arm_asm.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/sha256-armv4.o webrtc-checkout/src/out/debug/obj/third_party/boringssl/boringssl_asm/x25519-asm-arm.o
 
-ar -rcs /home/$USER/workspace/ipop-project/Tincan/external/lib/release/linux/libboringssl_asm.a out/release/obj/third_party/boringssl/boringssl_asm/aes-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/aesni-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/bsaes-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/vpaes-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/rsaz-avx2.o out/release/obj/third_party/boringssl/boringssl_asm/x86_64-mont.o out/release/obj/third_party/boringssl/boringssl_asm/x86_64-mont5.o out/release/obj/third_party/boringssl/boringssl_asm/chacha-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/p256-x86_64-asm.o out/release/obj/third_party/boringssl/boringssl_asm/md5-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/aesni-gcm-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/ghash-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/rdrand-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/sha1-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/sha256-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/sha512-x86_64.o out/release/obj/third_party/boringssl/boringssl_asm/x25519-asm-x86_64.o
+ar -rcs /home/$USER/workspace/ipop-project/Tincan/external/lib/release/arm7/rpi/libjsoncpp.a out/release/obj/third_party/jsoncpp/jsoncpp/json_reader.o out/release/obj/third_party/jsoncpp/jsoncpp/json_value.o out/release/obj/third_party/jsoncpp/jsoncpp/json_writer.o
 
-ar -rcs /home/$USER/workspace/ipop-project/Tincan/external/lib/release/linux/libjsoncpp.a out/release/obj/third_party/jsoncpp/jsoncpp/json_reader.o out/release/obj/third_party/jsoncpp/jsoncpp/json_value.o out/release/obj/third_party/jsoncpp/jsoncpp/json_writer.o
-
-cp ./out/release/obj/third_party/boringssl/libboringssl.a ../../ipop-project/Tincan/external/lib/release/linux/
-cp ./out/release/obj/webrtc/system_wrappers/libfield_trial_default.a ../../ipop-project/Tincan/external/lib/release/linux/
-cp ./out/release/obj/webrtc/base/librtc_base.a ../../ipop-project/Tincan/external/lib/release/linux/
-cp ./out/release/obj/webrtc/base/librtc_base_approved.a ../../ipop-project/Tincan/external/lib/release/linux/
-cp ./out/release/obj/webrtc/p2p/librtc_p2p.a ../../ipop-project/Tincan/external/lib/release/linux/
-cp ./out/release/obj/third_party/protobuf/libprotobuf_lite.a ../../ipop-project/Tincan/external/lib/release/linux/
+cp webrtc-checkout/src/out/release/obj/third_party/boringssl/libboringssl.a ../../ipop-project/Tincan/external/lib/release/arm7/rpi/
+cp webrtc-checkout/src/out/release/obj/webrtc/system_wrappers/libfield_trial_default.a ../../ipop-project/Tincan/external/lib/release/arm7/rpi/
+cp webrtc-checkout/src/out/release/obj/webrtc/base/librtc_base.a ../../ipop-project/Tincan/external/lib/release/arm7/rpi/
+cp webrtc-checkout/src/out/release/obj/webrtc/base/librtc_base_approved.a ../../ipop-project/Tincan/external/lib/release/arm7/rpi/
+cp webrtc-checkout/src/out/release/obj/webrtc/p2p/librtc_p2p.a ../../ipop-project/Tincan/external/lib/release/arm7/rpi/
+cp webrtc-checkout/src/out/release/obj/third_party/protobuf/libprotobuf_lite.a ../../ipop-project/Tincan/external/lib/release/arm7/rpi/
 ```
 
 [our latest release]: https://github.com/ipop-project/Downloads/releases
