@@ -54,7 +54,7 @@ If on CentOS 7
   cd workspace/ipop-project/
   git clone https://github.com/ipop-project/Tincan
   git clone https://github.com/ipop-project/Controllers
-  cd ipop-tincan
+  cd Tincan
   cd trunk/build/
   make
   cp -f ../out/release/x64/ipop-tincan ../../../../ipop-vpn/
