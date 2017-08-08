@@ -6,7 +6,6 @@ You will need a valid configuration file (ipop-config.json) to run ipop!
 
  a. For Ubuntu 16.04
 
-      sudo add-apt-repository ppa:ubuntu-toolchain-r/test
       sudo apt-get update -y
       sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
       sudo apt-get install -y python3 python-pip python-dev
