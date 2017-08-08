@@ -90,6 +90,8 @@ cp webrtc-checkout/src/out/release/obj/webrtc/p2p/librtc_p2p.a ipop-project/Tinc
 cp webrtc-checkout/src/out/release/obj/third_party/protobuf/libprotobuf_lite.a ipop-project/Tincan/external/lib/release/arm7/rpi/
 ```
 
+Now you can [build IPOP TinCan binary] on the Raspberry Pi, itself.
+
 [our latest release]: https://github.com/ipop-project/Downloads/releases
 [Tincan/external/lib/]: https://github.com/ipop-project/Tincan/tree/master/external/lib
 [build IPOP TinCan binary]: #
