@@ -8,14 +8,24 @@ You will need a valid configuration file (ipop-config.json) to run ipop!
 
       sudo add-apt-repository ppa:ubuntu-toolchain-r/test
       sudo apt-get update -y
-      sudo apt-get -y upgrade
       sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
       sudo apt-get install -y python3 python-pip python-dev
       sudo pip install sleekxmpp psutil pystun
       sudo rm /usr/bin/g++
       sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
 
- b. For CentOS 7
+
+ b. For Raspbian Jessi on Raspberry Pi
+
+      sudo apt-get update -y
+      sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
+      sudo apt-get install -y python3 python-pip python-dev
+      sudo pip install sleekxmpp psutil pystun
+      sudo rm /usr/bin/g++
+      sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
+
+
+ c. For CentOS 7
 
       su
       yum -y update
