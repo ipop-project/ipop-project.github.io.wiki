@@ -29,8 +29,10 @@ cp -f ../out/release/arm7/ipop-tincan ../../../../ipop-vpn/
 cd ../../../Controllers
 cp -rf ./controller/ ../../ipop-vpn/
 ```
-**Note:** You will need a valid configuration file (ipop-config.json) to run IPOP.
-In another new terminal, go to the directory you have your config file and copy the file to the `config` directory:
+
+#Copy Configuration File
+
+You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 ```
 cp ipop-config.json ~/workspace/ipop-vpn/config
 ```
