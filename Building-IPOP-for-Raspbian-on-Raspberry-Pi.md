@@ -30,7 +30,7 @@ cd ../../../Controllers
 cp -rf ./controller/ ../../ipop-vpn/
 ```
 
-#Copy Configuration File
+# Copy Configuration File
 
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 ```
