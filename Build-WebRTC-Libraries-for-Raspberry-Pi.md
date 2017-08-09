@@ -9,7 +9,7 @@ If you want to build WebRTC libraries for IPOP yourself, follow the instructions
 **Estimated Time: 1/2 Hour**
 
 ## Install Toolchain
-```
+```dash
 sudo apt update && sudo apt install debootstrap qemu-user-static
 
 mkdir -p ~/workspace/webrtc-checkout && cd ~/workspace/webrtc-checkout/
