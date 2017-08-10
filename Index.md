@@ -1,3 +1,4 @@
+# Table of Contents
 ## IPOP Quick Guide
 
 | Title | Operating System or Platform | Estimated Time | Required for Running IPOP
