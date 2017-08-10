@@ -4,7 +4,7 @@ The following instructions are for Ubuntu 14.04 or higher.
 
 ### Using IPOP Scale-Test (XMPP/STUN/TURN)
 
-IPOP scale test installs and configures instances of ejabberd and a
+IPOP scale test installs and configures an instance of ejabberd and a
 turnserver to provide support for the internal IPOP Nodes (IPOP inside LXC containers) in addition to external nodes. The `configure` step provides the installation and configuration
 of these services automatically. Full Instructions for running the scale test 
 can be found here:
