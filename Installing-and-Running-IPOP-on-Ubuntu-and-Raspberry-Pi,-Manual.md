@@ -1,4 +1,4 @@
-**Tested on: Ubuntu 16.04 Desktop x64**
+**Tested on: Ubuntu 16.04 Desktop x64 and Raspbian Jessie on Raspberry Pi 3**
 
 **Estimated Time: 10 Minutes**
 
@@ -18,8 +18,8 @@ Download the proper version of IPOP from [our latest release].
 Then go to the download directory and extract the file (Put in the actual file name):
 
 ```shell
-tar -xzvf ipop-v\**.\**.\*_ubuntu.tar.gz
-cd ipop-v\**.\**.\*_ubuntu
+tar -xzvf ipop-vxxx.tar.gz
+cd ipop-vxxx
 ```
 
 # Copy Configuration File
