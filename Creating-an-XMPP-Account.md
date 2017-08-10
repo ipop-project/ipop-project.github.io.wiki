@@ -6,4 +6,31 @@ You need at least one XMPP user to run IPOP. If you don't have any, you may crea
 - Pick [Register > xmpp.is](https://xmpp.is/register/xmpp_is/) from the top menu.
 - Choose a username and password and register your free account.
 
-In order to use IPOP, you need to enter your XMPP username and password in the IPOP configuration file, ipop-config.json.
+In order to use IPOP, you need to enter your XMPP username and password in the IPOP configuration file, `ipop-config.json`. For instance, it would be like this:
+
+```json
+.
+.
+.
+  "XmppClient": {
+    "XmppDetails": [
+      {
+        "AddressHost": "XMPP.IS",
+        "Port": "5222",
+        "TapName": "ipop_tap0",
+        "AuthenticationMethod": "password",
+        "Username": "YOUR_USERNAME@XMPP.IS",
+        "Password": "YOUR_PASSWORD",
+        "TrustStore": "/etc/ssl/certs/ca-certificates.crt",
+        "CertDirectory": "/home/certs/",
+        "CertFile": "publickey.crt",
+        "Keyfile": "priavetkey.crt",
+        "AcceptUntrustedServer": true
+      }
+    ],
+    "TimerInterval": 10
+  },
+.
+.
+.
+```
