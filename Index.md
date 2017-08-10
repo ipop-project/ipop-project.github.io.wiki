@@ -3,7 +3,7 @@
 | Title | Operating System or Platform | Estimated Time | Required for Running IPOP
 |---|:---:|:---:|:---:
 | Building WebRTC Libraries | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() |  30 mins | No
-| Building IPOP Codebase | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | 10 mins | No
+| Building IPOP Code | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | 10 mins | No
 | Installing IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | 10 mins | Yes
 | Running IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | < 5 mins | Yes
 | Removing IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | < 5 mins | No
@@ -18,7 +18,7 @@
     - [Raspberry Pi]()
     - [Windows]()
     - [CentOS]()
-  - Building IPOP Codebase
+  - Building IPOP Code
     - [Ubuntu]()
     - [Raspberry Pi]()
     - [Windows]()
