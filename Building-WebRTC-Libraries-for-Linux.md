@@ -73,6 +73,8 @@ cd ~/workspace/
 Create `ipop-project` directory and download the TinCan repository there:
 ```shell
 mkdir -p ipop-project/ && git clone https://github.com/ipop-project/Tincan.git ipop-project/Tincan
+```
+
 ### Copy the WebRTC Libraries to TinCan
 
 These freshly built libraries will replace the existing libraries.
