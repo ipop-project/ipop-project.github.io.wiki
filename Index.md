@@ -9,7 +9,7 @@
 | Installing and Running IPOP, Automatic | [Ubuntu, Raspberry Pi, and CentOS](Installing-and-Running-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Automatic) | 10 mins | No
 | Removing IPOP | [Ubuntu, Raspbery Pi, and CentOS](Removing-IPOP-from-Ubuntu,-Raspberry-Pi,-and-CentOS) \| [Windows]() | < 5 mins | No
 | Creating an XMPP Account | [Ubuntu, Raspberry Pi, Windows, and CentOS](Creating-an-XMPP-Account) | < 5 mins | Yes
-| Editing IPOP Configuration File | [Ubuntu, Raspberry Pi, Windows, and CentOS]() | < 5 mins | Yes
+| Editing IPOP Configuration File | [Ubuntu, Raspberry Pi, Windows, and CentOS](Configuration) | < 5 mins | Yes
 | Using IPOP Scale-Test | [Ubuntu]() | 30 mins | No
 
 ## IPOP Quick Guide
