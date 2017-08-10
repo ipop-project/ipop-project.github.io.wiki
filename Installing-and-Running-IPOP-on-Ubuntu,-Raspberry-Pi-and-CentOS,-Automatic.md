@@ -10,7 +10,7 @@ sudo -i
 
 ## Prerequisite
 
-If the 'wget' package is not installed, you will need to install it:
+If the `wget` package is not installed, you will need to install it:
 
 **In Ubuntu:**
 
