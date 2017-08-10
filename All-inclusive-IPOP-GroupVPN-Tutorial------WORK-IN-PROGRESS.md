@@ -1,16 +1,16 @@
 ## Description
 
-This tutorial guides you through the deployment of an IPOP GroupVPN virtual network to provide you with a hands-on experience of the system's functionality and how to configure/run IPOP. It is pre-configured to work within a single Ubuntu 15.04 VMware/VirtualBox VM to make it easy for anyone to reproduce it on their own computers and test-drive IPOP for the first time. The tutorial deploys all services IPOP uses (XMPP, STUN, TURN), as well as 20 IPOP nodes on 20 LXC containers within the VM. 
+This tutorial guides you through the deployment of an IPOP GroupVPN virtual network to provide you with a hands-on experience of the system's functionality and how to configure/run IPOP. It is pre-configured to work within a single Ubuntu 16.04 VMware/VirtualBox VM to make it easy for anyone to reproduce it on their own computers and test-drive IPOP for the first time. The tutorial deploys all services IPOP uses (XMPP, STUN, TURN), as well as 20 IPOP nodes on 20 LXC containers within the VM. 
 
 ## Usage
 
 #### Preparing your virtual machine
 
-You will need a 64-bit Ubuntu 15.04 VM to run this tutorial. It has been tested on [this osboxes.org VMware image](http://www.osboxes.org/ubuntu/#ubuntu-15_04-vmware)
+You will need a 64-bit Ubuntu 16.04 VM to run this tutorial. It has been tested on [this osboxes.org VMware image](http://www.osboxes.org/ubuntu/#ubuntu-16-04-vmware)
 
 ##### Getting your virtual machine ready
 
-You will need to install a few packages (note: if you use the osboxes.org VMware Ubuntu 15.04 image, the default root password is: osboxes.org )
+You will need to install a few packages (note: if you use the osboxes.org VMware Ubuntu 16.04 image, the default root password is: osboxes.org )
 
     sudo apt-get update
     sudo apt-get install git
@@ -22,9 +22,8 @@ Now, you have to enable ssh on the VM. To do this, follow the below steps
 `sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.factory-defaults`  
 `sudo chmod a-w /etc/ssh/sshd_config.factory-defaults`  
    
-If using Ubuntu 14.04  
-    `sudo restart ssh`  
-If using Ubuntu15.04 or higher  
+ 
+If using Ubuntu16.04  
    `sudo systemctl restart ssh`  
 Logout and Login to the guest, find out the address on which guest is running-  
 ```bash
@@ -86,7 +85,7 @@ Check that you can ssh and sudo locally to your VM - the following commands shou
 This tutorial uses scale-test, an automated test script that install and configures all software needed to run a test IPOP network of a few nodes.
 
     cd
-    git clone https://github.com/ssabogal/ipop-gvpn-scale-test.git
+    https://github.com/ipop-project/Release-Management
 
 ##### Setup the configuration
 
