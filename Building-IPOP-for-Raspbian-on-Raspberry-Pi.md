@@ -24,6 +24,12 @@ git clone https://github.com/ipop-project/Tincan
 git clone https://github.com/ipop-project/Controllers
 cd Tincan
 cd trunk/build/
+```
+Edit `~/workspace/ipop-project/Tincan/trunk/build/config.mk` and change the default make parameters to Raspberry Pi's:
+
+> #To build Raspberry Pi set ARCH=arm7 and PLAT=rpi
+Then continue to make:
+```
 make
 cp -f ../out/release/arm7/ipop-tincan ../../../../ipop-vpn/
 cd ../../../Controllers
