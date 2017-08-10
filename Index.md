@@ -1,6 +1,6 @@
 # Table of Contents
 
-## IPOP Quick Guide - For End Users
+## IPOP Quick Guide - Getting Started
 
 | Title | Operating System / Platform | Estimated Time |
 |---|:---:|:---:|
@@ -8,7 +8,7 @@
 | Install, Run, Uninstall IPOP, Scripted | [Ubuntu, Raspberry Pi, and CentOS](Installing-and-Running-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Automatic) | 10 mins |
 | Use IPOP Scale-Test, A Tutorial | [Ubuntu](Introduction-to-the-scale-test-script-usage) | 30 mins |
 
-## IPOP Quick Guide - For Developers
+## IPOP Quick Guide - Advanced
 
 | Title | Operating System / Platform | Estimated Time |
 |---|:---:|:---:|
