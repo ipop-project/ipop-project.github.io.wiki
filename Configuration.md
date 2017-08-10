@@ -1,19 +1,18 @@
 ### Configuration
 
 An external configuration file is needed when running the IPOP controller. A
-sample configuration file is provided in the Controllers Repo. Valid Xmpp
+sample configuration file is provided in the Controllers Repository. Valid Xmpp
 credentials are required. TURN and OverlayVisualizer credentials are optional,
 their keys should be removed if unused.
 
 
-#### Sample GroupVPN Configuration File
+#### Sample GroupVPN Configuration File 
 ```
 {
   "CFx": {
     "Model": "GroupVPN" # Type of VPN (`"SocialVPN"` or `"GroupVPN"`)
   },
   "Logger": {
-    "Enabled": true,
     "LogLevel": "WARNING", # Level of logging verbosity (`"ERROR"`, `"INFO"`, `"DEBUG"`, `"WARNING"`)
     "LogOption": "File",
     "LogFilePath": "./logs/",
