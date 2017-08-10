@@ -1,0 +1,41 @@
+# Download and Install Dependencies
+
+```
+sudo apt-get update -y
+sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
+sudo apt-get install -y python3 python-pip python-dev
+sudo pip install sleekxmpp psutil pystun
+```
+
+# Get IPOP Binary
+
+Download the proper version of IPOP from [our latest release].
+
+Then go to the download directory and extract the file (Put in the actual file name):
+
+tar -xzvf ipop-v**.**.*_ubuntu.tar.gz
+cd ipop-v**.**.*_ubuntu
+
+# Copy Configuration File
+
+You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
+```
+cp PATH/TO/CONFIGFILE/ipop-config.json config/
+```
+ifc
+# Run IPOP TinCan
+
+```
+sudo ./ipop-tincan
+```
+
+# Run IPOP Controller
+
+```
+python -m controller.Controller -c ./config/ipop-config.json
+```
+
+Now, if everything is going well, IPOP should be run.
+
+
+[our latest release]: https://github.com/ipop-project/Downloads/releases
