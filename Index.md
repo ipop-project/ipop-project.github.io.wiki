@@ -36,6 +36,6 @@
 | Building IPOP Codebase | [Ubuntu]() / [Raspberry Pi]() / [Windows]() / [CentOS]() | 10 mins | No
 | Installing IPOP | [Ubuntu]() / [Raspberry Pi]() / [Windows]() / [CentOS]() | 10 mins | Yes
 | Running IPOP | [Ubuntu]() / [Raspberry Pi]() / [Windows]() / [CentOS]() | < 5 mins | Yes
-| Removing IPOP | [Ubuntu]() / [Raspberry Pi]() / [Windows]() / [CentOS]() | < 5 mins |Yes
+| Removing IPOP | [Ubuntu]() / [Raspberry Pi]() / [Windows]() / [CentOS]() | < 5 mins | No
 | Editing IPOP Configuration File | [All Supported OSs and Platforms]() | < 5 mins | Yes
 | Using IPOP Scale-Test | [Ubuntu]() | 30 mins | No
