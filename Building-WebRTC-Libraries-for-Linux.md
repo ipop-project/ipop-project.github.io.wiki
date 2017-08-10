@@ -4,7 +4,7 @@
 
 ## Install Toolchain
 
-2.  Install the Chromium depot tools
+Install the Chromium depot tools
 
   First, get the repository of `depot_tools`:
   
