@@ -3,13 +3,13 @@
 
 | Title | Operating System or Platform | Estimated Time | Required for Running IPOP
 |---|:---:|:---:|:---:
-| Building WebRTC Libraries | [Ubuntu](Building-WebRTC-Libraries-for-Ubuntu) \| [Raspberry Pi](Building-WebRTC-Libraries-for-Raspberry-Pi-(Cross-compile-on-Ubuntu)) \| [Windows]() \| [CentOS]() |  30 mins | No
+| Building WebRTC Libraries | [Ubuntu and CentOS](Building-WebRTC-Libraries-for-Linux) \| [Raspberry Pi](Building-WebRTC-Libraries-for-Raspberry-Pi-(Cross-compile-on-Ubuntu)) \| [Windows]() |  30 mins | No
 | Building IPOP Code | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | 10 mins | No
 | Installing IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | 10 mins | Yes
 | Running IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | < 5 mins | Yes
 | Removing IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | < 5 mins | No
-| Creating an XMPP Account | [All Supported OSs and Platforms]() | < 5 mins | Yes
-| Editing IPOP Configuration File | [All Supported OSs and Platforms]() | < 5 mins | Yes
+| Creating an XMPP Account | [Ubuntu, Raspberry Pi, Windows, and CentOS]() | < 5 mins | Yes
+| Editing IPOP Configuration File | [Ubuntu, Raspberry Pi, Windows, and CentOS]() | < 5 mins | Yes
 | Using IPOP Scale-Test | [Ubuntu]() | 30 mins | No
 
 ## IPOP Quick Guide
