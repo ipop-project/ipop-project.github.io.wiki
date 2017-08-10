@@ -1,3 +1,7 @@
+**Tested on: Ubuntu 16.04 Desktop x64**
+
+**Estimated Time: 10 Minutes
+
 # Download and Install Dependencies
 
 ```shell
@@ -29,13 +33,13 @@ cp PATH/TO/CONFIGFILE/ipop-config.json config/
 # Run IPOP TinCan
 
 ```shell
-sudo ./ipop-tincan
+sudo ./ipop-tincan &
 ```
 
 # Run IPOP Controller
 
 ```shell
-python -m controller.Controller -c ./config/ipop-config.json
+python -m controller.Controller -c ./config/ipop-config.json &
 ```
 
 Now, if everything is going well, IPOP should be run.
