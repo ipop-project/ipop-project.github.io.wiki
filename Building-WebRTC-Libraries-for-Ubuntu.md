@@ -1,59 +1,43 @@
-**Tested on Ubuntu 14, 16 and CentOS 7 for WebRTC branch-heads/57***
+**Tested on Ubuntu 14 and 16 for WebRTC branch-heads/57***
 
 **Estimated Time: 30 Minutes**
 
-## Download dependencies
-1.  Prerequisites for Building WebRTC on Ubuntu
-
-  ```bash
-  sudo apt install -y software-properties-common git g++-4.9 binutils libglib2.0-dev
-  sudo rm /usr/bin/g++
-  sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
-  ```
-
-2.  Prerequisites for Building WebRTC on CentOS
-  ```bash
-    yum install -y centos-release-scl-rh
-    yum install -y devtoolset-3-gcc-c++ rh-python35 
-    yum install -y binutils.x86_64 glib2-devel-2.46.2-4.el7.x86_64 git
-    scl enable rh-python35 bash
-    scl enable devtoolset-3 bash
-  ```
-    
+## Install Toolchain
 
 2.  Install the Chromium depot tools
 
-  First, get the repository of WebRTC:
+  First, get the repository of `depot_tools`:
   
-  ```bash
+  ```shell
   git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
   ```
-  Then, add depot_tolls to your PATH:
+  Then, add `depot_tools` to your PATH:
 
-  ```bash
+  ```shell
   export PATH=`pwd`/depot_tools:"$PATH"
   ```
 
-## Download the source code
-1.  Create a working directory, enter it, and run fetch webrtc:
+## Download the WebRTC source code
+1.  Create a working directory, enter it, and run `fetch webrtc`:
 
-  ```bash
+  ```shell
   mkdir webrtc-checkout
   cd webrtc-checkout
   fetch --no-history --nohooks webrtc
   ```
 
-2.  Optionally you can choose the stable release rather than the most recent release by enter:
-  ```bash
+2.  These instructions work on branch-heads/57.
+  ```shell
   cd src
   git checkout branch-heads/57
   ```
+
 3.  Download the code
-  ```bash
+  ```shell
   gclient sync
   ```
 
-  **Note:** _The download will take a while, but it no longer downloads the Chromium repository after branch-head/57. Do not interrupt this step or you may need to start all over again (a new gclient sync may be enough, but you might also need wipe your webrtc_checkout\src folder and start over)._
+**Note:** _The download will take a while, but it no longer downloads the Chromium repository after branch-head/57. Do not interrupt this step or you may need to start all over again (a new gclient sync may be enough, but you might also need to wipe your webrtc_checkout\src folder and start over)._
 
 
 ## (Optional) Update your checkout
@@ -64,16 +48,16 @@ gclient sync
 ```
 The first command updates the primary Chromium source repository and rebases any of your local branches on top of tip-of-tree (aka the Git branch origin/master). If you don't want to use this script, you can also just use git pull or other common Git commands to update the repo.
 
-The second command syncs the subrepositories to the appropriate versions and re-runs the hooks as needed.
+The second command syncs the sub-repositories to the appropriate versions and re-runs the hooks as needed.
 
 ## Building WebRTC library
 These gn flags are critical for compatiabilty with tincan. Turn off iterator_debugging or the mangled symbol names will not match; it causes a debug prefix to added to STL container names. Also, all the pieces of libboringssl do not get assembled. My approach to was to turn off component builds and switch from a shared to a static library and then manually create the libboringssl_asm.a file. The default configuration is for a 64-bit debug build:
-  ```bash
+  ```shell
   gn gen out/debug-x64 "--args=enable_iterator_debugging=false is_component_build=false"
   ninja -C out/debug-x64/ boringssl field_trial_default protobuf_lite p2p base jsoncpp
   ```  
   To create a 64-bit release build you must set is_debug = false
-  ```bash
+  ```shell
   gn gen out/release-x64 "--args=enable_iterator_debugging=false is_component_build=false is_debug=false"
   ninja -C out/release-x64/ boringssl field_trial_default protobuf_lite p2p base jsoncpp
   ```
