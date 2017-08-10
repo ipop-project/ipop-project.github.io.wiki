@@ -1,0 +1,30 @@
+## IPOP Quick Guide
+[x] Required for Using IPOP
+- [ ] Building IPOP
+  - Building WebRTC Libraries for
+    - [Ubuntu]()
+    - [Raspberry Pi]()
+    - [Windows]()
+    - [CentOS]()
+  - Building IPOP Codebase for
+    - [Ubuntu]()
+    - [Raspberry Pi]()
+    - [Windows]()
+    - [CentOS]()
+- [x] Installing IPOP on
+    - [Ubuntu]()
+    - [Raspberry Pi]()
+    - [Windows]()
+    - [CentOS]()
+- [x] Running IPOP on
+    - [Ubuntu]()
+    - [Raspberry Pi]()
+    - [Windows]()
+    - [CentOS]()
+- [x] Removing IPOP from
+    - [Ubuntu]()
+    - [Raspberry Pi]()
+    - [Windows]()
+    - [CentOS]()
+- [x] [Editing IPOP Configuration File]()
+- [ ] [Using IPOP Scale-Test]()
