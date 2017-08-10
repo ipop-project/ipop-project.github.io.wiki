@@ -22,19 +22,19 @@ cd ipop-v\**.\**.\*_ubuntu
 
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 
-```
+```shell
 cp PATH/TO/CONFIGFILE/ipop-config.json config/
 ```
 
 # Run IPOP TinCan
 
-```
+```shell
 sudo ./ipop-tincan
 ```
 
 # Run IPOP Controller
 
-```
+```shell
 python -m controller.Controller -c ./config/ipop-config.json
 ```
 
