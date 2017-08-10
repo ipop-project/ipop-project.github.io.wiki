@@ -13,8 +13,8 @@ Download the proper version of IPOP from [our latest release].
 
 Then go to the download directory and extract the file (Put in the actual file name):
 
-tar -xzvf ipop-v**.**.*_ubuntu.tar.gz
-cd ipop-v**.**.*_ubuntu
+tar -xzvf ipop-v\**.\**.\*_ubuntu.tar.gz
+cd ipop-v\**.\**.\*_ubuntu
 
 # Copy Configuration File
 
@@ -22,7 +22,7 @@ You will need a valid configuration file (ipop-config.json) to run IPOP. Go to t
 ```
 cp PATH/TO/CONFIGFILE/ipop-config.json config/
 ```
-ifc
+
 # Run IPOP TinCan
 
 ```
