@@ -1,4 +1,6 @@
-**Note:** Tested on Ubuntu 14, 16 and CentOS 7 for WebRTC branch-heads/57*
+**Tested on Ubuntu 14, 16 and CentOS 7 for WebRTC branch-heads/57***
+
+**Estimated Time: 30 Minutes**
 
 ## Download dependencies
 1.  Prerequisites for Building WebRTC on Ubuntu
