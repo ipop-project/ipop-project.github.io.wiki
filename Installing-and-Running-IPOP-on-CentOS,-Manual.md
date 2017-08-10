@@ -46,5 +46,19 @@ python -m controller.Controller -c ./config/ipop-config.json &
 
 Now, if everything is going well, IPOP should be run.
 
+# Stop IPOP
+
+## Stop IPOP Tincan
+
+```shell
+sudo killall ipop-tincan  
+```
+
+## Stop IPOP Controller
+
+```shell
+ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9
+```
+
 
 [our latest release]: https://github.com/ipop-project/Downloads/releases
