@@ -5,8 +5,8 @@
 |---|:---:|:---:|:---:
 | Building WebRTC Libraries | [Ubuntu and CentOS](Building-WebRTC-Libraries-for-Linux) \| [Raspberry Pi](Building-WebRTC-Libraries-for-Raspberry-Pi-(Cross-compile-on-Ubuntu)) \| [Windows]() |  30 mins | No
 | Building IPOP Code | [Ubuntu](Building-IPOP-for-Ubuntu) \| [Raspberry Pi](Building-IPOP-for-Raspbian-on-Raspberry-Pi) \| [Windows]() \| [CentOS](Building-IPOP-for-CentOS) | 10 mins | No
-| Installing IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | 10 mins | Yes
-| Running IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | < 5 mins | Yes
+| Installing and Running IPOP - Manual | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | 10 mins | Yes
+| Installing and Running IPOP - Automatic | [Ubuntu, Raspberry Pi, and CentOS]() | 10 mins mins | Yes
 | Removing IPOP | [Ubuntu]() \| [Raspberry Pi]() \| [Windows]() \| [CentOS]() | < 5 mins | No
 | Creating an XMPP Account | [Ubuntu, Raspberry Pi, Windows, and CentOS]() | < 5 mins | Yes
 | Editing IPOP Configuration File | [Ubuntu, Raspberry Pi, Windows, and CentOS]() | < 5 mins | Yes
