@@ -1,6 +1,6 @@
 **Tested on: Ubuntu 16.04 Desktop x64**
 
-**Estimated Time: 10 Minutes
+**Estimated Time: 10 Minutes**
 
 # Download and Install Dependencies
 
