@@ -6,7 +6,6 @@
 |---|:---:|:---:|
 | Install, Run, Uninstall IPOP, Manually | [Ubuntu and Raspberry Pi](Installing-and-Running-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manual) \| [Windows]() \| [CentOS](Installing-and-Running-IPOP-on-CentOS,-Manual) | 10 mins |
 | Install, Run, Uninstall IPOP, Scripted | [Ubuntu, Raspberry Pi, and CentOS](Installing-and-Running-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Automatic) | 10 mins |
-| Use IPOP Scale-Test, A Tutorial | [Ubuntu](Introduction-to-the-scale-test-script-usage) | 30 mins |
 
 ## IPOP Quick Guide - Advanced
 
@@ -15,3 +14,5 @@
 | Build WebRTC Libraries | [Ubuntu and CentOS](Building-WebRTC-Libraries-for-Linux) \| [Raspberry Pi](Building-WebRTC-Libraries-for-Raspberry-Pi-(Cross-compile-on-Ubuntu)) \| [Windows]() |  30 mins |
 | Build IPOP Code | [Ubuntu](Building-IPOP-for-Ubuntu) \| [Raspberry Pi](Building-IPOP-for-Raspbian-on-Raspberry-Pi) \| [Windows]() \| [CentOS](Building-IPOP-for-CentOS) | 10 mins |
 | Edit IPOP Configuration File | [Ubuntu, Raspberry Pi, Windows, and CentOS](Configuration) | < 5 mins |
+| Use IPOP Scale-Test, A Tutorial | [Ubuntu](Introduction-to-the-scale-test-script-usage) | 30 mins |
+| Use IPOP Visualizer | [Ubuntu, Raspberry Pi, Windows, and CentOS]() | < 5 mins |
