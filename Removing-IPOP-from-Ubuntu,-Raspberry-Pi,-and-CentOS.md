@@ -1,3 +1,5 @@
+**Estimated Time: < 5 Minutes**
+
 To remove IPOP, its is safe to stop it first and then remove the IPOP execution directory.
 
 # Stop IPOP
