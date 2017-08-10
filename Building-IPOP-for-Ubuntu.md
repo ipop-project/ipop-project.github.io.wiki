@@ -4,7 +4,7 @@
 
 # Download and Install Dependencies
 
-```
+```shell
 sudo apt-get update -y
 sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
 sudo apt-get install -y python3 python-pip python-dev
@@ -17,7 +17,7 @@ sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++
 
 Run the following commands as a regular (non-root) user:
 
-```
+```shell
 mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
 cd workspace/ipop-project/
 git clone https://github.com/ipop-project/Tincan
@@ -33,6 +33,6 @@ cp -rf ./controller/ ../../ipop-vpn/
 # Copy Configuration File
 
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
-```
+```shell
 cp ipop-config.json ~/workspace/ipop-vpn/config
 ```
