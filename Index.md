@@ -4,8 +4,8 @@
 
 | Title | Operating System / Platform | Estimated Time |
 |---|:---:|:---:|
-| Install, Run, Uninstall IPOP, Manually | [Ubuntu and Raspberry Pi](Installing-and-Running-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manual) \| [Windows]() \| [CentOS](Installing-and-Running-IPOP-on-CentOS,-Manual) | 10 mins |
-| Install, Run, Uninstall IPOP, Scripted | [Ubuntu, Raspberry Pi, and CentOS](Installing-and-Running-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Automatic) | 10 mins |
+| Install, Run, and Remove IPOP, Manually | [Ubuntu and Raspberry Pi](Installing-and-Running-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manual) \| [Windows]() \| [CentOS](Installing-and-Running-IPOP-on-CentOS,-Manual) | 10 mins |
+| Install, Run, and Remove IPOP, Scripted | [Ubuntu, Raspberry Pi, and CentOS](Installing-and-Running-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Automatic) | 10 mins |
 
 ## IPOP Quick Guide - Advanced
 
