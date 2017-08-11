@@ -60,5 +60,9 @@ sudo killall ipop-tincan
 ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9
 ```
 
+# Remove IPOP
+
+To uninstall IPOP, its is safe to stop it first and then remove the IPOP execution directory.
+
 
 [our latest release]: https://github.com/ipop-project/Downloads/releases
