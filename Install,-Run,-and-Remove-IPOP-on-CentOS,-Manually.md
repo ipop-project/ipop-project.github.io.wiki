@@ -1,4 +1,4 @@
-| Property | Description |
+| Attribute | Description |
 |---|---|
 | **Tested on** | CentOS 7 x64 |
 | **Estimated Time** | 10 Minutes |
@@ -66,6 +66,20 @@ ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs su
 # Remove IPOP
 
 To uninstall IPOP, its is safe to stop it first and then remove the IPOP execution directory.
+
+---
+
+# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+- Run IPOP:
+```shell
+sudo ./ipop-tincan &
+python -m controller.Controller -c ./config/ipop-config.json &
+```
+- Stop IPOP:
+```shell
+sudo killall ipop-tincan  
+ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9
+```
 
 
 [our latest release]: https://github.com/ipop-project/Downloads/releases
