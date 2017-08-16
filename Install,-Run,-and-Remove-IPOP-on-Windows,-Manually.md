@@ -1,3 +1,10 @@
+| Property | Description |
+|---|---|
+| **Tested on** | Microsoft Windows 10 |
+| **Estimated Time** | 10 Minutes |
+| **Question** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
+| **Objective**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
+
 # Installing IPOP-VPN on Windows
 
 ## Quick start Installation
@@ -58,3 +65,11 @@ If you are using an earlier version of Windows such as 7, 8, Server 2008, or 201
 1. Finally, double click ipop-start to run IPOP
 
 
+---
+
+# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+1. Enter the following commands:
+    ```
+    PowerShell -ExecutionPolicy Unrestricted
+    .\ipop-setup
+    ```
