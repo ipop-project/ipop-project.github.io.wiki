@@ -1,7 +1,3 @@
-
-
-
-
 A Web-service that visualizes the current state of the Peers in the IPOP Network. A Graphical view of the actual state of all the nodes and links in the IPOP Network is dynamically rendered as and when there changes in the Network.  
 
 ### **Architecture of Overlay Visualizer:**
@@ -13,11 +9,27 @@ A Web-service that visualizes the current state of the Peers in the IPOP Network
 **3. Central Visualizer:** This module is responsible for fetching the data from MongoDB and sending them to the client side. The browser requests these data periodically from this module and renders the visualization layout using those data.  
   
 ### **Setting up a Visualizer Web-service:**  
+The code block given below will install the required dependencies and starts up the Visualizer :  
 
-    git clone https://github.com/avinashnatesan/IPOPNetVisualizer  
-    cd IPOPNetVisualizer/Setup  
-    chmod +x setup_visualizer.sh
-    chmod +x visualizer_stop.sh
+1. `git clone https://github.com/avinashnatesan/IPOPNetVisualizer`  
+2. `cd IPOPNetVisualizer/Setup`  
+3. Change the permissions of the script files by  
+    `chmod +x setup_visualizer.sh`  
+    `chmod +x visualizer_stop.sh`  
+4. To install the dependencies and start up the visualizer automatically after installation, Run :    
+    `./setup_visualizer.sh`  
+5. The modules will be started on your machine and the Network layout can be viewed in the browser on any machine at:
+   `xx.xx.xx.xx:8888/IPOP`  
+`where xx.xx.xx.xx stands for the ip4 address of the host machine (machine on which the service was started)`  
+6. The data based on which the Network layout is rendered can be viewed at:  
+    `xx.xx.xx.xx:8888/nodedata`  
+`where xx.xx.xx.xx stands the same as in step 5`  
+7. To stop the visualizer, go to the /IPOPNetVisualizer/Setup and Run :  
+    `./visualizer_stop.sh`
+
+  
+
+
     
 
 
