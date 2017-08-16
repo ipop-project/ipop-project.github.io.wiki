@@ -11,7 +11,7 @@ A Web-service that visualizes the current state of the Peers in the IPOP Network
 ### **Setting up a Visualizer Web-service:**  
 The code block given below will install the required dependencies and starts up the Visualizer :  
 
-1. `git clone https://github.com/avinashnatesan/IPOPNetVisualizer`  
+1. `git clone https://github.com/********/IPOPNetVisualizer`  
 2. `cd IPOPNetVisualizer/Setup`  
 3. Change the permissions of the script files by  
     `chmod +x setup_visualizer.sh`  
