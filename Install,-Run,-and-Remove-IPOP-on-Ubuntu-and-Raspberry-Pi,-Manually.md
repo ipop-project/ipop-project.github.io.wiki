@@ -1,5 +1,5 @@
 |  | Description |
-|---|---|
+|---|-----------------------------------------------------------------------------------------------|
 | **Tested on** | Ubuntu 16.04 Desktop x64 and Raspbian Jessie on Raspberry Pi 3 |
 | **Time** | ~10 Minutes |
 | **Question(s)** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
