@@ -2,7 +2,7 @@
 |---|---|
 | **Tested on** | Ubuntu 16.04 Desktop x64, Raspbian Jessie on Raspberry Pi 3 and CentOS 7 |
 | **Estimated Time** | 30 Minutes |
-| **Question** | - How to build WebRTC on Linux?<br /> - How to extract WebRTC static libraries for building IPOP |
+| **Question** | - How to build WebRTC on Linux?<br /> - How to extract WebRTC static libraries for building IPOP? |
 | **Objective**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
 
 # Install Toolchain
