@@ -119,7 +119,8 @@ cp ./out/release-x64/obj/third_party/protobuf/libprotobuf_lite.a ../../ipop-proj
 ---
 
 # Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
-- Get Chromium depot tools:
-  ```shell
-  git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
-  ```
+- Build WebRTC:
+```shell
+gn gen out/release-x64 "--args=enable_iterator_debugging=false is_component_build=false is_debug=false"
+ninja -C out/release-x64/ boringssl field_trial_default protobuf_lite p2p base jsoncpp
+```
