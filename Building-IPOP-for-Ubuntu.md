@@ -1,6 +1,9 @@
-**Tested on: Ubuntu 16.04 Desktop x64**
-
-**Estimated Time: 10 Minutes**
+| Property | Description |
+|---|---|
+| **Tested on** | Ubuntu 16.04 Desktop x64 |
+| **Estimated Time** | 10 Minutes |
+| **Question** | - How to build IPOP? |
+| **Objective**| - Build IPOP Source Code |
 
 # Download and Install Dependencies
 
@@ -35,4 +38,22 @@ cp -rf ./controller/ ../../ipop-vpn/
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 ```shell
 cp ipop-config.json ~/workspace/ipop-vpn/config
+```
+
+---
+
+# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+- Build IPOP:
+
+```shell
+mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
+cd workspace/ipop-project/
+git clone https://github.com/ipop-project/Tincan
+git clone https://github.com/ipop-project/Controllers
+cd Tincan
+cd trunk/build/
+make
+cp -f ../out/release/x64/ipop-tincan ../../../../ipop-vpn/
+cd ../../../Controllers
+cp -rf ./controller/ ../../ipop-vpn/
 ```
