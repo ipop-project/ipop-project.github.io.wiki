@@ -3,7 +3,7 @@
 | **Tested on** | Ubuntu 16.04 Desktop x64, Raspbian Jessie on Raspberry Pi 3 and CentOS 7 |
 | **Estimated Time** | 10 Minutes |
 | **Question** | - How to install IPOP?<br /> - How to setup IPOP basic configuration?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
-| **Objective**| - Install IPOP Prerequisites<br /> - Download IPOP Binary<br /> - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
+| **Objective**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
 
 **Note:** You need to have root access to run some of the following commands. Running the IPOP Installer with just adding `sudo` to the beginning of the command is NOT enough. Switch to interactive root shell: 
 
