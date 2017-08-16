@@ -9,7 +9,7 @@ A Web-service that visualizes the current state of the Peers in the IPOP Network
 **3. Central Visualizer:** This module is responsible for fetching the data from MongoDB and sending them to the client side. The browser requests these data periodically from this module and renders the visualization layout using those data.  
   
 ### **Setting up a Visualizer Web-service:**  
-The code block given below will install the required dependencies and starts up the Visualizer :  
+The steps given below will install the required dependencies and starts up the Visualizer :  
 
 1. `git clone https://github.com/********/IPOPNetVisualizer`  
 2. `cd IPOPNetVisualizer/Setup`  
