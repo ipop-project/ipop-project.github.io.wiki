@@ -4,18 +4,18 @@ IPOP (IP-over-P2P) is an open-source user-centric software virtual network allow
 
 ## IPOP Quick Guide - Getting Started
 
-| Title | Operating System / Platform | Estimated Time |
+| Title | Operating System / Platform | Time |
 |---|:---:|:---:|
-| Install, Run, and Remove IPOP, Manually | [Intro]() \| [Ubuntu and Raspberry Pi](Install,-Run,-and-Remove-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manually) \| [Windows](Install,-Run,-and-Remove-IPOP-on-Windows,-Manually) \| [CentOS](Install,-Run,-and-Remove-IPOP-on-CentOS,-Manually) | 10 mins |
-| Install, Run, and Remove IPOP, Scripted | [Ubuntu, Raspberry Pi, and CentOS](Install,-Run,-and-Remove-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Scripted) | 10 mins |
-| Using IPOP, Demonstration Video | [Ubuntu](https://screencast-o-matic.com/watch/cbjXbPlmdl) | 4 mins |
+| Install, Run, and Remove IPOP, Manually | [Intro]() \| [Ubuntu and Raspberry Pi](Install,-Run,-and-Remove-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manually) \| [Windows](Install,-Run,-and-Remove-IPOP-on-Windows,-Manually) \| [CentOS](Install,-Run,-and-Remove-IPOP-on-CentOS,-Manually) | ~10 mins |
+| Install, Run, and Remove IPOP, Scripted | [Ubuntu, Raspberry Pi, and CentOS](Install,-Run,-and-Remove-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Scripted) | ~10 mins |
+| Using IPOP, Demonstration Video | [Ubuntu](https://screencast-o-matic.com/watch/cbjXbPlmdl) | ~4 mins |
 
 ## IPOP Quick Guide - Advanced
 
-| Title | Operating System / Platform | Estimated Time |
+| Title | Operating System / Platform | Time |
 |---|:---:|:---:|
-| Build WebRTC Libraries | [Intro]() \| [Ubuntu and CentOS](Building-WebRTC-Libraries-for-Linux) \| [Raspberry Pi](Building-WebRTC-Libraries-for-Raspberry-Pi-(Cross-compile-on-Ubuntu)) \| [Windows](Building-WebRTC-Libraries-for-Windows) |  30 mins |
-| Build IPOP Code | [Intro]() \| [Ubuntu](Building-IPOP-for-Ubuntu) \| [Raspberry Pi](Building-IPOP-for-Raspbian-on-Raspberry-Pi) \| [Windows](Building-IPOP-for-Windows) \| [CentOS](Building-IPOP-for-CentOS) | 10 mins |
+| Build WebRTC Libraries | [Intro]() \| [Ubuntu and CentOS](Building-WebRTC-Libraries-for-Linux) \| [Raspberry Pi](Building-WebRTC-Libraries-for-Raspberry-Pi-(Cross-compile-on-Ubuntu)) \| [Windows](Building-WebRTC-Libraries-for-Windows) |  ~30 mins |
+| Build IPOP Code | [Intro]() \| [Ubuntu](Building-IPOP-for-Ubuntu) \| [Raspberry Pi](Building-IPOP-for-Raspbian-on-Raspberry-Pi) \| [Windows](Building-IPOP-for-Windows) \| [CentOS](Building-IPOP-for-CentOS) | ~10 mins |
 | Edit IPOP Configuration File | [Intro]() \| [Ubuntu, Raspberry Pi, Windows, and CentOS](Configuration) | < 5 mins |
-| Use IPOP Scale-Test, A Tutorial | [Ubuntu](Introduction-to-the-scale-test-script-usage) | 30 mins |
+| Use IPOP Scale-Test, A Tutorial | [Ubuntu](Introduction-to-the-scale-test-script-usage) | ~30 mins |
 | Use IPOP Visualizer | [Ubuntu](IPOP-Network-Visualizer) | < 5 mins |
