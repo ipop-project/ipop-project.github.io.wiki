@@ -56,12 +56,3 @@ If you are using an earlier version of Windows such as 7, 8, Server 2008, or 201
 1. Configure the IPOP Adapter IPv4 interface with a static IP address and subnet mask that will be use for the virtual network. Alternatively you can download download [set_interface](https://github.com/ipop-project/Release-Management/blob/master/Deployment/win/setup_interface.bat) and [win32_netsh_setup] (https://github.com/ipop-project/Release-Management/blob/master/Deployment/win/win32_netsh_setup.py) to your IPOP directory and run the _setup_interface.bat _ batch file as Admin.
 
 1. Finally, double click ipop-start to run IPOP
-
-
-*These instructions are derived from following links:
-
-* [https://webrtc.org/native-code/development/](https://webrtc.org/native-code/development/)
-* [https://webrtc.org/native-code/development/prerequisite-sw/](https://webrtc.org/native-code/development/prerequisite-sw/)
-* [http://dev.chromium.org/developers/how-tos/install-depot-tools](http://dev.chromium.org/developers/how-tos/install-depot-tools)
-* [https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md](https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md)
-* [https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs/quick_start.md](https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs/quick_start.md)
