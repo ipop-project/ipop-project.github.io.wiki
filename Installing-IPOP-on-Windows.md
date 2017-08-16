@@ -58,3 +58,10 @@ If you are using an earlier version of Windows such as 7, 8, Server 2008, or 201
 1. Finally, double click ipop-start to run IPOP
 
 
+*These instructions are derived from following links:
+
+* [https://webrtc.org/native-code/development/](https://webrtc.org/native-code/development/)
+* [https://webrtc.org/native-code/development/prerequisite-sw/](https://webrtc.org/native-code/development/prerequisite-sw/)
+* [http://dev.chromium.org/developers/how-tos/install-depot-tools](http://dev.chromium.org/developers/how-tos/install-depot-tools)
+* [https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md](https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md)
+* [https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs/quick_start.md](https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs/quick_start.md)
