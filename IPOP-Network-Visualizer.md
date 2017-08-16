@@ -14,7 +14,7 @@ The steps given below will install the required dependencies and starts up the V
 1. `git clone https://github.com/ipop-project/Network-Visualizer`  
 2. `cd IPOPNetVisualizer/Setup`  
 3. Change the permissions of the script files by  
-    `chmod +x setup_visualizer.sh`  
+    `chmod +x setup.sh`  
     `chmod +x visualizer.sh`  
 4. To install the dependencies, Run :    
     `./setup.sh`    
