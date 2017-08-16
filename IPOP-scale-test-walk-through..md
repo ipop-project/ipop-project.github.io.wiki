@@ -538,7 +538,45 @@ rtt min/avg/max/mdev = 0.754/4.376/30.733/8.796 ms
 (scale-test) 
 
 ```
+#### Consolidated logs for debugging  
+```
+osboxes@osboxes:~/Release-Management/Test/ipop-scale-test$ ./scale_test.sh
+Enter from the following options:
+    configure                      : install/prepare default container
+    containers-create              : create and start containers
+    containers-start               : start stopped containers
+    containers-stop                : stop containers
+    containers-del                 : delete containers
+    ipop-run                       : to run IPOP node
+    ipop-kill                      : to kill IPOP node
+    ipop-tests                     : open scale test shell to test ipop
+    ipop-status                    : show statuses of IPOP processes
+    visualizer-start               : install and start up visualizer
+    visualizer-stop                : stop visualizer processes
+    visualizer-status              : show statuses of visualizer processes
+    logs                           : aggregate ipop logs under ./logs
+    mode                           : show or change ipop mode to test
+     
+> logs
+[sudo] password for osboxes: 
+node1 is not running
+View ./logs/ to see ctrl and tincan logs
+osboxes@osboxes:~/Release-Management/Test/ipop-scale-test$ cd logs/
+osboxes@osboxes:~/Release-Management/Test/ipop-scale-test/logs$ ls -ltr
+total 40
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node1
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node2
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node3
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node4
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node5
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node6
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node7
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node8
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node9
+drwxrwxr-x 2 osboxes osboxes 4096 Aug 16 10:37 node10
+osboxes@osboxes:~/Release-Management/Test/ipop-scale-test/logs$ 
 
+```
 
 #### References
 
