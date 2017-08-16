@@ -1,9 +1,9 @@
 |  | Description |
 |---|---|
 | **Tested on** | Ubuntu 16.04 Desktop x64 and Raspbian Jessie on Raspberry Pi 3 |
-| **Estimated Time** | 10 Minutes |
-| **Question** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
-| **Objective**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
+| **Time** | ~10 Minutes |
+| **Question(s)** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
+| **Objective(s)**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
 
 # Download and Install Dependencies
 
