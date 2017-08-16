@@ -1,4 +1,4 @@
-|  Title | Description |
+|  Property | Description |
 |---|---|
 | **Tested on** | Ubuntu 16.04 Desktop x64 and Raspbian Jessie on Raspberry Pi 3 |
 | **Estimated Time** | 10 Minutes |
