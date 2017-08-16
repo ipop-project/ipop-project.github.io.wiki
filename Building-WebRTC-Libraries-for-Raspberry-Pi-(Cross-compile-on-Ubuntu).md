@@ -102,8 +102,10 @@ Now you can [build IPOP TinCan binary] on the Raspberry Pi, itself.
 ---
 
 # Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+
 - Build WebRTC:
-‍‍‍‍‍```shell
+
+```shell
 gn gen out/release --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=false'
 ninja -C out/release boringssl field_trial_default protobuf_lite p2p base jsoncpp
 ```
