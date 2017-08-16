@@ -1,4 +1,4 @@
-| Property | Description |
+| Attribute | Description |
 |---|---|
 | **Tested on** | Microsoft Windows 10 x64 |
 | **Estimated Time** | 10 Minutes |
