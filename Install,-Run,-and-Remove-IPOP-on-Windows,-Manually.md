@@ -1,6 +1,6 @@
 | Property | Description |
 |---|---|
-| **Tested on** | Microsoft Windows 10 |
+| **Tested on** | Microsoft Windows 10 x64 |
 | **Estimated Time** | 10 Minutes |
 | **Question** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
 | **Objective**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
