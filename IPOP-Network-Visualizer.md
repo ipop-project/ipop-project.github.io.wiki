@@ -11,21 +11,24 @@ A Web-service that visualizes the current state of the Peers in the IPOP Network
 ### **Setting up a Visualizer Web-service:**  
 The steps given below will install the required dependencies and starts up the Visualizer :  
 
-1. `git clone https://github.com/********/IPOPNetVisualizer`  
+1. `git clone https://github.com/ipop-project/Network-Visualizer`  
 2. `cd IPOPNetVisualizer/Setup`  
 3. Change the permissions of the script files by  
     `chmod +x setup_visualizer.sh`  
-    `chmod +x visualizer_stop.sh`  
-4. To install the dependencies and start up the visualizer automatically after installation, Run :    
-    `./setup_visualizer.sh`  
-5. The modules will be started on your machine and the Network layout can be viewed in the browser on any machine at:  
+    `chmod +x visualizer.sh`  
+4. To install the dependencies, Run :    
+    `./setup.sh`    
+5. Change back to its parent directory (Network-Visualizer)
+6. To start the visualizer, Run 
+    `./visualizer start`  
+7. The modules will be started on your machine and the Network layout can be viewed in the browser on any machine at:  
    `https://xx.xx.xx.xx:8888/IPOP`  
 `where xx.xx.xx.xx stands for the ip4 address of the machine hosting the web-service`  
-6. The data from the nodes based on which the Network layout is rendered can be viewed at:  
+8. The data from the nodes based on which the Network layout is rendered can be viewed at:  
     `https://xx.xx.xx.xx:8888/nodedata`  
 `where xx.xx.xx.xx stands the same as in step 5`  
-7. To stop the visualizer, go to the IPOPNetVisualizer/Setup directory and Run :  
-    `./visualizer_stop.sh`
+9. To stop the visualizer, go to the Network-Visualizer directory and Run :  
+    `./visualizer stop`
 
   
 
