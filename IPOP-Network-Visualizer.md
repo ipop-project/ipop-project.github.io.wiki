@@ -19,10 +19,10 @@ The steps given below will install the required dependencies and starts up the V
 4. To install the dependencies and start up the visualizer automatically after installation, Run :    
     `./setup_visualizer.sh`  
 5. The modules will be started on your machine and the Network layout can be viewed in the browser on any machine at:  
-   `xx.xx.xx.xx:8888/IPOP`  
+   `https://xx.xx.xx.xx:8888/IPOP`  
 `where xx.xx.xx.xx stands for the ip4 address of the machine hosting the web-service`  
 6. The data from the nodes based on which the Network layout is rendered can be viewed at:  
-    `xx.xx.xx.xx:8888/nodedata`  
+    `https://xx.xx.xx.xx:8888/nodedata`  
 `where xx.xx.xx.xx stands the same as in step 5`  
 7. To stop the visualizer, go to the IPOPNetVisualizer/Setup directory and Run :  
     `./visualizer_stop.sh`
