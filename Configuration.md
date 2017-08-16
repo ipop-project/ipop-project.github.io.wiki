@@ -1,155 +1,89 @@
 An external configuration file is needed when running IPOP. A
-sample configuration file is provided with the Controllers source code. Valid Xmpp
-credentials are required. TURN and OverlayVisualizer credentials are optional,
-keys should be removed if unused. Default configuration settings are provided in fxlib.py in the Controllers source code.
+[sample configuration file](https://github.com/ipop-project/Controllers/blob/master/controller/sample-gvpn-config.json) is provided with the Controllers source code. Default configuration settings are provided in [fxlib.py](https://github.com/ipop-project/Controllers/blob/master/controller/framework/fxlib.py).
 
 
 The external configuration file and the settings in fxlib.py are merged. If a key is provided in both files, the key in the external configuration file will take precedence.
 
-#### Sample GroupVPN Configuration File 
-```
-{
-  "CFx": {
-    "Model": "GroupVPN" # Type of VPN (`"SocialVPN"` or `"GroupVPN"`)
-  },
-  "Logger": {
-    "LogLevel": "WARNING", # Level of logging verbosity (`"ERROR"`, `"INFO"`, `"DEBUG"`, `"WARNING"`)
-    "LogOption": "File",
-    "LogFilePath": "./logs/",
-    "CtrlLogFileName": "ctrl.log",
-    "TincanLogFileName": "tincan.log",
-    "LogFileSize": 5000000,
-    "BackupLogFileCount": 5
-  },
-  "TincanInterface": {
-    "ctrl_recv_port": 5801, # Port number of the controller UDP local server
-    "localhost": "127.0.0.1",
-    "ctrl_send_port": 5800, # Port number of the Tincan UDP local server
-    "localhost6": "::1",
-    "dependencies": ["Logger"],
-    "Vnets": [
-      {
-        "Name" : "ipop_tap0",
-        "IP4": "10.254.0.10", # Virtual IPv4 address of the IPOP local
-        "IP4PrefixLen": 16,
-        "MTU4": 1200,
-        "XMPPModuleName": "XmppClient",
-        "TapName": "ipop_tap0",
-        "Description": "Beta 2 Test Network",
-        "IgnoredNetInterfaces": [ "ipop_tap0" ],
-        "L2TunnellingEnabled": true
-      }
-    ],
-    "Stun": [ "stun.l.google.com:19302" ], # List of usable STUN servers (defaults to the Google public STUN server)
-    "Turn": [{ List of usable TURN servers with transport address, username, and password
-        "Address": "***:19302",
-        "User": "***",
-        "Password": "***"
-      }]
-  },
-  "XmppClient": {
-    "XmppDetails": [
-      {
-        "AddressHost": "***",
-        "Port": "5222",
-        "TapName": "ipop_tap0",
-        "AuthenticationMethod": "password",
-        "Username": "***", # AuthenticationMethod="password" only
-        "Password": "***", # AuthenticationMethod="password" only
-        "TrustStore": "/etc/ssl/certs/ca-certificates.crt", # AuthenticationMethod="x509" only
-        "CertDirectory": "/home/certs/", # AuthenticationMethod="x509" only
-        "CertFile": "publickey.crt", # AuthenticationMethod="x509" only
-        "Keyfile": "priavetkey.crt", # AuthenticationMethon="x509" only
-        "AcceptUntrustedServer": true
-      }
-    ],
-    "TimerInterval": 10 # Interval (in seconds) to invoke a module's timer handler
-  },
-  "OverlayVisualizer": {
-    "WebServiceAddress": "***:8081/insertdata",
-    "NodeName": "***"
-  }
-}
-```
-#### Defaults (fxlib.py)
-```
-{
-    "CFx": {
-        "local_uid": "",  # Attribute to store node UID needed by Statreport and SVPN
-        "uid_size": 40,   # No of bytes for node UID
-        "ipopVerRel": ipopVerRel,
-    },
-    "Logger": {
-        "Enabled": True,
-        "LogLevel": "ERROR",      # Types of messages to log, <ERROR>/<WARNING>/<INFO>/<DEBUG>
-        "LogOption": "File",      # Send logging output to <File> or <Console>
-        "LogFilePath": "./logs/",
-        "CtrlLogFileName": "ctrl.log",
-        "TincanLogFileName": "tincan.log",
-        "LogFileSize": 1000000,   # 1MB sized log files
-        "BackupLogFileCount": 5,   # Keep up to 5 files of history
-        "ConsoleLevel": None
-    },
-    "TincanInterface": {
-        "buf_size": 65507,      # Max buffer size for Tincan Messages
-        "SocketReadWaitTime": 15,   # Socket read wait time for Tincan Messages
-        "ctrl_recv_port": 5801,     # Controller UDP Listening Port
-        "ip6_prefix": "fd50:0dbc:41f2:4a3c",
-        "localhost": "127.0.0.1",
-        "ctrl_send_port": 5800,     # Tincan UDP Listening Port
-        "localhost6": "::1",
-        "dependencies": ["Logger"]
-    },
-    "LinkManager": {
-        "Enabled": True,
-        "TimerInterval": 10,                # Timer thread interval in sec
-        "InitialLinkTTL": 120,              # Initial Time to Live for a p2p link in sec
-        "LinkPulse": 180,                   # Time to Live for an online p2p link in sec
-        "MaxConnRetry": 5,                  # Max Connection Retry attempts for each p2p link
-        "dependencies": ["Logger", "TincanInterface"]
-    },
-    "BroadcastForwarder": {
-        "Enabled": True,
-        "TimerInterval": 10,                # Timer thread interval in sec
-        "dependencies": ["Logger", "TincanInterface", "LinkManager"]
-    },
-    "ArpCache": {
-        "Enabled": True,
-        "dependencies": ["Logger", "TincanInterface", "LinkManager"]
-    },
-    "IPMulticast": {
-        "Enabled": False,
-        "dependencies": ["Logger", "TincanInterface", "LinkManager"]
-    },
-    "XmppClient": {
-        "Enabled": True,
-        "TimerInterval": 10,
-        "MessagePerIntervalDelay": 10,      # No of XMPP messages after which the delay has to be increased
-        "InitialAdvertismentDelay": 5,      # Initial delay for Peer XMPP messages
-        "XmppAdvrtDelay": 5,                # Incremental delay for XMPP messages
-        "MaxAdvertismentDelay": 30,         # Max XMPP Message delay
-        "dependencies": ["Logger", "TincanInterface", "LinkManager"]
-    },
-    "BaseTopologyManager": {
-        "Enabled": True,
-        "TimerInterval": 10,            # Timer thread interval in sec
-        "dependencies": ["Logger", "TincanInterface", "XmppClient"]
-    },
-    "OverlayVisualizer": {
-        "Enabled": False,           # Set this field to True for sending data to the visualizer
-        "TimerInterval": 5,                         # Timer thread interval
-        "WebServiceAddress": ":8080/insertdata",    # Visualizer webservice URL
-        #"TopologyDataQueryInterval": 5,             # Interval to query TopologyManager to get network stats
-        #"WebServiceDataPostInterval": 5,            # Interval to send data to the visualizer
-        "NodeName": "",                             # Node Name as seen from the UI
-        "dependencies": ["Logger", "BaseTopologyManager"]
-    },
-    "StatReport": {
-        "Enabled": False,
-        "TimerInterval": 200,
-        "StatServerAddress": "metrics.ipop-project.org",
-        "StatServerPort": 8080,
-        "dependencies": ["Logger"]
-    }
-}
-```
+
+### Required External Configuration File Keys
+| Qualified Name | Description |
+| -------------- |------------ |
+| XmppClient.XmppDetails[0].AddressHost | XMPP server domain or IP address |
+| XmppClient.XmppDetails[0].Port | XMPP port |
+| XmppClient.XmppDetails[0].TapName | Tap device name used matching one specified in TincanInterface.Vnets |
+| XmppClient.XmppDetails[0].AuthenticationMethod | Node authentication mode (values: "password" or "x509") |
+| XmppClient.XmppDetails[0].Username | XMPP credential user ID (AuthenticationMethod="password") |
+| XmppClient.XmppDetails[0].Password | XMPP credential password (AuthenticationMethod="password") |
+| XmppClient.XmppDetails[0].TrustStore | Truststore path containing XMPP server certificate file (AuthenticationMethod="x509") |
+| XmppClient.XmppDetails[0].CertDirectory | IPOP node certificate directory (AuthenticationMethod="x509") |
+| XmppClient.XmppDetails[0].CertFile | IPOP node public key filename (AuthenticationMethod="x509") |
+| XmppClient.XmppDetails[0].keyfile | IPOP node private key filename (AuthenticationMethod="x509") |
+| XmppClient.XmppDetails[0].AcceptUntrustedServer | Trusted XMPP server |
+| TincanInterface.Vnets[0].Name | Name of Tap Device |
+| TincanInterface.Vents[0].IP4 | Virtual ipv4 address given to the node |
+| TincanInterface.Vnets[0].IP4PrefixLen | Virtual ipv4 address prefix |
+| TincanInteface.Vnets[0].MTU4 | Maximum Transmission Unit for Virtual net |
+| TincanInteface.Vnets[0].XMPPModuleName | Name of XMPP Module to use |
+| TincanInteface.Vnets[0].TapName | Name of Tap Device |
+| TincanInteface.Vnets[0].Description | |
+| TincanInteface.Vnets[0].IgnoredNetworkInterfaces | |
+| TincanInteface.Vnets[0].L2TunnellingEnabled | |
+| CFx.Model | Type of VPN ("SocialVPN" or "GroupVPN") |
+
+### Optional/Default Keys
+| Qualified Name | Default Value | Description |
+|----------------|---------------|-------------|
+| XmppClient.Enabled |  true | Enable XmppClient module(Required by current codebase) |
+| XmppClient.TimerInterval |  10 | Timer thread interval in seconds |
+| XmppClient.MessagePerIntervalDelay | 10 | No. of XMPP messages after which the delay has to be increased |
+| XmppClient.InitialAdvertismentDelay | 5 | Intitial delay for Peer XMPP messages |
+| XmppClient.XmppAdvrtDelay | 5 | Incremental delay for XMPP messages |
+| XmppClient.MaxAdvertismentDelay | 30 | Max XMPP Message delay |
+| XmppClient.dependencies | `["Logger", "TincanInterface", "XmppClient"]` | XMPP module dependencies |
+| TincanInterface.buf_size | 65507 | Max buffer size for Tincan Messages |
+| TincanInterface.SocketReadWaitTime | 15 | Socket read wait time for Tincan Messages |
+| TincanInterface.ctr_recv_port | 5801 | Controller UDP Listening Port |
+| TincanInterface.ip6_prefix | "fd50:0dbc:41f2:4a3c" | |
+| TincanInterface.ctrl_send_port | 5800 | Tincan UDP Listening Port |
+| TincanInterface.localhost | "127.0.0.1" | |
+| TincanInterface.localhost6 | "::1" | |
+| TincanInterface.dependencies | `["Logger"]`| dependencies of TincanInterface module |
+| TincanInterface.Stun | None | List of usable STUN servers e.g.: `["stun.l.google.com:19302"]`
+| TincanInterface.Turn | None | List of usable TURN servers with transport address, username, and password in format `[{ "Address": "***:19302", "User": "***", "Password": "***"}]` |
+| Logger.LogLevel | "WARNING" | Level of logging verbosity (values: "ERROR", "INFO", "DEBUG", "WARNING") |
+| Logger.LogOption | "FILE" | Method of Logging output (values: "FILE", "CONSOLE") |
+| Logger.LogFilePath | "./logs/" | If LogOption="FILE", specify path log files will output |
+| Logger.CtrlLogFileName | "ctrl.log" | If LogOption="FILE", specify file name of Controller log |
+| Logger.TincanLogFileName | "tincan.log" | If LogOption="FILE", specify file name of Tincan log |
+| Logger.LogFileSize | 1000000 | Log file size specified in bytes |
+| Logger.ConsoleLevel | None | |
+| Logger.BackupFileCount | 5 | # of files to hold logging history |
+| CFx.local_uid | "" | Attribute to store node UID needed by Statereport and SVPN |
+| CFx.uid_size | 40 | # of bytes for node UID |
+| CFx.ipopVerRel | ipopVerRel (Variable in fxlib.py) | Release Version String |
+| LinkManager.Enabled | true |  Enables LinkManager module (Required by current  codebase)|
+| LinkManager.TimerInterval | 10 | Timer thread interval in seconds |
+| LinkManager.InitialLinkTTL | 120 | Intial Time to Live for a p2p link in seconds |
+| LinkManager.LinkPulse | 180 | Time to Live for an online p2p link in seconds |
+| LinkManager.MaxConnRetry | 5 | Max connection retry attempts for each p2p link |
+| LinkManager.dependencies | `["Logger", "TincanInterface"]` | LinkManager module dependencies |
+| BroadcastForwarder.Enabled | true | Enables BroadcastForwarder module |
+| BroadcastForwarder.TimerInterval | 10 | Timer thread interval in seconds |
+| BroadcastForwarder.dependencies | `["Logger", "TincanInterface", "LinkManager"]` | BroadcastForwarder module dependencies
+| ArpCache.Enabled | true | Enables ArpCache module |
+| ArpCache.dependencies | `["Logger", "TincanInterface", "LinkManager"]` | ArpCache module dependencies |
+| IPMulticast.Enabled | false | Enables IPMulticast module |
+| IPMulticast.dependencies | `["Logger", "TincanInterface", "LinkManager"]` | IPMulticast module dependencies |
+| BaseTopologyManager.Enabled | true | Enables BaseTopologyManager module |
+| BaseTopologyManager.TimerInterval | 10 | Timer thread interval in seconds |
+| BaseTopologyManager.dependencies | `["Logger", "TincanInterface", "XmppClient"]` | BaseTopologyManager module dependencies |
+| OverlayVisualizer.Enabled | false | Enables OverlayVisualizer module |
+| OverlayVisualizer.TimerInterval | 5 | Timer thread interval in seconds |
+| OverlayVisualizer.WebServiceAddress | ":8080/insertdata" | Visualizer webservice URL |
+| OverlayVisualizer.NodeName | "" | Interval to send data to the visualizer |
+| OverlayVisualizer.dependencies | `["Logger", "BaseTopologyManager"]` | OverlayVisualizer module dependencies |
+| StatReport.Enabled | false | Enables StatReport module |
+| StatReport.TimerInterval | 200 |  Timer thread interval in seconds |
+| StatReport.StatServerAddress | "metrics.ipop-project.org" | Webservice to send stats |
+| StatReport.StatServerPort | 8080 | Port of StatReport webservice|
+| StatReport.dependencies | `["Logger"]` | StatReport module dependencies |
