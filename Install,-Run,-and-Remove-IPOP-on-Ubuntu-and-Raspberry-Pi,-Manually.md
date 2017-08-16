@@ -69,7 +69,7 @@ To uninstall IPOP, its is safe to stop it first and then remove the IPOP executi
 
 ---
 
-# Key Points Summary
+# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
 - Run IPOP:
 ```shell
 sudo ./ipop-tincan &
