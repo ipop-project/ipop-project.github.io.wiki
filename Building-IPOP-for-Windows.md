@@ -7,12 +7,10 @@ Install Win 10 SDK, depending on the build revision you get you may have to reta
   mkdir -p workspace/ipop-project
   mkdir -p workspace/ipop-vpn/config
   cd workspace/ipop-project/
-  git clone https://github.com/ipop-project/ipop-tincan
-  git clone https://github.com/ipop-project/controllers
-  cd ipop-tincan
-  git checkout v2_wip
+  git clone https://github.com/ipop-project/Tincan
+  git clone https://github.com/ipop-project/Controllers
+  cd Tincan
   cd ../controllers
-  git checkout v2_wip
 ```
 
 Open the VS Tincan solution located at workspace/ipop-project/ipop-tincan/trunk/build/tincan.sln
