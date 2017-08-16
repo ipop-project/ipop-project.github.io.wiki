@@ -97,3 +97,19 @@ See the [configuration page](https://github.com/ipop-project/ipop-project.github
 # Manual Installation
 
 If you need to perform a manual installation of IPOP-VPN, detailed instructions are available on the [Manual Installation Page | Manual Install on Linux](https://github.com/ipop-project/ipop-project.github.io/wiki/Manual-Install-on-Linux).
+
+---
+
+# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+- Start the IPOP Installer:
+
+```shell
+wget -O - https://raw.githubusercontent.com/ipop-project/Release-Management/master/Deployment/linux/installer | /bin/bash
+```
+- Usage:
+```shell
+./ipop config
+./ipop start
+./ipop stop
+./ipop remove
+```
