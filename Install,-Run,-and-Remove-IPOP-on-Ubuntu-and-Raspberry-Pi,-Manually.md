@@ -1,12 +1,28 @@
-**Tested on: Ubuntu 16.04 Desktop x64 and Raspbian Jessie on Raspberry Pi 3**
+**Tested on:** Ubuntu 16.04 Desktop x64 and Raspbian Jessie on Raspberry Pi 3
 
-**Estimated Time: 10 Minutes**
+**Estimated Time:** 10 Minutes
+
+**Question:**
+ - How to install IPOP?
+ - How to run IPOP?
+ - How to remove IPOP?
+
+**Objective:**
+ - Install IPOP Prerequisites
+ - Download IPOP Binary
+ - Install IPOP
+ - Run IPOP
+ - Run IPOP TinCan and IPOP Controller
+ - Stop IPOP
+ - Kill IPOP TinCan Process
+ - Kill IPOP Controller Process
+ - Remove IPOP Directory
 
 # Download and Install Dependencies
 
 ```shell
 sudo apt-get update -y
-sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
+sudo apt-get install -y software-properties-common libssl-dev
 sudo apt-get install -y python3 python-pip python-dev
 sudo pip install sleekxmpp psutil pystun
 ```
