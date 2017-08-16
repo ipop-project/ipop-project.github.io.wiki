@@ -68,7 +68,7 @@ If you are using an earlier version of Windows such as 7, 8, Server 2008, or 201
 ---
 
 # Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
-1. Enter the following commands:
+Enter the following commands:
     ```
     PowerShell -ExecutionPolicy Unrestricted
     .\ipop-setup
