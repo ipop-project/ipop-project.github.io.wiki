@@ -1,6 +1,9 @@
-**Tested on: CentOS 7 x64**
-
-**Estimated Time: 10 Minutes**
+| Property | Description |
+|---|---|
+| **Tested on** | CentOS 7 x64 |
+| **Estimated Time** | 10 Minutes |
+| **Question** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
+| **Objective**| - Install IPOP Prerequisites<br /> - Download IPOP Binary<br /> - Install IPOP<br /> - Run IPOP<br /> - Run IPOP TinCan and IPOP Controller<br /> - Stop IPOP<br /> - Kill IPOP TinCan Process<br /> - Kill IPOP Controller Process<br /> - Remove IPOP Directory |
 
 # Download and Install Dependencies
 
