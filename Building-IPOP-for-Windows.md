@@ -10,7 +10,7 @@ Install Win 10 SDK, depending on the build revision you get you may have to reta
   git clone https://github.com/ipop-project/Tincan
   git clone https://github.com/ipop-project/Controllers
   cd Tincan
-  cd ../controllers
+  cd ../Controllers
 ```
 
 Open the VS Tincan solution located at workspace/ipop-project/ipop-tincan/trunk/build/tincan.sln
