@@ -18,7 +18,7 @@ The code block given below will install the required dependencies and starts up 
     `chmod +x visualizer_stop.sh`  
 4. To install the dependencies and start up the visualizer automatically after installation, Run :    
     `./setup_visualizer.sh`  
-5. The modules will be started on your machine and the Network layout can be viewed in the browser on any machine at:
+5. The modules will be started on your machine and the Network layout can be viewed in the browser on any machine at:  
    `xx.xx.xx.xx:8888/IPOP`  
 `where xx.xx.xx.xx stands for the ip4 address of the host machine (machine on which the service was started)`  
 6. The data based on which the Network layout is rendered can be viewed at:  
