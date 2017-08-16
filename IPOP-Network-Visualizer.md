@@ -24,7 +24,7 @@ The code block given below will install the required dependencies and starts up 
 6. The data based on which the Network layout is rendered can be viewed at:  
     `xx.xx.xx.xx:8888/nodedata`  
 `where xx.xx.xx.xx stands the same as in step 5`  
-7. To stop the visualizer, go to the /IPOPNetVisualizer/Setup and Run :  
+7. To stop the visualizer, go to the IPOPNetVisualizer/Setup directory and Run :  
     `./visualizer_stop.sh`
 
   
