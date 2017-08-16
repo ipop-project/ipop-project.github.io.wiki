@@ -1,4 +1,4 @@
-A Web-service that visualizes the current state of the Peers in the IPOP Network. A Graphical view of the actual state of all the nodes and links in the IPOP Network is dynamically rendered as and when there changes in the Network.  
+A Web-service that visualizes the current state of the Peers in the IPOP Network. A Graphical view of the actual state of all the nodes and links in the IPOP Network is dynamically rendered as and when there are changes in the Network.  
 
 ### **Architecture of Overlay Visualizer:**
 
@@ -12,22 +12,19 @@ A Web-service that visualizes the current state of the Peers in the IPOP Network
 The steps given below will install the required dependencies and starts up the Visualizer :  
 
 1. `git clone https://github.com/ipop-project/Network-Visualizer`  
-2. `cd IPOPNetVisualizer/Setup`  
-3. Change the permissions of the script files by  
-    `chmod +x setup.sh`  
-    `chmod +x visualizer.sh`  
-4. To install the dependencies, Run :    
+2. `cd Network-Visualizer/Setup`    
+3. To install the dependencies, Run :    
     `./setup.sh`    
-5. Change back to its parent directory (Network-Visualizer)
-6. To start the visualizer, Run 
+4. Change back to its parent directory (Network-Visualizer)
+5. To start the visualizer, Run 
     `./visualizer start`  
-7. The modules will be started on your machine and the Network layout can be viewed in the browser on any machine at:  
+6. The modules will be started on your machine and the Network layout can be viewed in the browser on any machine at:  
    `https://xx.xx.xx.xx:8888/IPOP`  
 `where xx.xx.xx.xx stands for the ip4 address of the machine hosting the web-service`  
-8. The data from the nodes based on which the Network layout is rendered can be viewed at:  
+7. The data from the nodes based on which the Network layout is rendered can be viewed at:  
     `https://xx.xx.xx.xx:8888/nodedata`  
 `where xx.xx.xx.xx stands the same as in step 5`  
-9. To stop the visualizer, go to the Network-Visualizer directory and Run :  
+8. To stop the visualizer, go to the Network-Visualizer directory and Run :  
     `./visualizer stop`
 
   
