@@ -1,7 +1,7 @@
-| Property | Description |
+|  | Description |
 |---|---|
 | **Tested on** | Microsoft Windows 10 x64 |
-| **Estimated Time** | 30 Minutes |
+| **Time** | ~30 Minutes |
 | **Question** | - How to build WebRTC on Linux?<br /> - How to extract WebRTC static libraries for building IPOP? |
 | **Objective**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
 
