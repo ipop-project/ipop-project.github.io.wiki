@@ -1,3 +1,11 @@
+| Property | Description |
+|---|---|
+| **Tested on** | Microsoft Windows 10 x64 |
+| **Estimated Time** | 30 Minutes |
+| **Question** | - How to build WebRTC on Linux?<br /> - How to extract WebRTC static libraries for building IPOP? |
+| **Objective**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
+
+
 ## Download dependencies
 1.  Install Visual Studio 2015 Update 2 or later - Community Edition should work if its license is appropriate for you. Use the Custom Install option and select:
 
@@ -135,3 +143,11 @@ cp ./webrtc/api/video/video_rotation.h ../../ipop-project/Tincan/external/includ
 cp ./webrtc/system_wrappers/include/stringize_macros.h ../../ipop-project/Tincan/external/include/webrtc/system_wrappers/include
   ```
 
+---
+
+# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+- WebRTC Release Build:
+  ```bash
+  gn gen out/release-x64 "--args=is_debug = false use_rtti=true"
+  ninja -C out/release-x64 boringssl field_trial_default protobuf_full p2p
+  ```
