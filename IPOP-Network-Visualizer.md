@@ -23,7 +23,7 @@ The steps given below will install the required dependencies and starts up the V
 `where xx.xx.xx.xx stands for the ip4 address of the machine hosting the web-service`  
 7. The data from the nodes based on which the Network layout is rendered can be viewed at:  
     `https://xx.xx.xx.xx:8888/nodedata`  
-`where xx.xx.xx.xx stands the same as in step 5`  
+`where xx.xx.xx.xx stands the same as in step 6`  
 8. To stop the visualizer, go to the Network-Visualizer directory and Run :  
     `./visualizer stop`
 
