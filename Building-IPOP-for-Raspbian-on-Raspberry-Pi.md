@@ -27,7 +27,7 @@ cd trunk/build/
 ```
 Edit `~/workspace/ipop-project/Tincan/trunk/build/config.mk` and change the default make parameters to Raspberry Pi's:
 
-> #To build CentOS set PLAT=centos
+> #To build Raspberry Pi set ARCH=arm7 and PLAT=rpi
 Then continue to make:
 ```
 make
