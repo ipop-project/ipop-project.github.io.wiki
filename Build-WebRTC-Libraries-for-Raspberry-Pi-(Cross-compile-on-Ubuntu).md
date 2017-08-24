@@ -1,6 +1,6 @@
 | Property | Description |
 |---|---|
-| **Tested on** | Raspbian Jessie on Raspberry Pi 3 |
+| **Tested on** | Raspbian Jessie and Stretch on Raspberry Pi 3 |
 | **Estimated Time** | 30 Minutes |
 | **Question** | - How to build WebRTC for Raspberry Pi?<br /> - How to extract WebRTC static libraries for building IPOP? |
 | **Objective**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
