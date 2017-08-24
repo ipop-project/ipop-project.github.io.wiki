@@ -1,6 +1,6 @@
 | Property | Description |
 |---|---|
-| **Tested on** | Ubuntu 16.04 Desktop x64 |
+| **Tested on** | Ubuntu 14.04 and 16.04 x64 |
 | **Estimated Time** | 10 Minutes |
 | **Question** | - How to build IPOP? |
 | **Objective**| - Build IPOP Source Code |
