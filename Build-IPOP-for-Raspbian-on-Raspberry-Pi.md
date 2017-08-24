@@ -1,4 +1,4 @@
-**Tested on: Raspbian Jessie on Raspberry Pi 3**
+**Tested on: Raspbian Jessie and Stretch on Raspberry Pi 3**
 
 **Estimated Time: 10 Minutes**
 
