@@ -1,7 +1,7 @@
 # Supported Operating Systems and Platforms
 
 We currently support the following operating systems and platforms:
-- Ubuntu Linux 16.04 - x64
+- Ubuntu 16.04 - x64
 - Raspberry Pi 3 - ARM7
 - CentOS 7 - x64
 - Microsoft Windows 10 - x64
@@ -10,7 +10,11 @@ We currently support the following operating systems and platforms:
 
 If the requirements are met, for other versions and flavors of Ubuntu or other Debian-based Linux distros, our Ubuntu release should work out-of-the-box. Other versions of Raspberry Pi such as Raspberry Pi 2 and Raspberry Pi Zero and also other Debian-based operating systems on ARM architecture, such as Orange Pi, will most probably work with our Raspberry Pi 3 release. If it didn't work, you may need to build IPOP code manually on that machine. There is a chance you also need to build WebRTC static libraries before that.
 
-For Debian-based operating systems on x64 machines, the building process would be very similar to Ubuntu and for Debian-based operating systems on ARM machines, it'd be like Raspberry Pi 3. Just keep in mind that the IPOP code build process currently just works with `gcc-4.9` and you may need to downgrade your `gcc`. `g++-4.9` is not available on Debian releases after Debian 8, "Jessie", and you need to build it from the source or add "Jessie" repositories to your source list:
+For Debian-based operating systems on x64 machines, the building process would be very similar to Ubuntu and for Debian-based operating systems on ARM machines, it'd be like Raspberry Pi 3.
+
+## Downgrading GCC to 4.9
+
+The IPOP code build process currently just works with `gcc-4.9` and you may need to downgrade your `gcc`. `g++-4.9` is not available on Debian releases after Debian 8, "Jessie", and you need to build it from the source code or add "Jessie" repositories to your source list:
 Open `/etc/apt/source.list/` and add the following line to the file and save it:
 ```shell
 deb http://http.debian.net/debian jessie main
