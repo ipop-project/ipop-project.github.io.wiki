@@ -2,8 +2,8 @@
 |---|---|
 | **Tested on** | Microsoft Windows 10 x64 |
 | **Estimated Time** | 10 Minutes |
-| **Question** | - How to build IPOP? |
-| **Objective**| - Build IPOP Source Code |
+| **Question(s)** | - How to build IPOP? |
+| **Objective(s)**| - Build IPOP Source Code |
 
 
 Requires Visual Studio 15 Community Ed or greater with C++ tools.
