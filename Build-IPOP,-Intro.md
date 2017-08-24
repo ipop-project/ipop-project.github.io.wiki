@@ -1,8 +1,8 @@
 # Supported Operating Systems and Platforms
 
 We currently support the following operating systems and platforms:
-- Ubuntu 16.04 - x64
-- Raspberry Pi 3 - ARM7
+- Ubuntu 14.04 and 16.04 - x64
+- Raspbian Jessie and Stretch on Raspberry Pi 3 - ARM7
 - CentOS 7 - x64
 - Microsoft Windows 10 - x64
 
