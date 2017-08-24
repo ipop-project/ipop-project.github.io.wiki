@@ -1,4 +1,4 @@
-#Supported Operating Systems and Platforms
+# Supported Operating Systems and Platforms
 
 We currently support the following operating systems and platforms:
 - Ubuntu Linux 16.04 - x64
