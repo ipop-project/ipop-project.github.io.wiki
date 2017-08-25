@@ -4,7 +4,13 @@ Watch [Use IPOP, Demonstration Video](https://screencast-o-matic.com/watch/cbjXb
 
 In short, for basic configuration, you need to have an XMPP account. You can setup an XMPP server yourself on your machine or use a free public XMPP service. There is a list of free popular XMPP services in the [XMPP official website](https://xmpp.org/getting-started/).
 
-Setup your account and enter the account information in `config/ipop-config.json`. If you want to use IPOP with the default configuration, you just need to edit the file and enter "Username", "Password" and "AddressHost" in "XmppDetails" under "XmppClient". For instance, the last part of the configuration file will look like this:
+Setup your account and make a copy of the sample configuration file:
+
+```
+cp config/sample-gvpn-config.json config/ipop-config.json
+```
+
+Then enter the account information in `config/ipop-config.json`. If you want to use IPOP with the default configuration, you just need to edit the file and enter "Username", "Password" and "AddressHost" in "XmppDetails" under "XmppClient". For instance, the last part of the configuration file will look like this:
 
 ```json
 .
