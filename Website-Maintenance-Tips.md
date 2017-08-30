@@ -15,3 +15,13 @@ While using custom or unsupported plugins, it is necessary to upload the static 
 # Page Layouts
 
 Page layout for pages without the sidebar is 'splash' and for pages with the sidebar is 'single'. Default page layout is 'single' which can be changed in '_config.yml'.
+
+# Add Wiki as Submodule
+
+In the main repo:
+
+```
+git submodule add https://github.com/ipop-project/ipop-project.github.io.wiki.git wiki
+git commit -m "Adding wiki as submodule"
+git push
+```
