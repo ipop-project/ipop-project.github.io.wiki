@@ -14,7 +14,7 @@ While using custom or unsupported plugins, it is necessary to upload the static 
 
 # Page Layouts
 
-Page layout for pages without the sidebar is 'splash' and for pages with the sidebar is 'single'. Default page layout is 'single' which can be changed in '_config.yml'.
+Page layout for pages without the sidebar is 'splash'. Default page layout can be changed in '_config.yml'.
 
 # Add Wiki as Submodule
 
