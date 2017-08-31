@@ -39,7 +39,7 @@ You may also want to change the default IP which is currently "IP4": "10.254.0.1
 
 # Advanced Configuration
 
-For documentation on advanced configuration go to [Configuration wiki page](Configuration).
+For documentation on advanced configuration go to [Configuration wiki page](https://github.com/ipop-project/ipop-project.github.io/wiki/Configuration).
 
 # Sample Configuration File
 
