@@ -25,3 +25,8 @@ git submodule add https://github.com/ipop-project/ipop-project.github.io.wiki.gi
 git commit -m "Adding wiki as submodule"
 git push
 ```
+
+# Importing Wiki into Jekyll Website
+
+- Don't use colons in the page title.
+- Place an empty line before each table.
