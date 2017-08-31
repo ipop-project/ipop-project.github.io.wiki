@@ -1,5 +1,5 @@
 ---
-permalink: wiki/Configuration
+permalink: wiki/Configuration.html
 ---
 An external configuration file is needed when running IPOP. A
 [sample configuration file](https://github.com/ipop-project/Controllers/blob/master/controller/sample-gvpn-config.json) is provided with the Controllers source code. Default configuration settings are provided in [fxlib.py](https://github.com/ipop-project/Controllers/blob/master/controller/framework/fxlib.py).
