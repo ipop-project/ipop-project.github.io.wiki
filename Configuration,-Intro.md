@@ -1,3 +1,7 @@
+---
+permalink: Configuration,-Intro
+---
+
 # Basic Configuration
 
 Watch [Use IPOP, Demonstration Video](https://screencast-o-matic.com/watch/cbjXbPlmdl) to find out how you can apply the basic configuration for IPOP.
