@@ -32,6 +32,7 @@ The external configuration file and the settings in fxlib.py are merged. If a ke
 | CFx.Model | Type of VPN ("SocialVPN" or "GroupVPN") |
 
 ### Optional/Default Keys
+
 | Qualified Name | Default Value | Description |
 |----------------|---------------|-------------|
 | XmppClient.Enabled |  true | Enable XmppClient module(Required by current codebase) |
