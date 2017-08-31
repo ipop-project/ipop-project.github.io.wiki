@@ -30,3 +30,8 @@ git push
 
 - Don't use colons in the page title.
 - Place an empty line before each table.
+
+```
+vd@interface-wired-ipop:~/workspace/ipop-project.github.io/wiki$ rm Overview\:-XMPP\,STUN\,TURN.md 
+vd@interface-wired-ipop:~/workspace/ipop-project.github.io/wiki$ rm Deploying-XMPP-STUN-TURN-Services.md
+```
