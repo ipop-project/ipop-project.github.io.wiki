@@ -1,5 +1,5 @@
 ---
-permalink: wiki/Configuration,-Intro
+permalink: wiki/Configuration,-Intro.html
 ---
 
 # Basic Configuration
