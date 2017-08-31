@@ -6,6 +6,7 @@ The external configuration file and the settings in fxlib.py are merged. If a ke
 
 
 ### Required External Configuration File Keys
+
 | Qualified Name | Description |
 | -------------- |------------ |
 | XmppClient.XmppDetails[0].AddressHost | XMPP server domain or IP address |
