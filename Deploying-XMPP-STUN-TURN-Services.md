@@ -4,7 +4,7 @@ IPOP uses XMPP, STUN, and TURN services to connect with other peers. You can dep
 
 The following instructions are for Ubuntu 14.04 or higher.
 
-### Using IPOP Scale-Test (XMPP/STUN/TURN)
+## Using IPOP Scale-Test (XMPP/STUN/TURN)
 
 IPOP scale test installs and configures an instance of ejabberd and a
 turnserver to provide support for the internal IPOP Nodes (IPOP inside LXC containers) in addition to external nodes. The `configure` step provides the installation and configuration
@@ -12,7 +12,7 @@ of these services automatically. Full Instructions for running the scale test
 can be found here:
 https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-scale-test-script-usage.
 
-### Using ejabberd (XMPP/STUN)
+## Using ejabberd (XMPP/STUN)
 
 1. Install ejabberd
 
@@ -196,7 +196,7 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 		UDP/3478  (STUN)
 		```
 
-### Using turnserver (TURN)
+## Using turnserver (TURN)
 
 1. Install turnserver
 
@@ -268,7 +268,7 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 	netstat -aupn | grep 19302
 	```
 
-### IPOP Configuration for SocialVPN and GroupVPN
+## IPOP Configuration for SocialVPN and GroupVPN
 
 1. Modify the `xmpp_username`, `xmpp_password`, `xmpp_host`, and `stun` flags to use the XMPP/STUN services provided by ejabberd
 
