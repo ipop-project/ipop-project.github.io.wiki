@@ -1,11 +1,11 @@
 # Install, Run, and Remove IPOP on Windows, Manually
 
-| Attribute | Description |
+| | Description |
 |---|---|
 | **Tested on** | Microsoft Windows 10 x64 |
 | **Estimated Time** | 10 Minutes |
-| **Question** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
-| **Objective**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
+| **Question(s)** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
+| **Objective(s)**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
 
 ## Installing IPOP-VPN on Windows
 
