@@ -1,8 +1,10 @@
+# IPOP Wiki Home
+
 IPOP (IP-Over-P2P) is an open-source user-centric software virtual network allowing end users to define and create their own virtual private networks (VPNs). IPOP virtual networks provide end-to-end tunneling of IP or Ethernet over “TinCan” links setup and managed through a control API to create various software-defined VPN overlays.
 
-# Table of Contents
+## Table of Contents
 
-## IPOP Quick Guide - Getting Started
+### IPOP Quick Guide - Getting Started
 
 | Title | Operating System / Platform | Time |
 |---|---|:---:|
@@ -10,7 +12,7 @@ IPOP (IP-Over-P2P) is an open-source user-centric software virtual network allow
 | Install, Run, and Remove IPOP, Scripted | [Ubuntu, Raspberry Pi, and CentOS](Install,-Run,-and-Remove-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Scripted) | ~ 10 mins |
 | Use IPOP, Demonstration Video | [Ubuntu](https://screencast-o-matic.com/watch/cbjXbPlmdl) | ~ 4 mins |
 
-## IPOP Quick Guide - Advanced
+### IPOP Quick Guide - Advanced
 
 | Title | Operating System / Platform | Time |
 |---|---|:---:|
