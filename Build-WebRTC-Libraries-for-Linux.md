@@ -1,11 +1,13 @@
-| Property | Description |
+# Build WebRTC Libraries for Linux
+
+| | Description |
 |---|---|
 | **Tested on** | Ubuntu 14.04 and 16.04 x64, Raspbian Jessie and Stretch on Raspberry Pi 3 and CentOS 7 x64 |
-| **Estimated Time** | 30 Minutes |
+| **Estimated** | ~ 30 Minutes |
 | **Question** | - How to build WebRTC on Linux?<br /> - How to extract WebRTC static libraries for building IPOP? |
 | **Objective**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
 
-# Install Toolchain
+## Install Toolchain
 
 Install the Chromium depot tools
 
@@ -20,7 +22,7 @@ Install the Chromium depot tools
   export PATH=`pwd`/depot_tools:"$PATH"
   ```
 
-# Download the WebRTC source code
+## Download the WebRTC source code
 1.  Create a working directory, enter it, and run `fetch webrtc`:
 
   ```shell
@@ -43,7 +45,7 @@ Install the Chromium depot tools
 **Note:** _The download will take a while, but it no longer downloads the Chromium repository after branch-head/57. Do not interrupt this step or you may need to start all over again (a new gclient sync may be enough, but you might also need to wipe your webrtc_checkout\src folder and start over)._
 
 
-# (Optional) Update your checkout
+## (Optional) Update your checkout
 To update an existing checkout, you can run
 ```
 git rebase-update
@@ -53,7 +55,7 @@ The first command updates the primary Chromium source repository and rebases any
 
 The second command syncs the sub-repositories to the appropriate versions and re-runs the hooks as needed.
 
-# Build WebRTC libraries
+## Build WebRTC libraries
 These gn flags are critical for compatiabilty with tincan. Turn off iterator_debugging or the mangled symbol names will not match; it causes a debug prefix to added to STL container names. Also, all the pieces of libboringssl do not get assembled. My approach to was to turn off component builds and switch from a shared to a static library and then manually create the libboringssl_asm.a file. The default configuration is for a 64-bit debug build:
   ```shell
   gn gen out/debug-x64 "--args=enable_iterator_debugging=false is_component_build=false"
@@ -65,20 +67,22 @@ These gn flags are critical for compatiabilty with tincan. Turn off iterator_deb
   ninja -C out/release-x64/ boringssl field_trial_default protobuf_lite p2p base jsoncpp
   ```
 
-# Extract the static libraries 
+## Extract the static libraries 
 
-## Get TinCan Source Code
+### Get TinCan Source Code
 
 Switch to the workspace directory:
+
 ```shell
 cd ~/workspace/
 ```
 Create `ipop-project` directory and download the TinCan repository there:
+
 ```shell
 mkdir -p ipop-project/ && git clone https://github.com/ipop-project/Tincan.git ipop-project/Tincan
 ```
 
-## Copy the WebRTC Libraries to TinCan
+### Copy the WebRTC Libraries to TinCan
 
 These freshly built libraries will replace the existing libraries.
 
@@ -108,7 +112,9 @@ cp ./out/release-x64/obj/webrtc/base/librtc_base_approved.a ../../ipop-project/T
 cp ./out/release-x64/obj/webrtc/p2p/librtc_p2p.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
 cp ./out/release-x64/obj/third_party/protobuf/libprotobuf_lite.a ../../ipop-project/Tincan/external/lib/release_x64/linux/
   ```
+
 ---
+
 *These instructions are derived from following links and through experimentation with WebRTC itself. They may change as depot_tools and WebRTC are updated by their respective developers.
 
 * [https://webrtc.org/native-code/development/](https://webrtc.org/native-code/development/)
@@ -118,8 +124,10 @@ cp ./out/release-x64/obj/third_party/protobuf/libprotobuf_lite.a ../../ipop-proj
 
 ---
 
-# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+# Key Points Summary
+
 - Build WebRTC:
+
 ```shell
 gn gen out/release-x64 "--args=enable_iterator_debugging=false is_component_build=false is_debug=false"
 ninja -C out/release-x64/ boringssl field_trial_default protobuf_lite p2p base jsoncpp
