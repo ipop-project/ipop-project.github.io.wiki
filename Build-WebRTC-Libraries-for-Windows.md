@@ -143,12 +143,3 @@ cp ./third_party/jsoncpp/source/include/json/*.h ../../ipop-project/Tincan/exter
 cp ./webrtc/api/video/video_rotation.h ../../ipop-project/Tincan/external/include/webrtc/api/video/
 cp ./webrtc/system_wrappers/include/stringize_macros.h ../../ipop-project/Tincan/external/include/webrtc/system_wrappers/include
   ```
-
----
-
-# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
-- WebRTC Release Build:
-  ```bash
-  gn gen out/release-x64 "--args=is_debug = false use_rtti=true"
-  ninja -C out/release-x64 boringssl field_trial_default protobuf_full p2p
-  ```
