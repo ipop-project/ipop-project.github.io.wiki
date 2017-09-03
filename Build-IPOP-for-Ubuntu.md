@@ -1,11 +1,13 @@
-| Property | Description |
+# Build IPOP for Ubuntu
+
+| | Description |
 |---|---|
 | **Tested on** | Ubuntu 14.04 and 16.04 x64 |
-| **Estimated Time** | 10 Minutes |
-| **Question** | - How to build IPOP? |
-| **Objective**| - Build IPOP Source Code |
+| **Time** | ~ 10 Minutes |
+| **Question(s)** | - How to build IPOP? |
+| **Objective(s)**| - Build IPOP Source Code |
 
-# Download and Install Dependencies
+## Download and Install Dependencies
 
 ```shell
 sudo apt-get update -y
@@ -16,7 +18,7 @@ sudo rm /usr/bin/g++
 sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
 ```
 
-# Build IPOP
+## Build IPOP
 
 Run the following commands as a regular (non-root) user:
 
@@ -33,7 +35,7 @@ cd ../../../Controllers
 cp -rf ./controller/ ../../ipop-vpn/
 ```
 
-# Copy Configuration File
+## Copy Configuration File
 
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 ```shell
@@ -42,7 +44,8 @@ cp ipop-config.json ~/workspace/ipop-vpn/config
 
 ---
 
-# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+# Key Points Summary
+
 - Build IPOP:
 
 ```shell
