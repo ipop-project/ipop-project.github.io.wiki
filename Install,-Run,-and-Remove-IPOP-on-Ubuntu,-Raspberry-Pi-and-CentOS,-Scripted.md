@@ -2,7 +2,7 @@
 
 | | Description |
 |---|---|
-| **Tested on** | Ubuntu 16.04 Desktop x64, Raspbian Jessie on Raspberry Pi 3 and CentOS 7 |
+| **Tested on** | Ubuntu 14.04 and 16.04 x64, Raspbian Stretch and Jessie on Raspberry Pi 3 and CentOS 7 |
 | **Time** | ~ 10 Minutes |
 | **Question(s)** | - How to install IPOP?<br /> - How to setup IPOP basic configuration?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
 | **Objective(s)**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
