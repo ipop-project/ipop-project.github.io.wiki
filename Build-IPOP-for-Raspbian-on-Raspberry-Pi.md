@@ -1,8 +1,13 @@
-**Tested on: Raspbian Jessie and Stretch on Raspberry Pi 3**
+# Build IPOP for Raspbian on Raspberry Pi
 
-**Estimated Time: 10 Minutes**
+| | Description |
+|---|---|
+| **Tested on** | Raspbian Jessie and Stretch on Raspberry Pi 3 |
+| **Time** | ~ 10 Minutes |
+| **Question(s)** | - How to build IPOP? |
+| **Objective(s)**| - Build IPOP Source Code |
 
-# Download and Install Dependencies
+## Download and Install Dependencies
 
 ```
 sudo apt-get update -y
@@ -13,7 +18,7 @@ sudo rm /usr/bin/g++
 sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
 ```
 
-# Build IPOP
+## Build IPOP
 
 Run the following commands as a regular (non-root) user:
 
@@ -37,7 +42,7 @@ cd ../../../Controllers
 cp -rf ./controller/ ../../ipop-vpn/
 ```
 
-# Copy Configuration File
+## Copy Configuration File
 
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 ```
