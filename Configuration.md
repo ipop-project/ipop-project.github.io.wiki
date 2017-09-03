@@ -1,14 +1,11 @@
----
-permalink: wiki/Configuration.html
----
+# Configuration
+
 An external configuration file is needed when running IPOP. A
 [sample configuration file](https://github.com/ipop-project/Controllers/blob/master/controller/sample-gvpn-config.json) is provided with the Controllers source code. Default configuration settings are provided in [fxlib.py](https://github.com/ipop-project/Controllers/blob/master/controller/framework/fxlib.py).
 
-
 The external configuration file and the settings in fxlib.py are merged. If a key is provided in both files, the key in the external configuration file will take precedence.
 
-
-### Required External Configuration File Keys
+## Required External Configuration File Keys
 
 | Qualified Name | Description |
 | -------------- |------------ |
@@ -34,7 +31,7 @@ The external configuration file and the settings in fxlib.py are merged. If a ke
 | TincanInteface.Vnets[0].L2TunnellingEnabled | |
 | CFx.Model | Type of VPN ("SocialVPN" or "GroupVPN") |
 
-### Optional/Default Keys
+## Optional/Default Keys
 
 | Qualified Name | Default Value | Description |
 |----------------|---------------|-------------|
