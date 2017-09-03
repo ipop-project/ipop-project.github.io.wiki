@@ -93,8 +93,8 @@ If anything went wrong while using IPOP, the log files are located at `/opt/ipop
 
 ## Manual Configuration
 
-If you ever need to change the configurations manually, the sample configuration files are located in `/opt/ipop/config`. IPOP reads the configurations from `/opt/ipop/config/config.json` which will automatically be created after running `./ipop config` and following the prompts. Keep in mind you need to stop IPOP and then start it again after changing the configurations.
-See the [configuration page](https://github.com/ipop-project/ipop-project.github.io/wiki/Controller-Configuration) for more information about the configuration options available for IPOP-VPN.
+If you ever need to change the configurations manually, the sample configuration files are located in `/opt/ipop/sample-gvpn-config`. IPOP reads the configurations from `/opt/ipop/config/ipop-config.json` which will automatically be created after running `./ipop config` and following the prompts. Keep in mind you need to stop IPOP and then start it again after changing the configurations.
+See the [configuration page](Configuration) for more information about the configuration options available for IPOP-VPN.
 
 ---
 
