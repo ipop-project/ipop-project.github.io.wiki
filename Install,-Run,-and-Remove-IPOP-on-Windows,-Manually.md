@@ -1,3 +1,4 @@
+# Install, Run, and Remove IPOP on Windows, Manually
 
 | Attribute | Description |
 |---|---|
@@ -6,9 +7,9 @@
 | **Question** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
 | **Objective**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
 
-# Installing IPOP-VPN on Windows
+## Installing IPOP-VPN on Windows
 
-## Quick start Installation
+### Quick start Installation
 The most convenient way to get IPOP installed on Windows 10 is run the _ipop-set.ps1_ powershell script included in the IPOP ZIP file. Note that you need to have Administrator privileges to install IPOP-VPN.
 
 1. Download [IPOP-VPN for Windows](https://github.com/ipop-project/Downloads/releases/download/v16.08.0/ipop-v16.08.1_win.zip).
@@ -33,10 +34,10 @@ The most convenient way to get IPOP installed on Windows 10 is run the _ipop-set
 
 Note: A Windows Firewall exception is created for IPOP-VPN, but you have to create your own for exceptions for other services such as ICMP Echo (ping).
 
-##TLDR
+### TLDR
 If you are using an earlier version of Windows such as 7, 8, Server 2008, or 2012, you will need to manually setup IPOP. Below are the necessary steps to accomplish this.
 
-## Manual Setup
+### Manual Setup
 1. Install [MS Visual C++ x86 Redistributable Packages for Visual Studio 2010](https://download.microsoft.com/download/5/B/C/5BC5DBB3-652D-4DCE-B14A-475AB85EEF6E/vcredist_x86.exe').
 
 1. Install [Python 3.5 for Windows](https://www.python.org/ftp/python/3.5.2/python-3.5.2-amd64-webinstall.exe).
@@ -68,9 +69,11 @@ If you are using an earlier version of Windows such as 7, 8, Server 2008, or 201
 
 ---
 
-# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+# Key Points Summary
+
 Enter the following commands:
-    ```
-    PowerShell -ExecutionPolicy Unrestricted
-    .\ipop-setup
-    ```
+
+```
+PowerShell -ExecutionPolicy Unrestricted
+.\ipop-setup
+```
