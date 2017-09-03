@@ -1,3 +1,5 @@
+# Deploying XMPP STUN TURN Services
+
 IPOP uses XMPP, STUN, and TURN services to connect with other peers. You can deploy your own private Online Social Network and NAT traversal services using the opensource ejabberd (XMPP/STUN) and turnserver (TURN) software.
 
 The following instructions are for Ubuntu 14.04 or higher.
@@ -75,7 +77,6 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 		```
 
 		```data
-{% raw %}
 		...
 		{listen,
 		 [
@@ -89,14 +90,8 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 
 		  {{3478, udp}, ejabberd_stun, []},
 		...
-{% endraw %}
 		```
-		Note: only add
-```data
-{% raw %}
-{{3478, udp}, ejabberd_stun, []},
-{% endraw %}
-```
+		Note: only add ```{{3478, udp}, ejabberd_stun, []},```.
 
 	2. For ejabberd 14.07 or later:
 
