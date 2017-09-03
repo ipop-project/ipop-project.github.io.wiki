@@ -1,10 +1,13 @@
-| Property | Description |
+# Build IPOP for CentOS
+
+| | Description |
 |---|---|
 | **Tested on** | CentOS 7 x64 |
-| **Estimated Time** | 10 Minutes |
-| **Question** | - How to build IPOP? |
-| **Objective**| - Build IPOP Source Code |
-# Download and Install Dependencies
+| **Time** | ~ 10 Minutes |
+| **Question(s)** | - How to build IPOP? |
+| **Objective(s)**| - Build IPOP Source Code |
+
+## Download and Install Dependencies
 
 ```
 su
@@ -20,7 +23,7 @@ yum install -y python-devel.x86_64
 pip install sleekxmpp psutil pystun
 ```
 
-# Build IPOP
+## Build IPOP
 
 Run the following commands as a regular (non-root) user:
 
@@ -39,27 +42,9 @@ cd ../../../Controllers
 cp -rf ./controller/ ../../ipop-vpn/
 ```
 
-# Copy Configuration File
+## Copy Configuration File
 
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 ```
 cp ipop-config.json ~/workspace/ipop-vpn/config
-```
-
----
-
-# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
-- Build IPOP:
-
-```shell
-mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
-cd workspace/ipop-project/
-git clone https://github.com/ipop-project/Tincan
-git clone https://github.com/ipop-project/Controllers
-cd Tincan
-cd trunk/build/
-make
-cp -f ../out/release/x64/ipop-tincan ../../../../ipop-vpn/
-cd ../../../Controllers
-cp -rf ./controller/ ../../ipop-vpn/
 ```
