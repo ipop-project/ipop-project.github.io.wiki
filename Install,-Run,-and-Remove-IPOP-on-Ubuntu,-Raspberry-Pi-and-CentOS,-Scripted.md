@@ -98,13 +98,15 @@ See the [configuration page](https://github.com/ipop-project/ipop-project.github
 
 ---
 
-# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+# Key Points Summary
+
 - Start the IPOP Installer:
 
 ```shell
 wget -O - https://raw.githubusercontent.com/ipop-project/Release-Management/master/Deployment/linux/installer | /bin/bash
 ```
 - Usage:
+
 ```shell
 ./ipop config
 ./ipop start
