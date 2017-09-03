@@ -121,14 +121,3 @@ cp ./out/release-x64/obj/third_party/protobuf/libprotobuf_lite.a ../../ipop-proj
 * [https://webrtc.org/native-code/development/prerequisite-sw/](https://webrtc.org/native-code/development/prerequisite-sw/)
 * [http://dev.chromium.org/developers/how-tos/install-depot-tools](http://dev.chromium.org/developers/how-tos/install-depot-tools)
 * [https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md](https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md)
-
----
-
-# Key Points Summary
-
-- Build WebRTC:
-
-```shell
-gn gen out/release-x64 "--args=enable_iterator_debugging=false is_component_build=false is_debug=false"
-ninja -C out/release-x64/ boringssl field_trial_default protobuf_lite p2p base jsoncpp
-```
