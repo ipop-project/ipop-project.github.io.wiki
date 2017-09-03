@@ -1,9 +1,9 @@
-| Property | Description |
+| | Description |
 |---|---|
 | **Tested on** | Raspbian Jessie and Stretch on Raspberry Pi 3 |
-| **Estimated Time** | 30 Minutes |
-| **Question** | - How to build WebRTC for Raspberry Pi?<br /> - How to extract WebRTC static libraries for building IPOP? |
-| **Objective**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
+| **Time** | ~ 30 Minutes |
+| **Question(s)** | - How to build WebRTC for Raspberry Pi?<br /> - How to extract WebRTC static libraries for building IPOP? |
+| **Objective(s)**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
 
 **Note 1:** If you want to run IPOP right away, use the proper version of IPOP from [our latest release].
 
@@ -97,19 +97,3 @@ cp webrtc-checkout/src/out/release/obj/third_party/protobuf/libprotobuf_lite.a i
 ```
 
 Now you can [build IPOP TinCan binary] on the Raspberry Pi, itself.
-
-
----
-
-# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
-
-- Build WebRTC:
-
-```shell
-gn gen out/release --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=false'
-ninja -C out/release boringssl field_trial_default protobuf_lite p2p base jsoncpp
-```
-
-[our latest release]: https://github.com/ipop-project/Downloads/releases
-[Tincan/external/lib/]: https://github.com/ipop-project/Tincan/tree/master/external/lib
-[build IPOP TinCan binary]: #
