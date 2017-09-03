@@ -1,12 +1,13 @@
+# Install, Run, and Remove IPOP on CentOS, Manually
 
 | Attribute | Description |
 |---|---|
 | **Tested on** | CentOS 7 x64 |
 | **Estimated Time** | 10 Minutes |
-| **Question** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
-| **Objective**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
+| **Question(s)** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
+| **Objective(s)**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
 
-# Download and Install Dependencies
+## Download and Install Dependencies
 
 ```shell
 sudo apt-get update -y
@@ -15,7 +16,7 @@ sudo apt-get install -y python3 python-pip python-dev
 sudo pip install sleekxmpp psutil pystun
 ```
 
-# Get IPOP Binary
+## Get IPOP Binary
 
 Download the proper version of IPOP from [our latest release].
 
@@ -26,7 +27,7 @@ tar -xzvf ipop-vxxx_centos7.tar.gz
 cd ipop-vxxx_centos7
 ```
 
-# Copy Configuration File
+## Copy Configuration File
 
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 
@@ -34,14 +35,14 @@ You will need a valid configuration file (ipop-config.json) to run IPOP. Go to t
 cp PATH/TO/CONFIGFILE/ipop-config.json config/
 ```
 
-# Run IPOP TinCan
+## Run IPOP TinCan
 
 ```shell
 scl enable rh-python35 bash
 sudo ./ipop-tincan &
 ```
 
-# Run IPOP Controller
+## Run IPOP Controller
 
 ```shell
 scl enable rh-python35 bash
@@ -50,33 +51,37 @@ python -m controller.Controller -c ./config/ipop-config.json &
 
 Now, if everything is going well, IPOP should be run.
 
-# Stop IPOP
+## Stop IPOP
 
-## Stop IPOP Tincan
+### Stop IPOP Tincan
 
 ```shell
 sudo killall ipop-tincan  
 ```
 
-## Stop IPOP Controller
+### Stop IPOP Controller
 
 ```shell
 ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9
 ```
 
-# Remove IPOP
+## Remove IPOP
 
 To uninstall IPOP, its is safe to stop it first and then remove the IPOP execution directory.
 
 ---
 
-# Key Points Summary ![alt text](https://raw.githubusercontent.com/vahid-dan/ipop-project.github.io/master/assets/images/summary.png "Summary")
+# Key Points Summary
+
 - Run IPOP:
+
 ```shell
 sudo ./ipop-tincan &
 python -m controller.Controller -c ./config/ipop-config.json &
 ```
+
 - Stop IPOP:
+
 ```shell
 sudo killall ipop-tincan  
 ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs sudo kill -9
