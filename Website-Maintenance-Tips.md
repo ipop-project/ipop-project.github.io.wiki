@@ -35,3 +35,7 @@ git push
 vd@interface-wired-ipop:~/workspace/ipop-project.github.io/wiki$ rm Overview\:-XMPP\,STUN\,TURN.md 
 vd@interface-wired-ipop:~/workspace/ipop-project.github.io/wiki$ rm Deploying-XMPP-STUN-TURN-Services.md
 ```
+In order to make relative links in wiki pages work correctly inside Jekyll weisbite, Comment out this line in `_config.yml`:
+```
+permalink: /:categories/:title/
+```
