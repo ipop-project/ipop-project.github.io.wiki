@@ -75,6 +75,7 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 		```
 
 		```data
+{% raw %}
 		...
 		{listen,
 		 [
@@ -88,10 +89,13 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 
 		  {{3478, udp}, ejabberd_stun, []},
 		...
+{% endraw %}
 		```
 		Note: only add
 ```data
+{% raw %}
 {{3478, udp}, ejabberd_stun, []},
+{% endraw %}
 ```
 
 	2. For ejabberd 14.07 or later:
