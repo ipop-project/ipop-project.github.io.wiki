@@ -3,7 +3,7 @@
 | | Description |
 |---|---|
 | **Tested on** | Microsoft Windows 10 x64 |
-| **Estimated Time** | 10 Minutes |
+| **Time** | 10 Minutes |
 | **Question(s)** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
 | **Objective(s)**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
 
