@@ -1,6 +1,8 @@
+# IPOP Network Visualizer
+
 A Web-service that visualizes the current state of the Peers in the IPOP Network. A Graphical view of the actual state of all the nodes and links in the IPOP Network is dynamically rendered as and when there are changes in the Network.  
 
-### **Architecture of Overlay Visualizer:**
+## Architecture of Overlay Visualizer
 
 **1. Collector:** The functionality of this module is to aggregate the data required for visualization from each of the nodes in the network. This module collects data periodically and stores them in the database.  
 
@@ -8,7 +10,8 @@ A Web-service that visualizes the current state of the Peers in the IPOP Network
 
 **3. Central Visualizer:** This module is responsible for fetching the data from MongoDB and sending them to the client side. The browser requests these data periodically from this module and renders the visualization layout using those data.  
   
-### **Setting up a Visualizer Web-service:**  
+## Setting up a Visualizer Web-service
+
 The steps given below will install the required dependencies and starts up the Visualizer :  
 
 1. `git clone https://github.com/ipop-project/Network-Visualizer`  
@@ -26,15 +29,3 @@ The steps given below will install the required dependencies and starts up the V
 `where xx.xx.xx.xx stands the same as in step 6`  
 8. To stop the visualizer, go to the Network-Visualizer directory and Run :  
     `./visualizer stop`
-
-  
-
-
-    
-
-
-
- 
-  
-
-
