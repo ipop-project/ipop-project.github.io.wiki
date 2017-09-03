@@ -1,6 +1,4 @@
----
-permalink: wiki/Configuration,-Intro.html
----
+# Configuration, Intro
 
 # Basic Configuration
 
@@ -41,11 +39,11 @@ Then enter the account information in `config/ipop-config.json`. If you want to 
 
 You may also want to change the default IP which is currently "IP4": "10.254.0.10" in "Vnets" under "TincanInterface". Each IPOP node must have a unique IP address in the network.
 
-# Advanced Configuration
+## Advanced Configuration
 
 For documentation on advanced configuration go to [Configuration wiki page](Configuration).
 
-# Sample Configuration File
+## Sample Configuration File
 
 There is a sample configuration file at `config/sample-gvpn-config.json`:
 
