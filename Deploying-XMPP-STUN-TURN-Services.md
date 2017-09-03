@@ -35,7 +35,7 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 		```
 
 
-		```cfg
+		```data
 		...
 		%% Admin user
 		{acl, admin, {user, "ipopuser", "ejabberd"}}.
@@ -74,7 +74,7 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 		sudo nano /etc/ejabberd/ejabberd.cfg
 		```
 
-		```cfg
+		```data
 		...
 		{listen,
 		 [
@@ -89,7 +89,10 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 		  {{3478, udp}, ejabberd_stun, []},
 		...
 		```
-		Note: only add ```{{3478, udp}, ejabberd_stun, []},```
+		Note: only add
+```data
+{{3478, udp}, ejabberd_stun, []},
+```
 
 	2. For ejabberd 14.07 or later:
 
@@ -222,7 +225,7 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 	sudo nano /etc/turnserver/turnserver.conf
 	```
 
-	```cfg
+	```data
 	## Max relay per username.
 	max_relay_per_username = 100000
 
@@ -236,7 +239,7 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 	sudo nano /etc/security/limits.conf
 	```
 
-	```cfg
+	```data
 	ubuntu    hard    nofile    100000
 	ubuntu    soft    nofile    100000
 	```
@@ -247,7 +250,7 @@ https://github.com/ipop-project/ipop-project.github.io/wiki/Introduction-to-the-
 	sudo nano /etc/turnserver/turnusers.txt
 	```
 
-	```cfg
+	```data
 	...
 	ipopuser:password:<public-ip-of-turnserver>:authorized
 	...
