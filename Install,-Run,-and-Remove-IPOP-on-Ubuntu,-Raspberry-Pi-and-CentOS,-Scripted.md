@@ -1,9 +1,9 @@
 # Install, Run, and Remove IPOP on Ubuntu, Raspberry Pi and CentOS, Scripted
 
-| Property | Description |
+| | Description |
 |---|---|
 | **Tested on** | Ubuntu 16.04 Desktop x64, Raspbian Jessie on Raspberry Pi 3 and CentOS 7 |
-| **Estimated Time** | 10 Minutes |
+| **Time** | ~ 10 Minutes |
 | **Question(s)** | - How to install IPOP?<br /> - How to setup IPOP basic configuration?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
 | **Objective(s)**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
 
