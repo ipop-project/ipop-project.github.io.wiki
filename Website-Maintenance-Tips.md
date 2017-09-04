@@ -22,8 +22,7 @@ In the main repo:
 
 ```
 git submodule add https://github.com/ipop-project/ipop-project.github.io.wiki.git wiki
-git commit -m "Adding wiki as submodule"
-git push
+git commit -m "Wiki Added as a Submodule"
 ```
 
 # Remove Wiki Submodule
@@ -34,13 +33,13 @@ Stage the .gitmodules changes `git add .gitmodules`.
 
 Delete the relevant section from `.git/config`.
 
-Run `git rm --cached path_to_submodule` (no trailing slash).
+Run `git rm --cached wiki`.
 
-Run `rm -rf .git/modules/path_to_submodule`.
+Run `rm -rf .git/modules/wiki`.
 
-Commit `git commit -m "Removed submodule <name>"`.
+Commit `git commit -m "Wiki Submodule Removed"`.
 
-Delete the now untracked submodule files `rm -rf path_to_submodule`.
+Delete the now untracked submodule files `rm -rf wiki`.
 
 [Reference](https://git.wiki.kernel.org/index.php/GitSubmoduleTutorial#Removal)
 
