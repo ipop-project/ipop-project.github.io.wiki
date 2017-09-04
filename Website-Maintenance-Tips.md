@@ -52,7 +52,7 @@ Use [Jekyll Optional Front Matter](https://github.com/benbalter/jekyll-optional-
 - Don't use colons in the page title.
 - Place an empty line before each table.
 
-In order to make relative links in wiki pages work correctly inside Jekyll weisbite, Comment out this line in `_config.yml`:
+In order to make relative links in wiki pages work correctly inside Jekyll weisbite, remove the `/` from the end of the following line in `_config.yml`:
 ```
 permalink: /:categories/:title/
 ```
