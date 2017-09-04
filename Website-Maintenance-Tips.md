@@ -42,6 +42,11 @@ Commit `git commit -m "Removed submodule <name>"`.
 
 Delete the now untracked submodule files `rm -rf path_to_submodule`.
 
+# Add YAML Front Matter to Wiki MarkDown Source Files
+
+Use [Jekyll Optional Front Matter](https://github.com/benbalter/jekyll-optional-front-matter
+) plugin.
+
 # Importing Wiki into Jekyll Website
 
 - Don't use colons in the page title.
