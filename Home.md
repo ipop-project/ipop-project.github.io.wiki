@@ -5,7 +5,6 @@ IPOP (IP-Over-P2P) is an open-source user-centric software virtual network allow
 ## Table of Contents
 
 ### IPOP Quick Guide - Getting Started
-
 | Title | Operating System / Platform | Time |
 |---|---|:---:|
 | Install, Run, and Remove IPOP, Manually | [Intro](Install,-Run,-and-Remove-IPOP,-Intro) \| [Ubuntu and Raspberry Pi](Install,-Run,-and-Remove-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manually) \| [Windows](Install,-Run,-and-Remove-IPOP-on-Windows,-Manually) \| [CentOS](Install,-Run,-and-Remove-IPOP-on-CentOS,-Manually) | ~ 10 mins |
