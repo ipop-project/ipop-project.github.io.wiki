@@ -92,3 +92,9 @@ redirect_to:  Home.html
 Note that, I have also included sitemap: false in the front matter as I don’t want the redirected pages to be included in the sitemap.
 
 [Reference](https://superdevresources.com/redirects-jekyll-github-pages/)
+
+# Add Table of Contents to the Wiki Pages
+
+[jekyll-toc](https://github.com/toshimaru/jekyll-toc)
+
+To make it appear in all the wiki pages automatically, add `toc: true` to the wiki layout settings defaults in `_config.yml`.
