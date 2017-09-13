@@ -6,7 +6,7 @@
   * [Deploying XMPP STUN TURN Services](Deploying-XMPP-STUN-TURN-Services)
 
 * **Tutorials**
-  * [GroupVPN Tutorial|All inclusive IPOP GroupVPN Tutorial](.)
+  * [GroupVPN Tutorial](.)
   * [Running IPOP in Switchmode](Switchmode-with-LXC)
 
 * **Contributing to the IPOP Project**  
