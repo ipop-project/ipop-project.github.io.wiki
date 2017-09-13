@@ -1,9 +1,9 @@
 * **Table of Contents**
   * [Index](.)
 * **Deploying IPOP-VPN**  
-  * [[Installation]]
+  * [Installation](Installation)
   * [Configuration](Configuration)
-  * [[Deploying XMPP STUN TURN Services]]
+  * [Deploying XMPP STUN TURN Services](Deploying XMPP STUN TURN Services)
 
 * **Tutorials**
   * [[GroupVPN Tutorial|All inclusive IPOP GroupVPN Tutorial]]
