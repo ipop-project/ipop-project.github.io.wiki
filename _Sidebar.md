@@ -2,7 +2,7 @@
   * [Index](.)
 * **Deploying IPOP-VPN**  
   * [[Installation]]
-  * [[Configuration]]
+  * [Configuration](Configuration)
   * [[Deploying XMPP STUN TURN Services]]
 
 * **Tutorials**
