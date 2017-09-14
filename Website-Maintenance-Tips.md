@@ -101,3 +101,129 @@ Note that, I have also included sitemap: false in the front matter as I don’t 
 [jekyll-toc](https://github.com/toshimaru/jekyll-toc)
 
 To make it appear in all the wiki pages automatically, add `toc: true` to the wiki layout settings defaults in `_config.yml`.
+
+## Integrate Wiki Sidebar into the Website
+
+Remove default layout and sidebar from `_Sidebar.html`. Exclude everything except `{{ content }}`In `default.html`:
+
+```
+---
+---
+{% if page.url != '/wiki/_Sidebar' %}
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.5.1 by Michael Rose
+  Copyright 2017 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE.txt
+-->
+<html lang="{{ site.locale | slice: 0,2 | default: "en" }}" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+
+  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
+
+    {% include browser-upgrade.html %}
+    {% include masthead.html %}
+{% endif %}
+
+    {{ content }}
+
+{% if page.url != '/wiki/_Sidebar' %}
+    <div class="page__footer">
+      <footer>
+        {% include footer/custom.html %}
+        {% include footer.html %}
+      </footer>
+    </div>
+
+    {% include scripts.html %}
+
+  </body>
+</html>
+{% endif %}
+```
+
+use [jekyll-include-absolute-plugin](https://github.com/tnhu/jekyll-include-absolute-plugin) to add support for including files outside the `_includes` directory.
+
+Include `_Sidebar.md` to the Jekyll include list in `_config.yml`:
+
+```
+include:
+  - _Sidebar
+```
+
+Insert the sidebar in the wiki template `wiki.html`:
+
+```
+---
+layout: default
+---
+
+{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
+  {% include page__hero.html %}
+{% elsif page.header.video.id and page.header.video.provider %}
+  {% include page__hero_video.html %}
+{% endif %}
+
+{% if page.url != "/" and site.breadcrumbs %}
+  {% unless paginator %}
+    {% include breadcrumbs.html %}
+  {% endunless %}
+{% endif %}
+
+{% if page.url != '/wiki/_Sidebar' %}
+<div id="main" role="main">
+  <div class="sidebar">
+    <nav class="nav__list">
+      <div class="wiki-top-links">
+        <a href="../wiki">Wiki Index</a> / <a href="../wikipages">Wiki Pages</a>
+      </div>
+        {% include_absolute _site/wiki/_Sidebar.html %}
+    </nav>
+  </div>
+
+  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
+    {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date: "%B %d, %Y" }}">{% endif %}
+
+    <div class="page__inner-wrap">
+      <section class="page__content" itemprop="text">
+{% endif %}
+
+        {{ content }}
+
+{% if page.url != '/wiki/_Sidebar' %}
+      </section>
+    </div>
+  </article>
+</div>
+{% endif %}
+```
+
+Add proper styles to `main.scss`:
+
+```
+.layout--wiki .sidebar .nav__list strong {
+  display: block;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0;
+  font-family: -apple-system,".SFNSText-Regular","San Francisco","Roboto","Segoe UI","Helvetica Neue","Lucida Grande",Arial,sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 1px solid #f2f3f3;
+}
+
+.layout--wiki .sidebar .wiki-top-links {
+  font-size: .775em;
+}
+
+.layout--wiki .sidebar li {
+  font-size: .85em;
+}
+```
+
