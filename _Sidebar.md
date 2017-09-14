@@ -1,5 +1,3 @@
-* **Table of Contents**
-  * [Index](.)
 * **Deploying IPOP-VPN**  
   * [Installation](Installation)
   * [Configuration](Configuration)
