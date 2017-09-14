@@ -100,6 +100,8 @@ Note that, I have also included sitemap: false in the front matter as I don’t 
 
 [jekyll-toc](https://github.com/toshimaru/jekyll-toc)
 
+**Note:** This plugin doesn't work on GitHub. So we have to build it locally and then upload the `_site` directory to `gh-pages` branch and change the GitHub settings so that it loads the website from `gh-pages` branch instead of `master` branch.
+
 To make it appear in all the wiki pages automatically, add `toc: true` to the wiki layout settings defaults in `_config.yml`.
 
 ## Integrate Wiki Sidebar into the Website
@@ -147,6 +149,8 @@ Remove default layout and sidebar from `_Sidebar.html`. Exclude everything excep
 ```
 
 use [jekyll-include-absolute-plugin](https://github.com/tnhu/jekyll-include-absolute-plugin) to add support for including files outside the `_includes` directory.
+
+**Note:** This plugin doesn't work on GitHub. So we have to build it locally and then upload the `_site` directory to `gh-pages` branch and change the GitHub settings so that it loads the website from `gh-pages` branch instead of `master` branch.
 
 Include `_Sidebar.md` to the Jekyll include list in `_config.yml`:
 
@@ -226,4 +230,3 @@ Add proper styles to `main.scss`:
   font-size: .85em;
 }
 ```
-
