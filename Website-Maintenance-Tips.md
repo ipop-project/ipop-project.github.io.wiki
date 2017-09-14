@@ -102,7 +102,20 @@ Note that, I have also included sitemap: false in the front matter as I don’t 
 
 **Note:** This plugin doesn't work on GitHub. So we have to build it locally and then upload the `_site` directory to `gh-pages` branch and change the GitHub settings so that it loads the website from `gh-pages` branch instead of `master` branch.
 
-To make it appear in all the wiki pages automatically, add `toc: true` to the wiki layout settings defaults in `_config.yml`.
+To make it appear in all the wiki pages automatically, add `toc: true` to the wiki layout settings defaults in `_config.yml`:
+
+```
+  # wiki
+  - scope:
+      path: "wiki"
+    values:
+      layout: wiki
+      author_profile: false
+      read_time: false
+      share: false
+      related: false
+      toc: true
+```
 
 ## Integrate Wiki Sidebar into the Website
 
