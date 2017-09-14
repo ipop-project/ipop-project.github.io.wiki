@@ -6,13 +6,16 @@ While using custom or unsupported plugins, it is necessary to upload the static 
 
 ### Install and Run Jekyll Github Deploy
 
-```gem install jgd```
-
-```jgd```
+```bash
+gem install jgd
+jgd
+```
 
 ## Change GitHub Settings
 
-```Settings > GitHub Pages > Source > gh-pages branch > Save```
+```
+Settings > GitHub Pages > Source > gh-pages branch > Save
+```
 
 ## Page Layouts
 
@@ -22,7 +25,7 @@ Page layout for pages without the sidebar is 'splash'. Default page layout can b
 
 In the main repo:
 
-```
+```bash
 git submodule add https://github.com/ipop-project/ipop-project.github.io.wiki.git wiki
 git commit -m "Wiki Added as a Submodule"
 ```
@@ -52,11 +55,9 @@ Use [Jekyll Optional Front Matter](https://github.com/benbalter/jekyll-optional-
 
 ## Importing Wiki into Jekyll Website
 
-- Don't use colons in the page title.
-- Place an empty line before each table.
+In order to make relative links in wiki pages work correctly inside Jekyll website, remove the `/` from the end of the following line in `_config.yml`:
 
-In order to make relative links in wiki pages work correctly inside Jekyll weisbite, remove the `/` from the end of the following line in `_config.yml`:
-```
+```yml
 permalink: /:categories/:title/
 ```
 
@@ -83,7 +84,7 @@ This technique would allow you to set up redirects for your pages without resort
 
 Once you have this layout ready, then to set up redirect from any page, all you need to do is specify redirected as your layout in its YAML front matter and specify the destination in redirect_to as shown below. in `wiki.md`:
 
-```
+```yml
 ---
 layout: redirected
 sitemap: false
@@ -104,16 +105,9 @@ Note that, I have also included sitemap: false in the front matter as I don’t 
 
 To make it appear in all the wiki pages automatically, add `toc: true` to the wiki layout settings defaults in `_config.yml`:
 
-```
+```yml
   # wiki
-  - scope:
-      path: "wiki"
-    values:
-      layout: wiki
-      author_profile: false
-      read_time: false
-      share: false
-      related: false
+  - values:
       toc: true
 ```
 
@@ -121,7 +115,7 @@ To make it appear in all the wiki pages automatically, add `toc: true` to the wi
 
 Remove default layout and sidebar from `_Sidebar.html`. Exclude everything except `{{ content }}`In `default.html`:
 
-```
+```html
 ---
 ---
 {% if page.url != '/wiki/_Sidebar' %}
@@ -167,14 +161,14 @@ use [jekyll-include-absolute-plugin](https://github.com/tnhu/jekyll-include-abso
 
 Include `_Sidebar.md` to the Jekyll include list in `_config.yml`:
 
-```
+```yml
 include:
   - _Sidebar
 ```
 
 Insert the sidebar in the wiki template `wiki.html`:
 
-```
+```html
 ---
 layout: default
 ---
@@ -224,7 +218,7 @@ layout: default
 
 Add proper styles to `main.scss`:
 
-```
+```css
 .layout--wiki .sidebar .nav__list strong {
   display: block;
   margin: 0.5rem 0;
