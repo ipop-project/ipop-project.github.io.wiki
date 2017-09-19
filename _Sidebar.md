@@ -7,9 +7,6 @@
   * [GroupVPN Tutorial](.)
   * [Running IPOP in Switchmode](Switchmode-with-LXC)
 
-* **Contributing to the IPOP Project**  
-  * [How to Contribute](How-to-Contribute)
-
 * **Development Guide**  
   * [Development Workflow](Development-Workflow)
   * [Coding Guidelines](Coding-Guidelines)
@@ -27,3 +24,4 @@
   * [Coding Challenges](Coding-Challenges)
   * [Known Issues](Known-Issues)
   * [Getting Help](Getting-Help)
+  * [How to Contribute](How-to-Contribute)
