@@ -23,6 +23,7 @@ git add -A
 git commit -am 'Static Pages Built'
 git push
 ```
+[Reference](https://stackoverflow.com/questions/17835937/how-do-i-push-jekyll-site-directory-to-gh-pages-branch-and-leave-the-source-in)
 
 ## Change GitHub Settings
 
