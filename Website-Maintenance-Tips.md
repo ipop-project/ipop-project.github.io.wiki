@@ -10,6 +10,17 @@ While using custom or unsupported plugins, it is necessary to upload the static 
 gem install jgd
 jgd
 ```
+### Alternative: Use Git
+
+```bash
+checkout master
+rm -rf _site
+git clone -b gh-pages `git config remote.origin.url` _site
+cd _site
+git add -A
+git commit -m 'Static Pages Bulit'
+git push
+```
 
 ## Change GitHub Settings
 
