@@ -12,13 +12,15 @@ jgd
 ```
 ### Alternative: Use Git
 
+First push everything from the local repo to the master branch. Then:
+
 ```bash
-checkout master
+git checkout master
 rm -rf _site
 git clone -b gh-pages `git config remote.origin.url` _site
 cd _site
 git add -A
-git commit -m 'Static Pages Bulit'
+git commit -am 'Static Pages Built'
 git push
 ```
 
