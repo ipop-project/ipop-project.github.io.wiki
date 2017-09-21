@@ -24,16 +24,6 @@
 
     GroupVPN in switch mode is recommended when you wish to connect several virtual machines or containers running on the same server to a GroupVPN - in which case, you can run GroupVPN in the host itself in switchmode, and bind the IPOP tap device to a Linux bridge.
 
-1. **How do I check the IP address of peers in my SocialVPN?**
-
-    Currently, this can be done by issuing a get_state [[controller API|Controller API]] call to the running tincan process. In Linux this can be done with the command line:
-
-    ```bash
-    echo -e '\x02\x01{"m":"get_state"}' | netcat -q 1 -u 127.0.0.1 5800
-    ```
-
-    A feature for future releases is to provide a Web-based interface to browse the status of peers.
-
 1. **How do I configure the IP address of peers in my SocialVPN?**
 
     If you would like to statically assign addresses to SocialVPN peers, you can do so through an additional configuration file that can be loaded with the -p argument (e.g. -p ip_config.json). In this file, you specify the UID of a node, the virtual IP address, and a label, as in the following example:
@@ -95,10 +85,10 @@ determined in the JSON configuration file by adding the following parameters:
 
 1. **How do I report an issue/bug?**
 
-    We use Github's issue tracker: https://github.com/ipop-project/ipop-tincan/issues
+    We use Github's issue tracker: https://github.com/ipop-project/ipop-project.github.io/issues
 
     When reporting a bug, please make sure you enable debug logging (as described above) and collect output files from tincan and controller.
 
 1. **How do I reference/acknowledge IPOP in a publication?**
 
-    Please refer to: http://ipop-project.org/learn/publications
+    Please refer to: http://ipop-project.org/learn/#publications
