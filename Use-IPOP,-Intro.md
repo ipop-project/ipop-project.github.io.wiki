@@ -1,4 +1,4 @@
-# Install, Run, and Remove IPOP, Intro
+# Use IPOP, Intro
 
 ## Supported Operating Systems and Platforms
 
