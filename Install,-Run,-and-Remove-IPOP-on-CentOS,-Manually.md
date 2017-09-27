@@ -1,4 +1,4 @@
-# Install, Run, and Remove IPOP on CentOS, Manually
+# Use IPOP on CentOS, Manually
 
 | | Description |
 |---|---|
