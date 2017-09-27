@@ -1,4 +1,4 @@
-# Install, Run, and Remove IPOP on Windows, Manually
+# Use IPOP on Windows, Manually
 
 | | Description |
 |---|---|
