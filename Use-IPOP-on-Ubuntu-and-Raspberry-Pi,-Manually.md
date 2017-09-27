@@ -1,4 +1,4 @@
-# Install, Run, and Remove IPOP on Ubuntu and Raspberry Pi, Manually
+# Use IPOP on Ubuntu and Raspberry Pi, Manually
 
 |  | Description |
 |---|---|
