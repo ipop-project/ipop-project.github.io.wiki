@@ -1,6 +1,6 @@
 * **Deploying IPOP-VPN**  
-  * [Installation](Installation)
-  * [Configuration](Configuration)
+  * [Installation](Use-IPOP,-Intro)
+  * [Configuration](Configuration,-Intro)
 
 * **Tutorials**
   * [Running IPOP in Switchmode](Switchmode-with-LXC)
@@ -8,12 +8,11 @@
 * **Development Guide**  
   * [Development Workflow](Development-Workflow)
   * [Coding Guidelines](Coding-Guidelines)
-  * [Building the Code](Building-the-Code)
+  * [Building the Code](Build-IPOP,-Intro)
   * [Testing Your Build](Testing-Your-Build)
   * [Controller-Framework](Controller-Framework)
   * [Controller API](Controller-API)
-  * [Building the WebRTC lib for Linux](Building-the-WebRTC-lib-for-Linux)
-  * [Building the WebRTC lib for Windows](Building-the-WebRTC-lib-for-Windows)
+  * [Building WebRTC Libraries](Build-WebRTC-Libraries,-Intro)
 
 * **General Documentation**  
   * [FAQs](FAQs)
