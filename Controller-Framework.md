@@ -1,4 +1,4 @@
-### IPOP Controller Framework Architecture
+# IPOP Controller Framework Architecture
 
 ### Introduction
 
