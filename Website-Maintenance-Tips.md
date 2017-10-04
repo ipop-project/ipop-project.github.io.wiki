@@ -18,6 +18,7 @@ First push everything from the local repo to the master branch. Then:
 git checkout master
 rm -rf _site
 git clone -b gh-pages `git config remote.origin.url` _site
+jekyll build
 cd _site
 git add -A
 git commit -am 'Static Pages Built'
