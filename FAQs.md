@@ -1,3 +1,5 @@
+# FAQs
+
 1. **What are the main differences between SocialVPN and GroupVPN?**
 
     These are both social virtual networks, but with different use cases and controller implementations. In SocialVPN, social relationships have an individual perspective: relationships are independently managed by each individual, and VPN links are friend-to-friend. In GroupVPN, social relationships have a group perspective: there is the concept of a group leader or manager, and once a user joins a group, VPN links are established among all devices that belong to the group.
