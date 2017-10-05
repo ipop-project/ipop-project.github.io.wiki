@@ -11,7 +11,7 @@ IPOP (IP-Over-P2P) is an open-source user-centric software virtual network allow
 | Use IPOP, Manually | [Intro](Use-IPOP,-Intro) \| [Ubuntu & Raspberry Pi](Use-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manually) \| [Windows](Use-IPOP-on-Windows,-Manually) \| [CentOS](Use-IPOP-on-CentOS,-Manually) | ~ 10 mins |
 | Use IPOP, Scripted | [Ubuntu, Raspberry Pi, & CentOS](Use-IPOP-on-Ubuntu,-Raspberry-Pi-and-CentOS,-Scripted) | ~ 10 mins |
 | Use IPOP, Demo Video | [Ubuntu](https://screencast-o-matic.com/watch/cbjXbPlmdl) | ~ 4 mins |
-| IPOP Scale-test Walkthrough | [Ubuntu](IPOP-Scale-test-Walkthrough) | ~ 40 mins |
+| Scale-test Walkthrough | [Ubuntu](IPOP-Scale-test-Walkthrough) | ~ 40 mins |
 
 ### IPOP Quick Guide - Advanced
 
