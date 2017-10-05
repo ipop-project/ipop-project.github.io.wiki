@@ -20,5 +20,5 @@ IPOP (IP-Over-P2P) is an open-source user-centric software virtual network allow
 | Build WebRTC Libraries | [Intro](Build-WebRTC-Libraries,-Intro) \| [Ubuntu & CentOS](Build-WebRTC-Libraries-for-Linux) \| [Raspberry Pi](Build-WebRTC-Libraries-for-Raspberry-Pi-(Cross-compile-on-Ubuntu)) \| [Windows](Build-WebRTC-Libraries-for-Windows) |  ~ 30 mins |
 | Build IPOP Code | [Intro](Build-IPOP,-Intro) \| [Ubuntu](Build-IPOP-for-Ubuntu) \| [Raspberry Pi](Build-IPOP-for-Raspbian-on-Raspberry-Pi) \| [Windows](Build-IPOP-for-Windows) \| [CentOS](Build-IPOP-for-CentOS) | ~ 10 mins |
 | Edit IPOP Configuration | [Intro](Configuration,-Intro) \| [Ubuntu, Raspberry Pi, Windows, & CentOS](Configuration) | < 5 mins |
-| IPOP Scale-Test Tutorial | [Ubuntu](Introduction-to-the-Scale-Test-Script-Usage) | ~ 30 mins |
+| IPOP Scale-test Tutorial | [Ubuntu](Introduction-to-the-Scale-Test-Script-Usage) | ~ 30 mins |
 | IPOP Network Visualizer | [Ubuntu](IPOP-Network-Visualizer) | < 5 mins |
