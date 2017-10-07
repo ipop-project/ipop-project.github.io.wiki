@@ -1,5 +1,7 @@
 # Use IPOP on CentOS, Manually
 
+**Warning: This document may be out of date.**
+
 | | Description |
 |---|---|
 | **Tested on** | CentOS 7 x64 |
