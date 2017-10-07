@@ -1,4 +1,4 @@
-# IPOP Scale-test Walk-through
+# IPOP Scale-test Walkthrough
 
 |  | Description |
 |---|---|
