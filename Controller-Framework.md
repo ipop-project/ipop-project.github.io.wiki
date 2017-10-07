@@ -1,5 +1,7 @@
 # IPOP Controller Framework Architecture
 
+**Warning: This document may be out of date.**
+
 ### Introduction
 
 With  the current implementation of the IPOP controller, extending and create custom controllers is a difficult task and sometimes intimidating for the end users. To make the process of creating a custom controller easy, a new controller framework is being developed. The new controller framework allows the users to create their own controllers by simply plugging in the required modules, each performing various functions of an IPOP controller(e.g. IP address translation, topology management, routing, multicasting).
