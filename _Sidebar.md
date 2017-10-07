@@ -9,7 +9,7 @@
   * [Development Workflow](Development-Workflow)
   * [Coding Guidelines](Coding-Guidelines)
   * [Building the Code](Build-IPOP,-Intro)
-  * [Testing Your Build](IPOP-Scale-test-Walk-through)
+  * [Testing Your Build](IPOP-Scale-test-Walkthrough)
   * [Controller-Framework](Controller-Framework)
   * [Controller API](Controller-API)
   * [Building WebRTC Libraries](Build-WebRTC-Libraries,-Intro)
