@@ -69,7 +69,7 @@ Features
 e.g.
  ![](https://cloud.githubusercontent.com/assets/3869507/13115070/592f5420-d564-11e5-908a-1801f4eda7fd.png)
 
-**Skills needed**:  
+**Skills needed**
 * C : 80% of code work. Mostly on network programming with byte-level operations
 * C++ : 5% of coding
 * Python : 15% of coding
