@@ -1,5 +1,7 @@
 # Planning Your Network
 
+**Warning: This document may be out of date.**
+
 ## Making the right choice - SocialVPN OR GroupVPN  
 Depending on your usage requirements you might want to pick either SVPN or GVPN, we give below a brief description of both the controllers and discuss scenarios where one may hold better than the other.  
 
