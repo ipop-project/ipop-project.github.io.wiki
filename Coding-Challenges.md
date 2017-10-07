@@ -1,6 +1,6 @@
 # Coding Challenges
 
-## Overview:
+## Overview
 
 [IPOP](http://ipop-project.org) is an open-source user-centric software virtual network allowing end users to define and create their own virtual private networks (VPNs). IPOP virtual networks provide end-to-end IP tunneling over “TinCan” links setup and managed through a control API to create various software-defined VPN overlays. IPOP builds upon the Jingle WebRTC library to create such links, which are then use as a basis to create a P2P routing overlay for easy-to-deploy VPNs with P2P links.
 
@@ -46,13 +46,13 @@ This summers projects fall largely into the category of design of useful modules
 * SRUM also manages a UUID-indexed path cache to avoid the need for continuous discovery - the policies for invalidation/eviction of cache entries need to be defined 
 * SRUM forwards unicast messages to the next SRUM hop in the source-routes path, towards the destination
 
-**Mentor**:  
+**Mentor**
 Saumitra Aditya
 
-**Skills needed**:  
+**Skills needed**
 Strong command over Python, basic understanding of computer networks and software design.
 
-**Deliverables**:  
+**Deliverables**
 Various IPOP controller modules (CMM, SMM, TLFM, SPDM, SRUM), covering the above listed requirements.
 
 ## 2) Traffic Based Upcall / Traffic Statistics Modules
@@ -81,6 +81,3 @@ e.g.
 * APIs for controller
 * Separate thread for update the flow table traffic statistics (n_bytes, n_packets and Mbps)
 * Unit-test alongside with any implementation
- 
-
-
