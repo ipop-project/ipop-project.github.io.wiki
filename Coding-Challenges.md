@@ -59,7 +59,7 @@ Various IPOP controller modules (CMM, SMM, TLFM, SPDM, SRUM), covering the above
 
 Ipop-tap resides in lowest level in ipop-tincan handling byte level logic operation and modification. It is hard for controller to know what kind of traffic (TCP or UDP) streams and how intense the stream is running through ipop-tap. This task is implementing configurable flow table in ipop-tap. This module should be configured through controller. 
 
-Features
+**Features**
  - Required to be configured through controller 
  - Statistics can be retrieved tincan-controller API
  - Upon programmed, ipop-tap counts the number of packets passed, byte size and table idle time. 
