@@ -1,36 +1,9 @@
 # Website Maintenance Tips
 
-## Deploying the Static Jekyll Website from Local Repository to GitHub gh-pages Branch
-
-While using custom or unsupported plugins, it is necessary to upload the static website files, already built on the local repository to the GitHub repository and choose the website to be loaded from that.
-
-### Install and Run Jekyll Github Deploy
-
-```bash
-gem install jgd
-jgd
-```
-### Alternative: Use Git
-
-First push everything from the local repo to the master branch. Then:
-
-```bash
-git checkout master
-rm -rf _site
-git clone -b gh-pages `git config remote.origin.url` _site
-jekyll build
-cd _site
-git add -A
-git commit -am 'Static Pages Built'
-git push
-```
-[Reference](https://stackoverflow.com/questions/17835937/how-do-i-push-jekyll-site-directory-to-gh-pages-branch-and-leave-the-source-in)
-
-## Change GitHub Settings
-
-```
-Settings > GitHub Pages > Source > gh-pages branch > Save
-```
+## Website Git Structure
+- Source Files Including Markdown Files for Pages: source Branch
+- Static Pages Built by Jekyll: master Branch
+- The website needs to be loaded from the branch with static pages since there are some unsupported plugins used on the website which will not buildable online by GitHub Jekyll. We have to build the website locally and then upload the static pages to the GitHub.
 
 ## Page Layouts
 
@@ -164,3 +137,15 @@ Add proper styles to `main.scss`:
   font-size: .85em;
 }
 ```
+
+## Issues
+
+There is a line in the `_layouts/wiki.html` to include the wiki sidebar:
+
+```
+{% include_absolute _site/wiki/_Sidebar.html %}
+```
+
+If the file doesn't exist, Jekyll will throw an error while building the website. It usually happens when you want to delete the old generated files in `_site` directory and re-build them. This line will always be checked even if it is in a condition that is not TRUE.
+
+A workaround would be to create an empty file at that path manually and after a successful Jekyll build, run the build for the second time to include the wiki sidebar.
