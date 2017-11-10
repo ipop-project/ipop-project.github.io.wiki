@@ -3,7 +3,7 @@
 | | Description |
 |---|---|
 | **Tested on** | Raspbian Stretch on Raspberry Pi Zero |
-| **Time** | ~ 20 Minutes |
+| **Time** | ~ 30 Minutes |
 | **Question(s)** | - How to build IPOP? |
 | **Objective(s)**| - Build IPOP Source Code |
 
