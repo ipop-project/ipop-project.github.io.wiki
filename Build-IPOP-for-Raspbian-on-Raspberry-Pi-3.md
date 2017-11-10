@@ -3,7 +3,7 @@
 | | Description |
 |---|---|
 | **Tested on** | Raspbian Jessie and Stretch on Raspberry Pi 3 |
-| **Time** | ~ 10 Minutes |
+| **Time** | ~ 20 Minutes |
 | **Question(s)** | - How to build IPOP? |
 | **Objective(s)**| - Build IPOP Source Code |
 
