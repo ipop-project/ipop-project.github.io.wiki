@@ -30,9 +30,9 @@ git clone https://github.com/ipop-project/Controllers
 cd Tincan
 cd trunk/build/
 ```
-Edit `~/workspace/ipop-project/Tincan/trunk/build/config.mk` and change the default make parameters to Raspberry Pi's:
+Edit `~/workspace/ipop-project/Tincan/trunk/build/config.mk` and change the default make parameters to Raspberry Pi 3's:
 
-> #To build Raspberry Pi set ARCH=arm7 and PLAT=rpi
+> #To build Raspberry Pi 3, set ARCH=arm7 and PLAT=rpi
 
 Then continue to make:
 ```
