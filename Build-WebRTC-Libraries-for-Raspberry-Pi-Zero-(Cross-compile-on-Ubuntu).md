@@ -9,7 +9,7 @@
 
 **Note 1:** If you want to run IPOP right away, use the proper version of IPOP from [our latest release](https://github.com/ipop-project/Downloads/releases).
 
-**Note 2:** There are some WebRTC libraries needed to build IPOP Tincan binary. They are already built and located in [Tincan/external/lib/](https://github.com/ipop-project/Tincan/tree/master/external/lib). You can use them to [build IPOP Tincan binary](https://github.com/ipop-project/ipop-project.github.io/wiki/Build-IPOP,-Intro) yourself.
+**Note 2:** There are some WebRTC libraries needed to build IPOP Tincan binary. They are already built and located in [Tincan/external/lib/](https://github.com/ipop-project/Tincan/tree/master/external/lib). You can use them to [build IPOP Tincan binary](Build-IPOP,-Intro) yourself.
 
 If you want to build WebRTC libraries for IPOP yourself, follow the instructions.
 
@@ -106,4 +106,4 @@ cp webrtc-checkout/src/out/release/obj/webrtc/p2p/librtc_p2p.a ipop-project/Tinc
 cp webrtc-checkout/src/out/release/obj/third_party/protobuf/libprotobuf_lite.a ipop-project/Tincan/external/lib/release/arm6/rpi/
 ```
 
-Now you can [build IPOP Tincan binary](https://github.com/ipop-project/ipop-project.github.io/wiki/Build-IPOP,-Intro) on the Raspberry Pi Zero, itself.
+Now you can [build IPOP Tincan binary](Build-IPOP,-Intro) on the Raspberry Pi Zero, itself.
