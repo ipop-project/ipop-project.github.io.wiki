@@ -1,4 +1,4 @@
-# Build IPOP for Raspbian on Raspberry Pi
+# Build IPOP for Raspbian on Raspberry Pi 3
 
 | | Description |
 |---|---|
