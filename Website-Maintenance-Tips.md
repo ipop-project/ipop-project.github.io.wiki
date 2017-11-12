@@ -26,7 +26,7 @@ Stage the .gitmodules changes `git add .gitmodules`.
 
 Delete the relevant section from `.git/config`.
 
-Run `git rm --cached wiki/`.
+Run `git rm -rf --cached wiki/`.
 
 Run `rm -rf .git/modules/wiki`.
 
