@@ -36,6 +36,19 @@ Delete the now untracked submodule files `rm -rf wiki`.
 
 [Reference](https://git.wiki.kernel.org/index.php/GitSubmoduleTutorial#Removal)
 
+## Build Jekyll Website Locally
+
+```
+sudo gem install bundler
+sudo apt install ruby-dev
+```
+In the main repo, source branch:
+
+```
+bundle install
+```
+
+
 ## Add YAML Front Matter to Wiki MarkDown Source Files
 
 Use [Jekyll Optional Front Matter](https://github.com/benbalter/jekyll-optional-front-matter
