@@ -41,8 +41,8 @@ Delete the now untracked submodule files `rm -rf wiki`.
 In the main repo, source branch:
 
 ```
-git rm -rf --cached wiki/.
-rm -rf .git/modules/wiki.
+git rm -rf --cached wiki/
+rm -rf .git/modules/wiki
 rm -rf wiki
 git submodule add https://github.com/ipop-project/ipop-project.github.io.wiki.git wiki
 ```
