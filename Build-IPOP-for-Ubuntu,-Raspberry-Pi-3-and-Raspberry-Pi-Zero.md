@@ -60,22 +60,3 @@ You will need a valid configuration file (ipop-config.json) to run IPOP. Go to t
 ```shell
 cp ipop-config.json ~/workspace/ipop-vpn/config
 ```
-
----
-
-# Key Points Summary
-
-- Build IPOP:
-
-```shell
-mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
-cd workspace/ipop-project/
-git clone https://github.com/ipop-project/Tincan
-git clone https://github.com/ipop-project/Controllers
-cd Tincan
-cd trunk/build/
-make
-cp -f ../out/release/$(uname -m)/ipop-tincan ../../../../ipop-vpn/
-cd ../../../Controllers
-cp -rf ./controller/ ../../ipop-vpn/
-```
