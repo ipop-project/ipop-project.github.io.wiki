@@ -1,9 +1,9 @@
-# Build IPOP for Ubuntu
+# Build IPOP for Ubuntu, Raspberry Pi 3 and Raspberry Pi Zero
 
 | | Description |
 |---|---|
-| **Tested on** | Ubuntu 14.04 and 16.04 x64 |
-| **Time** | ~ 10 Minutes |
+| **Tested on** | Ubuntu 14.04 and 16.04 x64<br />Raspbian Stretch on Raspberry Pi 3<br />Raspbian Stretch on Raspberry Pi Zero |
+| **Time** | ~ 20 Minutes |
 | **Question(s)** | - How to build IPOP? |
 | **Objective(s)**| - Build IPOP Source Code |
 
@@ -42,6 +42,8 @@ git clone -b rpi3-arm7 --single-branch https://github.com/ipop-project/3rd-Party
 ```
 git clone -b rpi0-arm6 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
 ```
+
+Then:
 
 ```
 git clone https://github.com/ipop-project/Controllers
