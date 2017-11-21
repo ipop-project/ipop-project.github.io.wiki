@@ -5,7 +5,7 @@
 ### Step 1: Initialization
 
 ```
-mkdir -p ~/workspace && cd ~/workspace
+mkdir -p ~/workspace && cd ~/workspace && rm -rf ipop-project.github.io
 git clone https://github.com/vahid-dan/ipop-project.github.io.git
 cd ipop-project.github.io
 rm -rf _site
@@ -17,7 +17,7 @@ git submodule add https://github.com/ipop-project/ipop-project.github.io.wiki.gi
 
 ### Step 2: Apply the Desired Changes
 
-Apply the desired changes.
+Update the website and apply the desired changes.
 
 ### Step 3: Build the Static Pages and Test the Website Locally
 
@@ -31,7 +31,7 @@ JEKYLL_ENV=production bundle exec jekyll serve
 
 ```
 rm -rf ~/workspace/_site
-cp -r _site ~/worksapce
+cp -r _site ~/workspace
 rm -rf wiki
 git add .
 git commit -m "Website Updated"
