@@ -26,7 +26,24 @@ Run the following commands as a regular (non-root) user:
 mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
 cd workspace/ipop-project/
 git clone https://github.com/ipop-project/Tincan
+```
+
+**Ubuntu, x86_64:**
+```
 git clone -b ubuntu-x64 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
+```
+
+**Raspberry Pi 3, ARMv7:**
+```
+git clone -b rpi3-arm7 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
+```
+
+**Raspberry Pi Zero, ARMv6:**
+```
+git clone -b rpi0-arm6 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
+```
+
+```
 git clone https://github.com/ipop-project/Controllers
 cd Tincan/trunk/build/
 make
