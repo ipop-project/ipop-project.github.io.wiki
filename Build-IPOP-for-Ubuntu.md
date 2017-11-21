@@ -26,11 +26,11 @@ Run the following commands as a regular (non-root) user:
 mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
 cd workspace/ipop-project/
 git clone https://github.com/ipop-project/Tincan
+git clone -b ubuntu-x64 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
 git clone https://github.com/ipop-project/Controllers
-cd Tincan
-cd trunk/build/
+cd Tincan/trunk/build/
 make
-cp -f ../out/release/x64/ipop-tincan ../../../../ipop-vpn/
+cp -f ../out/release/$(uname -m)/ipop-tincan ../../../../ipop-vpn/
 cd ../../../Controllers
 cp -rf ./controller/ ../../ipop-vpn/
 ```
@@ -56,7 +56,7 @@ git clone https://github.com/ipop-project/Controllers
 cd Tincan
 cd trunk/build/
 make
-cp -f ../out/release/x64/ipop-tincan ../../../../ipop-vpn/
+cp -f ../out/release/$(uname -m)/ipop-tincan ../../../../ipop-vpn/
 cd ../../../Controllers
 cp -rf ./controller/ ../../ipop-vpn/
 ```
