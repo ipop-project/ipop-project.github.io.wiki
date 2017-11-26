@@ -28,7 +28,7 @@ Install the Chromium depot tools
   ```shell
   mkdir webrtc-checkout
   cd webrtc-checkout
-  fetch --no-history --nohooks webrtc
+  fetch --nohooks webrtc
   ```
 
 2.  These instructions work on branch-heads/57.
