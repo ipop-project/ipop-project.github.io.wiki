@@ -14,8 +14,7 @@ sudo apt-get update -y
 sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
 sudo apt-get install -y python3 python-pip python-dev
 sudo pip install sleekxmpp psutil pystun
-sudo rm /usr/bin/g++
-sudo ln -s /usr/bin/g++-4.9 /usr/bin/g++ 
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 10 
 ```
 
 ## Build IPOP
