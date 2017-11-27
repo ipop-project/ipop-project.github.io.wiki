@@ -80,6 +80,7 @@ Create `ipop-project` directory and download the TinCan repository there:
 
 ```shell
 mkdir -p ipop-project/ && git clone https://github.com/ipop-project/Tincan.git ipop-project/Tincan
+mkdir -p ipop-project/Tincan/external/3rd-Party-Libs/release ipop-project/Tincan/external/3rd-Party-Libs/debug
 ```
 
 ### Copy the WebRTC Libraries to TinCan
