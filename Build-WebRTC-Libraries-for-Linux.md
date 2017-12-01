@@ -9,7 +9,7 @@
 
 ## Install Toolchain
 
-```
+```shell
 mkdir -p ~/workspace/ && cd ~/workspace/
 ```
 
