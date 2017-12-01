@@ -9,6 +9,10 @@
 
 ## Install Toolchain
 
+```
+mkdir -p ~/workspace/ && cd ~/workspace/
+```
+
 Install the Chromium depot tools
 
   First, get the repository of `depot_tools`:
