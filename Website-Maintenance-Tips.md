@@ -9,7 +9,7 @@ mkdir -p ~/workspace && cd ~/workspace && rm -rf ipop-project.github.io
 git clone https://github.com/vahid-dan/ipop-project.github.io.git
 cd ipop-project.github.io
 rm -rf _site
-rm -rf --cached wiki/
+git rm -rf --cached wiki/
 rm -rf .git/modules/wiki
 rm -rf wiki
 git submodule add https://github.com/ipop-project/ipop-project.github.io.wiki.git wiki
