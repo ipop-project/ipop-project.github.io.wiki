@@ -1,6 +1,6 @@
 # Project Ideas for IPOP @ GSoC 2018
 
-## Project: Security enhancements to IPOP
+## Project 1: Security enhancements to IPOP
 
 ### Task: Dynamic VPN node revocation
 
@@ -16,4 +16,6 @@ Individual IPOP links are secured with TLS/DTLS; in some applications, it is nec
 
 This project is to implement a module to programmatically configure IPsec endpoints of a virtual network using StrongSwan Versatile Internet Key Exchange (VICI)
 
+## Project 2: Scalable IP multicast support
 
+This project is to implement IGMP-based IP multicast support in IPOP. IP multicast is used in several streaming applications, and needs to be supported in an efficient, scalable manner. This project will implement support for one-to-many IP multicasting across IPOP overlay links. 
