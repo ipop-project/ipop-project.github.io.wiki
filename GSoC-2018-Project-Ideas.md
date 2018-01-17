@@ -1,4 +1,4 @@
-# Project Ideas for Google Summer of Code 2018
+# Project Ideas for IPOP @ GSoC 2018
 
 ## Project: Security enhancements to IPOP
 
