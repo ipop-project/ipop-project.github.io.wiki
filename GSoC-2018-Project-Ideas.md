@@ -47,3 +47,9 @@ Implement themes which define color codes, sizes, layout which can vary accordin
 Instead of circular graph currently being used the nodes could be overlayed on a map based on geographical coordinates
 
 Replace circles with meaningful icons for node types, ipop-router, processing node, leaf-node/sensor
+
+## Project 4: IoT gateway BLE bridge
+
+An emerging application of IPOP is to create VPNs that span all the way to IoT devices. While some IoT devices may be able to run an entire Linux/TCP-IP stack where IPOP can run (e.g. Raspberry Pi), other devices may only have low-power wireless interfaces (e.g. Bluetooth low energy, BLE), and will not be able to run a full VPN stack. Such devices may be connected to the Internet via an IoT gateway (e.g. a Linux switch/router with a 4G interface), where IPOP VPN nodes can be deployed. 
+
+This project will develop code to bridge IoT devices to the VPN through their IPOP-enabled gateways. The approach is to virtualize the IoT device such that it can be accessible with an Ethernet or IP address on the virtual network, while the "last-mile" link is a wireless protocol such as BLE.
