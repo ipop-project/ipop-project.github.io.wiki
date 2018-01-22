@@ -19,3 +19,11 @@ This project is to implement a module to programmatically configure IPsec endpoi
 ## Project 2: Scalable IP multicast support
 
 This project is to implement IGMP-based IP multicast support in IPOP. IP multicast is used in several streaming applications, and needs to be supported in an efficient, scalable manner. This project will implement support for one-to-many IP multicasting across IPOP overlay links. 
+
+### Task: Enhance IPOP controller to support scalable multicast
+
+This task will focus on coding a topology management module the IPOP controller that creates and maintains peer-to-peer WebRTC overlay links according to a scalable topology. The task will focus on a structured overlay topology (Chord- or Symphony-based). Programming will be in Python, using the IPOP controller framework.
+
+### Task: Develop SDN controller to support scalable overlay multicast
+
+This task will focus on coding an SDN controller that implements layer-2 unicast, broadcast, and L3 IP multicast across the scalable topology developed above. The SDN controller (programmed according to the OpenFlow specification) will program SDN switches to forward packets across the overlay using identifier-based routing. Programming will be in Python, using the Ryu SDN controller framework.
