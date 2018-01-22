@@ -27,3 +27,23 @@ This task will focus on coding a topology management module the IPOP controller 
 ### Task: Develop SDN controller to support scalable overlay multicast
 
 This task will focus on coding an SDN controller that implements layer-2 unicast, broadcast, and L3 IP multicast across the scalable topology developed above. The SDN controller (programmed according to the OpenFlow specification) will program SDN switches to forward packets across the overlay using identifier-based routing. Programming will be in Python, using the Ryu SDN controller framework.
+
+## Project 3: Visualization enhancements to IPOP
+
+We have developed a data collection, reporting, storage and visualization system to enable administrators of an IPOP virtual network to better monitor and manage their virtual infrastructure. This project will develop code to improve upon various aspects of this system.
+
+### Task: UI authentication
+
+The visualizer's Web UI need to support authentication of users
+
+### Task: Flexible reporting of metrics
+
+Any IPOP controller modules should be able report arbitrary data so we could add support for per node ad-hoc reporting
+
+### Task: UI improvements
+
+Implement themes which define color codes, sizes, layout which can vary according to IPOP controller model 
+
+Instead of circular graph currently being used the nodes could be overlayed on a map based on geographical coordinates
+
+Replace circles with meaningful icons for node types, ipop-router, processing node, leaf-node/sensor
