@@ -30,26 +30,32 @@ This task will focus on coding an SDN controller that implements layer-2 unicast
 
 ## Project 3: Visualization enhancements to IPOP
 
-We have developed a data collection, reporting, storage and visualization system to enable administrators of an IPOP virtual network to better monitor and manage their virtual infrastructure. This project will develop code to improve upon various aspects of this system.
+We have developed a data collection, reporting, storage and visualization system to enable administrators of an IPOP virtual network to better monitor and manage their virtual infrastructure. The existing system is implemented using contemporary WEB technologies, some of which are: React, Cytoscape, MongoDB and Flask. 
+
+This project will develop code to improve upon various aspects of this system.
 
 ### Task: UI authentication
 
-The visualizer's Web UI need to support authentication of users
+The visualizer's Web UI is required to support authentication of users. A user must successfully authenticate against a credentialing system before any data regarding the IPOP network is transmitted. Subsequent transactions between the webservice and the web client are to use HTTPS.  
 
 ### Task: Flexible reporting of metrics
 
-Any IPOP controller modules should be able report arbitrary data so we could add support for per node ad-hoc reporting
+All IPOP controller modules are able to report arbitrary data, and it is desirable to add support for per node ad-hoc reporting using modern UI elements.
 
 ### Task: UI improvements
+There are several additional UI improvements which are desirable enhancing the user's interaction with the system. Some of these are:
+* Implement themes which define color codes, sizes, layout which can vary according to IPOP controller model. 
 
-Implement themes which define color codes, sizes, layout which can vary according to IPOP controller model 
+* Represent the nodes in the IPOP network, overlayed on a map based on their geographical coordinates.
 
-Instead of circular graph currently being used the nodes could be overlayed on a map based on geographical coordinates
-
-Replace circles with meaningful icons for node types, ipop-router, processing node, leaf-node/sensor
+* Use representative icons for node according to their types, e.g., ipop-router, processing node, leaf-node/sensor.
 
 ## Project 4: IoT gateway BLE bridge
 
 An emerging application of IPOP is to create VPNs that span all the way to IoT devices. While some IoT devices may be able to run an entire Linux/TCP-IP stack where IPOP can run (e.g. Raspberry Pi), other devices may only have low-power wireless interfaces (e.g. Bluetooth low energy, BLE), and will not be able to run a full VPN stack. Such devices may be connected to the Internet via an IoT gateway (e.g. a Linux switch/router with a 4G interface), where IPOP VPN nodes can be deployed. 
 
 This project will develop code to bridge IoT devices to the VPN through their IPOP-enabled gateways. The approach is to virtualize the IoT device such that it can be accessible with an Ethernet or IP address on the virtual network, while the "last-mile" link is a wireless protocol such as BLE.
+
+## Project 5: Low latency data streaming
+
+This project will develop code to enable IPOP nodes to function as sources and sinks of steaming data. It will use caching techniques to ensure that latency requirements of next generation edge computing application are adequately satisfied. Approaches include categorizing data by its latency, persistence and availability.
