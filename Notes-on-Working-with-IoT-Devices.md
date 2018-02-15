@@ -1,5 +1,8 @@
-Find IP Address of a Device in the Network without a Monitor, e.g. a Raspberry Pi:
+# Notes on Working with IoT Devices
 
+## Find IP Address of a Device in the Network without a Monitor
+
+For instance, if you want to find a Raspberry Pi connected to the local network without a connection to a monitor:
 ```bash
 sudo nmap -sn 10.244.19.0/24
 ```
@@ -10,3 +13,12 @@ Host is up (0.00027s latency).
 MAC Address: B8:27:EB:82:48:A0 (Raspberry Pi Foundation)
 ```
 Do NOT repeat it multiple times or for a very large subnet. The system may get blocked in the network because of spamming.
+
+## Install Packages on OpenWRT
+
+For instance, `gcc`:
+
+```
+opkg update && opkg install gcc
+```
+[OPKG Package Manager](https://wiki.openwrt.org/doc/techref/opkg)
