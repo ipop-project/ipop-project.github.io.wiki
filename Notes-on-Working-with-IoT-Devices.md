@@ -22,3 +22,9 @@ For instance, `gcc`:
 opkg update && opkg install gcc
 ```
 [OpenWrt » Technical Reference » OPKG Package Manager](https://wiki.openwrt.org/doc/techref/opkg)
+
+## Compile a Simple C Code on OpenWRT
+
+```
+gcc -mfloat-abi=hard hello.c -o hello
+```
