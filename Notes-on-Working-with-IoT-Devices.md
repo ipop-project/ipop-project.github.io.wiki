@@ -21,4 +21,4 @@ For instance, `gcc`:
 ```
 opkg update && opkg install gcc
 ```
-[OPKG Package Manager](https://wiki.openwrt.org/doc/techref/opkg)
+[OpenWrt » Technical Reference » OPKG Package Manager](https://wiki.openwrt.org/doc/techref/opkg)
