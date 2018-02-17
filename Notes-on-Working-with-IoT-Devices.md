@@ -3,15 +3,19 @@
 ## Find IP Address of a Device in the Network without a Monitor
 
 For instance, if you want to find a Raspberry Pi connected to the local network without a connection to a monitor:
+
 ```bash
 sudo nmap -sn 10.244.19.0/24
 ```
+
 In the output, you should find it. For instance:
+
 ```
 Nmap scan report for 10.244.19.227
 Host is up (0.00027s latency).
 MAC Address: B8:27:EB:82:48:A0 (Raspberry Pi Foundation)
 ```
+
 Remember to run it with `sudo` to get the platform details. Do NOT repeat it multiple times or for a very large subnet. The system may get blocked in the network because of spamming.
 
 ## Install Packages on OpenWRT
@@ -21,10 +25,24 @@ For instance, `gcc`:
 ```
 opkg update && opkg install gcc
 ```
+
 [OpenWrt » Technical Reference » OPKG Package Manager](https://wiki.openwrt.org/doc/techref/opkg)
 
 ## Compile a Simple C Code on OpenWRT
 
 ```
 gcc -mfloat-abi=hard hello.c -o hello
+```
+
+## Determine File Type
+
+For instance, a file which is built for running on Raspberry Pi 1:
+
+```
+file ipop-tincan-rpi1
+```
+Output:
+
+```
+ipop-tincan-rpi1: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-armhf.so.3, for GNU/Linux 2.6.32, BuildID[sha1]=c24056bbd7c9f90660087db2c1296ae3b7dca93b, not stripped
 ```
