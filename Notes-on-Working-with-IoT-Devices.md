@@ -46,3 +46,11 @@ Output:
 ```
 ipop-tincan-rpi1: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-armhf.so.3, for GNU/Linux 2.6.32, BuildID[sha1]=c24056bbd7c9f90660087db2c1296ae3b7dca93b, not stripped
 ```
+
+## Cross-compile Code for OpenWRT
+
+Requirement:
+
+```
+sudo apt install ccache
+```
