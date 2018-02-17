@@ -39,7 +39,7 @@ git clone -b rpi3-arm7 --single-branch https://github.com/ipop-project/3rd-Party
 
 **Raspberry Pi Zero, ARMv6:**
 ```
-git clone -b rpi0-arm6 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
+git clone -b rpizero-arm6 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
 ```
 
 Then:
