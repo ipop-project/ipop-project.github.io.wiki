@@ -44,8 +44,21 @@ git clone -b rpizero-arm6 --single-branch https://github.com/ipop-project/3rd-Pa
 
 Then:
 
+For `master` branch (Development):
+
 ```
 git clone https://github.com/ipop-project/Controllers
+```
+
+For other branches, for instance `bh1` (Latest Stable Release):
+
+```
+git clone -b bh1 --single-branch https://github.com/ipop-project/Controllers
+```
+
+Then:
+
+```
 cd Tincan/trunk/build/
 make
 cp -f ../out/release/$(uname -m)/ipop-tincan ../../../../ipop-vpn/
