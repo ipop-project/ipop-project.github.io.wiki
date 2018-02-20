@@ -24,7 +24,18 @@ Run the following commands as a regular (non-root) user:
 ```shell
 mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
 cd ~/workspace/ipop-project/
+```
+
+**For `master` branch (Development):**
+
+```
 git clone https://github.com/ipop-project/Tincan
+```
+
+**For other branches, for instance `bh1` (Latest Stable Release):**
+
+```
+git clone -b bh1 --single-branch https://github.com/ipop-project/Tincan
 ```
 
 **Ubuntu, x86_64:**
@@ -42,21 +53,17 @@ git clone -b rpi3-arm7 --single-branch https://github.com/ipop-project/3rd-Party
 git clone -b rpizero-arm6 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
 ```
 
-Then:
-
-For `master` branch (Development):
+**For `master` branch (Development):**
 
 ```
 git clone https://github.com/ipop-project/Controllers
 ```
 
-For other branches, for instance `bh1` (Latest Stable Release):
+**For other branches, for instance `bh1` (Latest Stable Release):**
 
 ```
 git clone -b bh1 --single-branch https://github.com/ipop-project/Controllers
 ```
-
-Then:
 
 ```
 cd Tincan/trunk/build/
