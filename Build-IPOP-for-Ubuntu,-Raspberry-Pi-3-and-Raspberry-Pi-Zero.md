@@ -23,7 +23,7 @@ Run the following commands as a regular (non-root) user:
 
 ```shell
 mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
-cd workspace/ipop-project/
+cd ~/workspace/ipop-project/
 git clone https://github.com/ipop-project/Tincan
 ```
 
