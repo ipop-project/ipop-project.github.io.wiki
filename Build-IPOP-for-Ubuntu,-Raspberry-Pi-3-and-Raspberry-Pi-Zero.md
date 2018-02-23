@@ -11,10 +11,9 @@
 
 ```shell
 sudo apt-get update -y
-sudo apt-get install -y software-properties-common git make libssl-dev make g++-4.9 
+sudo apt-get install -y software-properties-common git make libssl-dev make g++
 sudo apt-get install -y python3 python-pip python-dev
 sudo pip install sleekxmpp psutil pystun
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 10 
 ```
 
 ## Build IPOP
@@ -25,6 +24,10 @@ Run the following commands as a regular (non-root) user:
 mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
 cd ~/workspace/ipop-project/
 ```
+
+### Get Tincan and WebRTC Libraries
+
+**Note:** If you have already built the WebRTC libraries yourself following this Wiki's instructions, this step is already done and you should skip it.
 
 **For `master` branch (Development):**
 
@@ -52,6 +55,8 @@ git clone -b rpi3-arm7 --single-branch https://github.com/ipop-project/3rd-Party
 ```
 git clone -b rpizero-arm6 --single-branch https://github.com/ipop-project/3rd-Party-Libs.git Tincan/external/3rd-Party-Libs
 ```
+
+### Get Controllers
 
 **For `master` branch (Development):**
 
