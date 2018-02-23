@@ -11,7 +11,7 @@
 
 ```shell
 sudo apt-get update -y
-sudo apt-get install -y software-properties-common git make libssl-dev make g++
+sudo apt-get install -y software-properties-common git make libssl-dev g++
 sudo apt-get install -y python3 python-pip python-dev
 sudo pip install sleekxmpp psutil pystun
 ```
