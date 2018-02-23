@@ -54,3 +54,11 @@ Requirement:
 ```
 sudo apt install ccache
 ```
+
+## Git on OpenWRT
+
+```
+opkg install git-http
+opkg install ca-bundle
+
+```
