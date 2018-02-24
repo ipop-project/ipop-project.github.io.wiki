@@ -60,5 +60,8 @@ sudo apt install ccache
 ```
 opkg install git-http
 opkg install ca-bundle
-
 ```
+
+## Expand the Root Partition on OpenWRT
+
+By default, the root partition on the OpenWRT SD card is very small. You can expand it to using "GParted" or other tools on Linux or other operating systems. 
