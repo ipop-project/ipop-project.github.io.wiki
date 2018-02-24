@@ -64,4 +64,14 @@ opkg install ca-bundle
 
 ## Expand the Root Partition on OpenWRT
 
-By default, the root partition on the OpenWRT SD card is very small. You can expand it to using "GParted" or other tools on Linux or other operating systems. 
+By default, the root partition on the OpenWRT SD card is very small. You can expand it to using "GParted" or other tools on Linux or other operating systems.
+
+## Ubuntu 17.10 and CiscoAnyconnect for UF VPN
+
+If you are running Ubuntu 17.10 and fail to install/start Cisco Anyconnect (version 4.5.0.2033):
+
+```
+sudo apt install libpangox-1.0-0
+```
+
+[Source](https://zngguvnf.org/2017-12-04--ubuntu-17-10-and-cisco-anyconnect.html)
