@@ -52,7 +52,7 @@ ipop-tincan-rpi1: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux), d
 Requirement:
 
 ```
-sudo apt install ccache
+sudo apt update && sudo apt install ccache libncursesw5-dev
 ```
 
 ## Git on OpenWRT
