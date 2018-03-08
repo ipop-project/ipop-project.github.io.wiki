@@ -80,6 +80,21 @@ sudo apt install libpangox-1.0-0
 
 [Create an EFI system Partition](https://help.ubuntu.com/community/UEFI#Creating_an_EFI_System_Partition) before installing the OS.
 
-## Add Menu Entry to GRUB2
+## Add Menu Entry to GRUB
 
 [Source](https://help.ubuntu.com/community/Grub2/CustomMenus)
+
+## Change GRUB Timeout
+
+In `/etc/default/grub`:
+
+GRUB_TIMEOUT=3
+GRUB_RECORDFAIL_TIMEOUT=3
+
+Then:
+
+```
+sudo update_grub2
+```
+
+[Source](https://askubuntu.com/questions/932595/where-to-change-30-seconds-for-grub-on-forced-reset?answertab=active#tab-top)
