@@ -75,3 +75,7 @@ sudo apt install libpangox-1.0-0
 ```
 
 [Source](https://zngguvnf.org/2017-12-04--ubuntu-17-10-and-cisco-anyconnect.html)
+
+## Error in Installing Ubuntu or Linux Mint: The grub-efi-amd64-signed package failed to install into /target/.
+
+[Create an EFI system Partition](https://help.ubuntu.com/community/UEFI#Creating_an_EFI_System_Partition) before installing the OS.
