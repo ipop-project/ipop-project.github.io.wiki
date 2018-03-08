@@ -79,3 +79,7 @@ sudo apt install libpangox-1.0-0
 ## Error in Installing Ubuntu or Linux Mint: The grub-efi-amd64-signed package failed to install into /target/.
 
 [Create an EFI system Partition](https://help.ubuntu.com/community/UEFI#Creating_an_EFI_System_Partition) before installing the OS.
+
+## Add Menu Entry to GRUB2
+
+[Source](https://help.ubuntu.com/community/Grub2/CustomMenus)
