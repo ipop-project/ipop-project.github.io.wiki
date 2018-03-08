@@ -88,8 +88,10 @@ sudo apt install libpangox-1.0-0
 
 In `/etc/default/grub`:
 
+```
 GRUB_TIMEOUT=3
 GRUB_RECORDFAIL_TIMEOUT=3
+```
 
 Then:
 
