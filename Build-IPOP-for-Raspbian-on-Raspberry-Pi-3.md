@@ -13,7 +13,7 @@
 sudo apt-get update -y
 sudo apt-get install -y software-properties-common git make libssl-dev g++-4.9
 sudo pip3 install --upgrade pip
-sudo pip3 install sleekxmpp psutil
+sudo pip3 install sleekxmpp psutil requests
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 10
 ```
 
