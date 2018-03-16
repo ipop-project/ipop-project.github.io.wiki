@@ -1,1 +1,1 @@
-[IPOP Website](http://ipop-project.org) | [IPOP Wiki](home) | [Google Summer of Code 2018 Project Ideas](GSoC-2018-Project-Ideas)
+[IPOP Website](http://ipop-project.org) | [IPOP Wiki](home)
