@@ -11,10 +11,11 @@
 
 ```shell
 sudo apt-get update -y
-sudo apt-get install -y software-properties-common git make libssl-dev g++-4.9
-sudo apt-get install -y python3 python-pip python-dev
-sudo pip install sleekxmpp psutil pystun
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 10 
+sudo apt-get install -y software-properties-common git make libssl-dev g++-5
+sudo apt-get install -y python3 python3-pip python3-dev
+sudo pip3 install --upgrade pip
+sudo pip3 install sleekxmpp psutil requests
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 10 
 ```
 
 ## Build IPOP
