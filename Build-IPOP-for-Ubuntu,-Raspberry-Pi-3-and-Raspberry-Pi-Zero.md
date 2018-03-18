@@ -82,7 +82,4 @@ cp -rf ./controller/ ../../ipop-vpn/
 
 ## Copy Configuration File
 
-You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory. You may find a sample config file in the Controllers repo root which you have already cloned into your machine.
-```shell
-cp ipop-config.json ~/workspace/ipop-vpn/config
-```
+You will need a valid configuration file (`ipop-config.json`) in `ipop-vpn/config` directory to run IPOP. You may find a sample config file in the `Controllers` repo root which you have already cloned into your machine.
