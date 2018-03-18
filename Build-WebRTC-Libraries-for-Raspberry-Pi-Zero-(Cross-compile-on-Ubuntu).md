@@ -47,8 +47,8 @@ gclient sync
 cp -r third_party/boringssl ../
 git checkout branch-heads/57
 gclient sync
-rm -r third_party/boringssl
-mv -r ../boringssl third_party/
+rm -rf third_party/boringssl
+mv ../boringssl third_party/
 ```
 
 ## Build WebRTC
