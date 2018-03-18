@@ -7,6 +7,12 @@
 | **Question(s)** | - How to build WebRTC on Linux?<br /> - How to extract WebRTC static libraries for building IPOP? |
 | **Objective(s)**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
 
+## Install Dependencies
+
+```shell
+sudo apt-get update && sudo apt-get -y install git
+```
+
 ## Install Toolchain
 
 ```shell
