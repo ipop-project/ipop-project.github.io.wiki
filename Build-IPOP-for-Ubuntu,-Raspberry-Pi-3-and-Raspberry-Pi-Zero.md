@@ -10,9 +10,8 @@
 ## Download and Install Dependencies
 
 ```shell
-sudo apt-get update -y
-sudo apt-get install -y software-properties-common git make libssl-dev g++-5
-sudo apt-get install -y python3 python3-pip python3-dev
+sudo apt update -y
+sudo apt install -y git make libssl-dev g++-5 python3 python3-pip python3-dev
 sudo apt upgrade python3-pip
 sudo -H pip3 install sleekxmpp psutil requests 
 ```
