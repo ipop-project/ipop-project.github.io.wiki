@@ -136,7 +136,7 @@ mkdir ..\..\ipop-project\Tincan\external\include\webrtc\base
 mkdir ..\..\ipop-project\Tincan\external\include\webrtc\p2p\client
 mkdir ..\..\ipop-project\Tincan\external\include\webrtc\p2p\base
 mkdir ..\..\ipop-project\Tincan\external\include\webrtc\api\video
-mkdir ..\..\ipop-project\Tincan\external\include\webrtc\system_wrappers
+mkdir ..\..\ipop-project\Tincan\external\include\webrtc\system_wrappers\include
 mkdir ..\..\ipop-project\Tincan\external\include\json
 
 cp ./webrtc/*.h ../../ipop-project/Tincan/external/include/webrtc/
