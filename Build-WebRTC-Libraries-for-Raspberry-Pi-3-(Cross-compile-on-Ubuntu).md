@@ -69,7 +69,13 @@ mkdir -p ipop-project/ && git clone https://github.com/ipop-project/Tincan.git i
 ```
 ### Copy the WebRTC Libraries to Tincan
 
-These freshly built libraries will replace the existing libraries.
+First, create the required directories:
+```
+mkdir -p ipop-project/Tincan/external/3rd-Party-Libs/debug
+mkdir -p ipop-project/Tincan/external/3rd-Party-Libs/release
+```
+
+These freshly built libraries will replace the existing libraries, if any.
 
 **Debug Libraries**
 ```shell
