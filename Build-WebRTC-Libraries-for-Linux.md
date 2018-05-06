@@ -33,7 +33,7 @@ Install the Chromium depot tools
   ```
 
 ## Download the WebRTC source code
-1.  Create a working directory, enter it, and run `fetch webrtc`:
+1.  Create a working directory, enter it, and run `fetch webrtc` (beware `fetch` requires python2.x):
 
   ```shell
   mkdir webrtc-checkout
