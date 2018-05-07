@@ -66,7 +66,11 @@ The first command updates the primary Chromium source repository and rebases any
 The second command syncs the sub-repositories to the appropriate versions and re-runs the hooks as needed.
 
 ## Build WebRTC libraries
-These gn flags are critical for compatiabilty with tincan. Turn off iterator_debugging or the mangled symbol names will not match; it causes a debug prefix to added to STL container names. Also, all the pieces of libboringssl do not get assembled. My approach to was to turn off component builds and switch from a shared to a static library and then manually create the libboringssl_asm.a file. The default configuration is for a 64-bit debug build:
+These gn flags are critical for compatiabilty with tincan. Turn off iterator_debugging or the mangled symbol names will not match; it causes a debug prefix to added to STL container names. Also, all the pieces of libboringssl do not get assembled. My approach to was to turn off component builds and switch from a shared to a static library and then manually create the libboringssl_asm.a file. 
+
+  Beware it requires to have the `gtk+-2.0` package.
+
+  The default configuration is for a 64-bit debug build:
   ```shell
   gn gen out/debug "--args=enable_iterator_debugging=false is_component_build=false"
   ninja -C out/debug/ boringssl field_trial_default protobuf_lite p2p base jsoncpp
