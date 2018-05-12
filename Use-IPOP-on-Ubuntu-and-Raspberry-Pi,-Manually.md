@@ -12,7 +12,7 @@
 ```shell
 sudo apt-get update -y
 sudo apt-get install -y software-properties-common libssl-dev
-sudo apt-get install -y python3 python3-pip python-dev
+sudo apt-get install -y python3.5 python3-pip python-dev
 sudo pip3 install -v sleekxmpp==1.3.1  
 sudo pip3 install psutil pystun
 ```
