@@ -1,4 +1,4 @@
-# IPOP Quick Start
+# Quick Start
 
 | Title | Operating System / Platform | Time |
 |---|---|:---:|
