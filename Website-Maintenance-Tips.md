@@ -5,7 +5,7 @@
 ### Step 0: Prerequisite
 
 ```
-sudo apt update && sudo apt install git rubby-full ruby-dev libffi-dev
+sudo apt update && sudo apt install git ruby-dev libffi-dev
 sudo gem install bundler
 bundle install
 ```
