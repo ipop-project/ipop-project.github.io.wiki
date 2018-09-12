@@ -11,9 +11,8 @@
 
 ```shell
 sudo apt-get update -y
-sudo apt-get install -y software-properties-common libssl-dev
 sudo apt-get install -y python3 python3-pip iproute2 openvswitch-switch 
-sudo pip3 install sleekxmpp psutil
+sudo pip3 install psutil sleekxmpp requests
 ```
 
 ## Get IPOP Binary
