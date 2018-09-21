@@ -12,7 +12,7 @@
 ```shell
 sudo apt-get update -y
 sudo apt-get install -y python3 python3-pip iproute2 openvswitch-switch 
-sudo pip3 install psutil sleekxmpp requests
+sudo -H pip3 install psutil sleekxmpp requests
 ```
 
 ## Get IPOP Binary
