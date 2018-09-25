@@ -70,6 +70,8 @@ git clone https://github.com/ipop-project/Controllers
 git clone -b bh1 --single-branch https://github.com/ipop-project/Controllers
 ```
 
+Then:
+
 ```
 cd Tincan/trunk/build/
 ```
