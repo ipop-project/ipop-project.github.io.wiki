@@ -234,7 +234,7 @@ Foreground mode.
 ```  
 Note both the   "2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=252339908(0xf0a66c4)" which denotes successful phase1 and "2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=212878123(0xcb0432b)" phase2 stages respectively.
     
-tcp-dump output when sending ICMP messages between client nodes as captured on the Linux node hosting LXC's.
+tcp-dump output when sending ICMP messages between network namespaces as captured on the Linux node hosting namespaces.
 ```bash
 sam@node-1:~$ sudo tcpdump -ni any -v esp
 tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
