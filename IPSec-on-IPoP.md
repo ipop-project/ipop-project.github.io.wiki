@@ -84,11 +84,8 @@ openssl x509 -req -in device.csr -CA rootCA.pem -CAkey rootCA.key -CAcreateseria
 ```  
 Now place the rootCA.pem, peer certificate and key in "/etc/racoon/certs", create the path if it does not exist. It must look like:
 ```bash
-root@OpenWrt:/etc/racoon# cd /etc/racoon/certs/
-root@OpenWrt:/etc/racoon/certs# ls
-cert.pem    key.pem     rootCA.pem
-root@OpenWrt:/etc/racoon/certs# 
-
+sam@node-0:/etc/racoon/certs$ ls
+cert.pem  device.csr  key.pem  rootCA.pem
 ```   
 Next step is to configure racoon by making changes to racoon.conf file found in /etc/racoon 
 
