@@ -1,22 +1,32 @@
 # Introduction  
 
-This article describes how to deploy IPsec/Racoon on an LXC-Ubuntu/OpenWRT+IPOP device operating in L2-IPOP switch-mode. With IPoP running in recursive mode it is now possible to create certificates, and configure racoon with the OuterIPoP endpoints.The below link demonstrates how to setup IPoP in recursive mode.  
-[IPoP in recursive mode](https://github.com/ipop-project/ipop-project.github.io/wiki/Running-IPoP-in-recursive-mode)   
+This article describes how to deploy IPsec using Racoon framework to add another layer of security in addition to DTLS encryption provided by IPoP. The setup described in this article needs two OVS bridges, one setup by IPoP by default and another one to serve as gateway for IPsec protected traffic. We leverage GRE encapsulation by creating GRE tunnels using IPoP addresses as endpoints and configure IPsec policies based on IPoP subnet range. This approach simplifies the process of setting up IPsec policies, a single policy can be used to cover all data traffic bridged to gateway switch . 
 
   
 ## Installation and Configuration 
-Default installation of racoon puts the configuration file under '/etc/' folder. To make it work on OpenWRT, you need to install the packages referred below. Below commands are for OpenWRT.
+First step is to install and activate IPoP on the devices. Once done, make sure that the devices can connect with each other over IPoP overlay. The following steps detail the process of installing additional packages.  
 
 ```bash
-opkg update
-opkg install ipsec-tools
-opkg install kmod-ipsec4
+# create gateway bridge
+sudo ovs-vsctl add-br GRE-BR
+# create a GRE tunnel with remote endpoint as IPoP address of the remote peer.
+sudo ovs-vsctl add-port GRE-BR gre1 -- set interface gre1 type=gre options:remote_ip=192.168.1.121
+# create a network namespace named D1
+sudo ip netns add D1
+# create a veth pair
+sudo ip link add veth0 type veth peer name veth1
+# assign one end of veth pair to namespace D1
+sudo ip link set veth1 netns D1
+# configure the veth endpoint in namespace D1 with a IP address
+sudo ip netns exec D1 ifconfig veth1 10.10.10.100/24 up
+# Bring up the veth interface in namespace UP
+sudo ip netns exec D1 ip link set veth1 up
+# Attach veth interface on host to gateway bridge
+sudo ovs-vsctl add-port GRE-BR veth0
+# Bring up the veth interface in host UP
+sudo ip link set veth0 up
 ```  
-A reboot is required to insert the kernel modules.  
-For Ubuntu it is straighforward--  
-```bash
-sudo apt-get install racoon ipsec-tools
-```
+
 ## racoon.conf  
 ```bash
 path pre_shared_key "/etc/racoon/psk.txt";
