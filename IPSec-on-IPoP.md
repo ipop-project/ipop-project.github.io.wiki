@@ -1,15 +1,17 @@
 # Introduction  
 
-This article describes how to deploy IPsec using Racoon framework to add another layer of security in addition to DTLS encryption provided by IPoP. The setup described in this article needs two OVS bridges, one setup by IPoP by default and another one to serve as gateway for IPsec protected traffic. We leverage GRE encapsulation by creating GRE tunnels using IPoP addresses as endpoints and configure IPsec policies based on IPoP subnet range. This approach simplifies the process of setting up IPsec policies, a single policy can be used to cover all data traffic bridged to gateway switch . 
+This article describes how to deploy IPsec using Racoon framework to add another layer of security in addition to DTLS encryption provided by IPoP. The setup described in this article needs two OVS bridges, one setup by IPoP by default and another one to serve as gateway for IPsec protected traffic. We leverage GRE encapsulation by creating GRE tunnels using IPoP addresses as endpoints and configure IPsec policies based on IPoP subnet range. This approach simplifies the process of setting up IPsec policies, a single policy can be used to cover all data traffic bridged to gateway switch .   
+  
+In the following article we go over the steps to create, configure and test this setup using two hosts and network namspaces emulating devices on each of them. In the first stage we create a GRE tunnel over IPoP and check the connectivity between network namespaces which are bridged to gateway switches on their respective hosts. Once we have verified connectivity between the namespaces over GRE we proceed with configuring IPSec.
 
   
 ## Installation and Configuration 
-First step is to install and activate IPoP on the devices. Once done, make sure that the devices can connect with each other over IPoP overlay. The following steps detail the process of installing additional packages.  
+First step is to install and activate IPoP on the hosts. Once done, make sure that the hosts can connect with each other over IPoP overlay. The following steps detail the process of installing additional packages.  
 
 ```bash
 # create gateway bridge
 sudo ovs-vsctl add-br GRE-BR
-# create a GRE tunnel with remote endpoint as IPoP address of the remote peer.
+# create a GRE tunnel with remote endpoint as IPoP address of the remote peer (192.168.1.121).
 sudo ovs-vsctl add-port GRE-BR gre1 -- set interface gre1 type=gre options:remote_ip=192.168.1.121
 # create a network namespace named D1
 sudo ip netns add D1
@@ -25,41 +27,37 @@ sudo ip netns exec D1 ip link set veth1 up
 sudo ovs-vsctl add-port GRE-BR veth0
 # Bring up the veth interface in host UP
 sudo ip link set veth0 up
-```  
-
-## racoon.conf  
+```    
+Repeat similar process on the second host, assuming IPoP endpoint on the host is 192.168.1.121.  
+```bash  
+sudo ovs-vsctl add-br GRE-BR
+sudo ovs-vsctl add-port GRE-BR gre1 -- set interface gre1 type=gre options:remote_ip=192.168.1.120
+sudo ip netns add D2
+sudo ip link add veth0 type veth peer name veth1
+sudo ip link set veth1 netns D2
+sudo ip netns exec D2 ifconfig veth1 10.10.10.101/24 up
+sudo ip netns exec D2 ip link set veth1 up
+sudo ovs-vsctl add-port GRE-BR veth0
+sudo ip link set veth0 up
+```   
+Now verify connectivity between the network namespaces.  
 ```bash
-path pre_shared_key "/etc/racoon/psk.txt";
-path certificate "/etc/racoon/certs";
+sam@node-0:~$ sudo ip netns exec D1 ping 10.10.10.101
+PING 10.10.10.101 (10.10.10.101) 56(84) bytes of data.
+64 bytes from 10.10.10.101: icmp_seq=3 ttl=64 time=3.09 ms
+64 bytes from 10.10.10.101: icmp_seq=4 ttl=64 time=2.43 ms
+64 bytes from 10.10.10.101: icmp_seq=5 ttl=64 time=2.30 ms
+64 bytes from 10.10.10.101: icmp_seq=6 ttl=64 time=2.33 ms
+64 bytes from 10.10.10.101: icmp_seq=7 ttl=64 time=2.34 ms
+64 bytes from 10.10.10.101: icmp_seq=8 ttl=64 time=2.29 ms
+64 bytes from 10.10.10.101: icmp_seq=9 ttl=64 time=2.32 ms
+```  
+If this step is successful proceed with installation and configuration of Racoon framework on the hosts.  
+```bash
+sudo apt-get install racoon ipsec-tools
+```  
+Before proceeding further we will need to create keys and certificates for our hosts.  
 
-listen
-{   # public IP endpoint for self.
-    isakmp 192.168.1.100 [500];
-    isakmp_natt 192.168.1.100 [4500];
-}
-
-remote anonymous {
-        proposal {
-                encryption_algorithm 3des;
-                hash_algorithm sha1;
-                authentication_method rsasig;
-        dh_group modp1024;
-        }
-        certificate_type x509 "cert.pem" "key.pem";
-        ca_type x509 "rootCA.pem" ;
-        my_identifier asn1dn ;
-        verify_identifier off;
-        exchange_mode main;
-        nat_traversal on;
-}
-sainfo anonymous {
-     authentication_algorithm hmac_sha1;
-     compression_algorithm deflate;
-        pfs_group modp1024;
-        encryption_algorithm 3des;
-}
-
-```
 ## Creating certificates  
 Root key  
 
@@ -91,22 +89,88 @@ root@OpenWrt:/etc/racoon/certs# ls
 cert.pem    key.pem     rootCA.pem
 root@OpenWrt:/etc/racoon/certs# 
 
+```   
+Next step is to configure racoon by making changes to racoon.conf file found in /etc/racoon 
+
+## racoon.conf   
+On host-1 
+```bash
+path pre_shared_key "/etc/racoon/psk.txt";
+path certificate "/etc/racoon/certs";
+
+listen
+{   # public IP endpoint for self.
+    isakmp 192.168.1.120 [500];
+    isakmp_natt 192.168.1.120 [4500];
+}
+
+remote anonymous {
+        proposal {
+                encryption_algorithm 3des;
+                hash_algorithm sha1;
+                authentication_method rsasig;
+        dh_group modp1024;
+        }
+        certificate_type x509 "cert.pem" "key.pem";
+        ca_type x509 "rootCA.pem" ;
+        my_identifier asn1dn ;
+        verify_identifier off;
+        exchange_mode main;
+        nat_traversal on;
+}
+sainfo anonymous {
+     authentication_algorithm hmac_sha1;
+     compression_algorithm deflate;
+        pfs_group modp1024;
+        encryption_algorithm 3des;
+}
 ```  
+On host-2  
+```bash  
+path pre_shared_key "/etc/racoon/psk.txt";
+path certificate "/etc/racoon/certs";
 
+listen
+{   # public IP endpoint for self.
+    isakmp 192.168.1.121 [500];
+    isakmp_natt 192.168.1.121 [4500];
+}
 
+remote anonymous {
+        proposal {
+                encryption_algorithm 3des;
+                hash_algorithm sha1;
+                authentication_method rsasig;
+        dh_group modp1024;
+        }
+        certificate_type x509 "cert.pem" "key.pem";
+        ca_type x509 "rootCA.pem" ;
+        my_identifier asn1dn ;
+        verify_identifier off;
+        exchange_mode main;
+        nat_traversal on;
+}
+sainfo anonymous {
+     authentication_algorithm hmac_sha1;
+     compression_algorithm deflate;
+        pfs_group modp1024;
+        encryption_algorithm 3des;
+}
+
+```
 To do manual security-association management, the script below script can be used. The controller will otherwise automatically take care of it. 
 ```bash
 #! /bin/bash
 setkey -c << EOF
 #flush ;
 #spdflush ;
-spdadd 192.168.1.0/16 192.168.1.0/16 any -P out ipsec esp/transport//require ;
-spdadd 192.168.1.0/16 192.168.1.0/16 any -P in  ipsec esp/transport//require ;
+spdadd 192.168.1.0/24 192.168.1.0/24 any -P out ipsec esp/transport//require ;
+spdadd 192.168.1.0/24 192.168.1.0/24 any -P in  ipsec esp/transport//require ;
 EOF
 ```
-Once the racoon daemon is running, you can use execute the script to add security associations. For "out" rule first field is local address range, followed by remote address range on which IPsec is to be enforced. For in the first field is remote followed by local. We use ESP-Transport mode. For Open-WRT replace "bash" by "sh" in the leading line. The above file should have permissions as shown below. 
+Once the racoon daemon is running, you can use execute the script to add security associations. For "out" rule first field is local address range, followed by remote address range on which IPsec is to be triggered. For "in" the first field is remote followed by local. We use ESP-Transport mode. The above file should have permissions as shown below. 
 ```bash
--rwx--x--x    1 root     root           219 May 13 14:38 setkey.sh
+-rwxr-xr-x 1 root root             213 Oct 18 14:21 ipsec.sh
 ``` 
 ## Assumptions
 IPsec racoon daemon is already running, ensure that no un-wanted security associations are active. This can be done on command line by using  
@@ -133,117 +197,119 @@ echo "spdflush; flush;" | sudo setkey -c
 sam@sam-T520:/etc/racoon$ sudo /usr/sbin/racoon -F
 [sudo] password for sam: 
 Foreground mode.
-2016-05-22 22:25:50: INFO: @(#)ipsec-tools 0.8.0 (http://ipsec-tools.sourceforge.net)
-2016-05-22 22:25:50: INFO: @(#)This product linked OpenSSL 1.0.1f 6 Jan 2014 (http://www.openssl.org/)
-2016-05-22 22:25:50: INFO: Reading configuration from "/etc/racoon/racoon.conf"
-2016-05-22 22:25:50: INFO: 192.168.1.100[4500] used for NAT-T
-2016-05-22 22:25:50: INFO: 192.168.1.100[4500] used as isakmp port (fd=7)
-2016-05-22 22:25:50: INFO: 192.168.1.100[500] used for NAT-T
-2016-05-22 22:25:50: INFO: 192.168.1.100[500] used as isakmp port (fd=8)
-2016-05-22 22:26:14: INFO: unsupported PF_KEY message REGISTER
-2016-05-22 22:26:15: INFO: IPsec-SA request for 192.168.1.101 queued due to no phase1 found.
-2016-05-22 22:26:15: INFO: initiate new phase 1 negotiation: 192.168.1.100[500]<=>192.168.1.101[500]
-2016-05-22 22:26:15: INFO: begin Identity Protection mode.
-2016-05-22 22:26:15: INFO: received Vendor ID: RFC 3947
-2016-05-22 22:26:15: INFO: received Vendor ID: DPD
-2016-05-22 22:26:15: [192.168.1.101] INFO: Selected NAT-T version: RFC 3947
-2016-05-22 22:26:15: [192.168.1.101] INFO: Hashing 192.168.1.101[500] with algo #2 
-2016-05-22 22:26:15: [192.168.1.100] INFO: Hashing 192.168.1.100[500] with algo #2 
-2016-05-22 22:26:15: INFO: Adding remote and local NAT-D payloads.
-2016-05-22 22:26:15: [192.168.1.100] INFO: Hashing 192.168.1.100[500] with algo #2 
-2016-05-22 22:26:15: INFO: NAT-D payload #0 verified
-2016-05-22 22:26:15: [192.168.1.101] INFO: Hashing 192.168.1.101[500] with algo #2 
-2016-05-22 22:26:15: INFO: NAT-D payload #1 verified
-2016-05-22 22:26:15: INFO: NAT not detected 
-2016-05-22 22:26:15: WARNING: unable to get certificate CRL(3) at depth:0 SubjectName:/C=US/ST=FLORIDA/L=GNV/O=IPOP/OU=IPOP/CN=192.168.1.101/emailAddress=IPOP
-2016-05-22 22:26:15: WARNING: unable to get certificate CRL(3) at depth:1 SubjectName:/C=US/ST=FLORIDA/L=GNV/O=IPOP/OU=IPOP/CN=IPOP/emailAddress=IPOP
-2016-05-22 22:26:15: INFO: ISAKMP-SA established 192.168.1.100[500]-192.168.1.101[500] spi:83b7f873874689f3:07c82b52e1d87598
-2016-05-22 22:26:15: [192.168.1.101] INFO: received INITIAL-CONTACT
-2016-05-22 22:26:16: INFO: initiate new phase 2 negotiation: 192.168.1.100[500]<=>192.168.1.101[500]
-2016-05-22 22:26:21: INFO: respond new phase 2 negotiation: 192.168.1.100[500]<=>192.168.1.101[500]
-2016-05-22 22:26:21: INFO: IPsec-SA established: ESP/Transport 192.168.1.100[500]->192.168.1.101[500] spi=89997279(0x55d3fdf)
-2016-05-22 22:26:21: INFO: IPsec-SA established: ESP/Transport 192.168.1.100[500]->192.168.1.101[500] spi=184224019(0xafb0913)
-2016-05-22 22:26:26: INFO: IPsec-SA established: ESP/Transport 192.168.1.100[500]->192.168.1.101[500] spi=148161029(0x8d4c205)
-2016-05-22 22:26:26: INFO: IPsec-SA established: ESP/Transport 192.168.1.100[500]->192.168.1.101[500] spi=136970745(0x82a01f9)
+sam@node-0:~$ sudo /usr/sbin/racoon -F
+Foreground mode.
+2018-10-18 14:22:43: INFO: @(#)ipsec-tools 0.8.2 (http://ipsec-tools.sourceforge.net)
+2018-10-18 14:22:43: INFO: @(#)This product linked OpenSSL 1.0.2n  7 Dec 2017 (http://www.openssl.org/)
+2018-10-18 14:22:43: INFO: Reading configuration from "/etc/racoon/racoon.conf"
+2018-10-18 14:22:43: INFO: 192.168.1.120[4500] used for NAT-T
+2018-10-18 14:22:43: INFO: 192.168.1.120[4500] used as isakmp port (fd=7)
+2018-10-18 14:22:43: INFO: 192.168.1.120[500] used for NAT-T
+2018-10-18 14:22:43: INFO: 192.168.1.120[500] used as isakmp port (fd=8)
+2018-10-18 14:25:02: INFO: unsupported PF_KEY message REGISTER
+2018-10-18 14:26:33: INFO: IPsec-SA request for 192.168.1.121 queued due to no phase1 found.
+2018-10-18 14:26:33: INFO: initiate new phase 1 negotiation: 192.168.1.120[500]<=>192.168.1.121[500]
+2018-10-18 14:26:33: INFO: begin Identity Protection mode.
+2018-10-18 14:26:33: INFO: received Vendor ID: RFC 3947
+2018-10-18 14:26:33: INFO: received Vendor ID: DPD
+2018-10-18 14:26:33: [192.168.1.121] INFO: Selected NAT-T version: RFC 3947
+2018-10-18 14:26:33: [192.168.1.121] INFO: Hashing 192.168.1.121[500] with algo #2 
+2018-10-18 14:26:33: [192.168.1.120] INFO: Hashing 192.168.1.120[500] with algo #2 
+2018-10-18 14:26:33: INFO: Adding remote and local NAT-D payloads.
+2018-10-18 14:26:33: [192.168.1.120] INFO: Hashing 192.168.1.120[500] with algo #2 
+2018-10-18 14:26:33: INFO: NAT-D payload #0 verified
+2018-10-18 14:26:33: [192.168.1.121] INFO: Hashing 192.168.1.121[500] with algo #2 
+2018-10-18 14:26:33: INFO: NAT-D payload #1 verified
+2018-10-18 14:26:33: INFO: NAT not detected 
+2018-10-18 14:26:33: WARNING: unable to get certificate CRL(3) at depth:0 SubjectName:/C=US/ST=FL/L=GNV/O=Internet Widgits Pty Ltd/CN=192.168.1.121
+2018-10-18 14:26:33: WARNING: unable to get certificate CRL(3) at depth:1 SubjectName:/C=US/ST=Florida/L=gainesville/O=IPOP/OU=IPOP/CN=IPOP
+2018-10-18 14:26:33: INFO: ISAKMP-SA established 192.168.1.120[500]-192.168.1.121[500] spi:b0c0a9fc47480115:21942c95b1bbfdbe
+2018-10-18 14:26:33: [192.168.1.121] INFO: received INITIAL-CONTACT
+2018-10-18 14:26:34: INFO: initiate new phase 2 negotiation: 192.168.1.120[500]<=>192.168.1.121[500]
+2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=252339908(0xf0a66c4)
+2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=212878123(0xcb0432b)
+
+
 
 ```  
-Note both the   "INFO: ISAKMP-SA established 192.168.1.100[500]-192.168.1.101[500] spi:83b7f873874689f3:07c82b52e1d87598" which denotes successful phase1 and "INFO: IPsec-SA established: ESP/Transport 192.168.1.100[500]->192.168.1.101[500] spi=89997279(0x55d3fdf)" phase2 stages respectively.
+Note both the   "2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=252339908(0xf0a66c4)" which denotes successful phase1 and "2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=212878123(0xcb0432b)" phase2 stages respectively.
     
 tcp-dump output when sending ICMP messages between client nodes as captured on the Linux node hosting LXC's.
 ```bash
-sam@sam-T520:/etc/racoon$ sudo tcpdump -ni any -v esp
-[sudo] password for sam: 
-tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 65535 bytes
-22:46:49.928105 IP (tos 0x0, ttl 64, id 5830, offset 0, flags [DF], proto ESP (50), length 176)
-    192.168.1.101 > 192.168.1.100: ESP(spi=0x08d4c205,seq=0x1924), length 156
-22:46:49.928541 IP (tos 0x0, ttl 64, id 31553, offset 0, flags [DF], proto ESP (50), length 128)
-    192.168.1.100 > 192.168.1.101: ESP(spi=0x082a01f9,seq=0x1924), length 108
-22:46:49.928911 IP (tos 0x0, ttl 64, id 31554, offset 0, flags [DF], proto ESP (50), length 176)
-    192.168.1.100 > 192.168.1.101: ESP(spi=0x082a01f9,seq=0x1925), length 156
-22:46:49.930093 IP (tos 0x0, ttl 64, id 5831, offset 0, flags [DF], proto ESP (50), length 128)
-    192.168.1.101 > 192.168.1.100: ESP(spi=0x08d4c205,seq=0x1925), length 108
-22:46:49.961201 IP (tos 0x0, ttl 64, id 43815, offset 0, flags [DF], proto ESP (50), length 248)
-    192.168.1.100 > 192.168.1.101: ESP(spi=0x082a01f9,seq=0x1926), length 228
-22:46:49.962749 IP (tos 0x0, ttl 64, id 5832, offset 0, flags [DF], proto ESP (50), length 248)
-    192.168.1.101 > 192.168.1.100: ESP(spi=0x08d4c205,seq=0x1926), length 228
-22:46:50.408395 IP (tos 0x0, ttl 64, id 5833, offset 0, flags [DF], proto ESP (50), length 176)
-    192.168.1.101 > 192.168.1.100: ESP(spi=0x08d4c205,seq=0x1927), length 156
-22:46:50.408840 IP (tos 0x0, ttl 64, id 43858, offset 0, flags [DF], proto ESP (50), length 128)
-    192.168.1.100 > 192.168.1.101: ESP(spi=0x082a01f9,seq=0x1927), length 108
-22:46:50.409299 IP (tos 0x0, ttl 64, id 43859, offset 0, flags [DF], proto ESP (50), length 176)
-    192.168.1.100 > 192.168.1.101: ESP(spi=0x082a01f9,seq=0x1928), length 156
-22:46:50.410715 IP (tos 0x0, ttl 64, id 5834, offset 0, flags [DF], proto ESP (50), length 128)
-    192.168.1.101 > 192.168.1.100: ESP(spi=0x08d4c205,seq=0x1928), length 108
+sam@node-1:~$ sudo tcpdump -ni any -v esp
+tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
+14:27:26.317303 IP (tos 0x0, ttl 64, id 2328, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x38), length 132
+14:27:26.317303 IP (tos 0x0, ttl 64, id 2328, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x38), length 132
+14:27:26.317462 IP (tos 0x0, ttl 64, id 21351, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x38), length 132
+14:27:26.317467 IP (tos 0x0, ttl 64, id 21351, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x38), length 132
+14:27:27.318861 IP (tos 0x0, ttl 64, id 2426, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x39), length 132
+14:27:27.318861 IP (tos 0x0, ttl 64, id 2426, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x39), length 132
+14:27:27.319004 IP (tos 0x0, ttl 64, id 21517, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x39), length 132
+14:27:27.319010 IP (tos 0x0, ttl 64, id 21517, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x39), length 132
+14:27:28.320513 IP (tos 0x0, ttl 64, id 2574, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x3a), length 132
+14:27:28.320513 IP (tos 0x0, ttl 64, id 2574, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x3a), length 132
+14:27:28.320652 IP (tos 0x0, ttl 64, id 21618, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x3a), length 132
+14:27:28.320657 IP (tos 0x0, ttl 64, id 21618, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x3a), length 132
+14:27:29.322088 IP (tos 0x0, ttl 64, id 2677, offset 0, flags [DF], proto ESP (50), length 152)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x3b), length 132
+
 
 ```  
 Check Security associations--  
 ```bash
-sam@sam-T520:/etc/racoon$ sudo setkey -DP
-192.168.1.0/16[any] 192.168.1.0/16[any] 255
+sam@node-1:~$ sudo setkey -DP
+192.168.1.0/24[any] 192.168.1.0/24[any] 255
 	fwd prio def ipsec
 	esp/transport//require
-	created: May 22 22:26:14 2016  lastused:                     
+	created: Oct 18 14:25:10 2018  lastused:                     
 	lifetime: 0(s) validtime: 0(s)
-	spid=738 seq=1 pid=6763
+	spid=370 seq=1 pid=24623
 	refcnt=1
-192.168.1.0/16[any] 192.168.1.0/16[any] 255
+192.168.1.0/24[any] 192.168.1.0/24[any] 255
 	in prio def ipsec
 	esp/transport//require
-	created: May 22 22:26:14 2016  lastused: May 22 22:48:01 2016
+	created: Oct 18 14:25:10 2018  lastused: Oct 18 15:00:25 2018
 	lifetime: 0(s) validtime: 0(s)
-	spid=728 seq=2 pid=6763
-	refcnt=9
-192.168.1.0/16[any] 192.168.1.0/16[any] 255
+	spid=360 seq=2 pid=24623
+	refcnt=1
+192.168.1.0/24[any] 192.168.1.0/24[any] 255
 	out prio def ipsec
 	esp/transport//require
-	created: May 22 22:26:14 2016  lastused: May 22 22:48:01 2016
+	created: Oct 18 14:25:10 2018  lastused: Oct 18 14:45:08 2018
 	lifetime: 0(s) validtime: 0(s)
-	spid=721 seq=3 pid=6763
-	refcnt=10
+	spid=353 seq=3 pid=24623
+	refcnt=4
 (per-socket policy) 
 	out(socket) none
-	created: May 22 22:25:50 2016  lastused: May 22 22:26:26 2016
+	created: Oct 18 14:22:47 2018  lastused: Oct 18 14:26:34 2018
 	lifetime: 0(s) validtime: 0(s)
-	spid=716 seq=4 pid=6763
+	spid=348 seq=4 pid=24623
 	refcnt=1
 (per-socket policy) 
 	in(socket) none
-	created: May 22 22:25:50 2016  lastused: May 22 22:26:26 2016
+	created: Oct 18 14:22:47 2018  lastused: Oct 18 14:26:34 2018
 	lifetime: 0(s) validtime: 0(s)
-	spid=707 seq=5 pid=6763
+	spid=339 seq=5 pid=24623
 	refcnt=1
 (per-socket policy) 
 	out(socket) none
-	created: May 22 22:25:50 2016  lastused:                     
+	created: Oct 18 14:22:47 2018  lastused:                     
 	lifetime: 0(s) validtime: 0(s)
-	spid=700 seq=6 pid=6763
+	spid=332 seq=6 pid=24623
 	refcnt=1
-(per-socket policy) 
-	in(socket) none
-	created: May 22 22:25:50 2016  lastused:                     
-	lifetime: 0(s) validtime: 0(s)
-	spid=691 seq=0 pid=6763
-	refcnt=1
+
 sam@sam-T520:/etc/racoon$ 
 
 ```
