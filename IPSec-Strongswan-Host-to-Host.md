@@ -54,269 +54,216 @@ PING 10.10.10.101 (10.10.10.101) 56(84) bytes of data.
 ```  
 If this step is successful proceed with installation and configuration of Racoon framework on the hosts.  
 ```bash
-sudo apt-get install racoon ipsec-tools
+sudo apt-get install strongswan -y  
+sudo apt-get install strongswan-swanctl
 ```  
 Before proceeding further we will need to create keys and certificates for our hosts.  
 
-## Creating certificates  
-Root key  
+## Creating pre-shared key  
 
 ```bash
- openssl genrsa -out rootCA.key 2048
+sam@node-0:/etc/swanctl$ openssl rand -base64 64
+ouAKCbLHzkOrVQs+raneWwaxaMW7T+0jpdYfmv7uAFiPaomCa8XnUQ2rqLQBRcPA
+1m+l1dEfb+gXyTR/vAE1qg==
 ```  
-Root certificate  
+
+Once we have pre-shared key it should be installed (just paste the key like below) on all the hosts.  
 ```bash
-openssl req -x509 -new -nodes -key rootCA.key -days 1024 -out rootCA.pem
-```  
-Once we have rootCA and rootCA-key, we can attest certificates for peers.  
-create a private key for the peer.  
-```bash
-openssl genrsa -out key.pem 2048
-```  
-create a certificate signing request.  
-```bash
-openssl req -new -key key.pem -out device.csr
+sam@node-0:/etc$ sudo cat ipsec.secrets 
+# This file holds shared secrets or RSA private keys for authentication.
+
+# RSA private key for this host, authenticating it to any other host
+# which knows the public part.
+: PSK ouAKCbLHzkOrVQs+raneWwaxaMW7T+0jpdYfmv7uAFiPaomCa8XnUQ2rqLQBRcPA1m+l1dEfb+gXyTR/vAE1qg==
+sam@node-0:/etc$
 ```    
-Point to be noted-- The CN (Common Name) should be your public IP endpoint, or your DNS Hostname. 
-The entity owning the rootCA can than service this request and create a signed certificate  
-```bash
-openssl x509 -req -in device.csr -CA rootCA.pem -CAkey rootCA.key -CAcreateserial -out cert.pem -days 500
-```  
-Now place the rootCA.pem, peer certificate and key in "/etc/racoon/certs", create the path if it does not exist. It must look like:
-```bash
-sam@node-0:/etc/racoon/certs$ ls
-cert.pem  device.csr  key.pem  rootCA.pem
-```   
-Next step is to configure racoon by making changes to racoon.conf file found in /etc/racoon 
 
-## racoon.conf   
+Next step is to configure Strongswan by making changes to ipsec.conf file found in /etc and swanctl.conf in /etc/swanctl
+
+## ipsec.conf   
 On host-1 
 ```bash
-path pre_shared_key "/etc/racoon/psk.txt";
-path certificate "/etc/racoon/certs";
+sam@node-0:/etc$ sudo cat ipsec.conf
+conn host-to-host
+    ikelifetime=60m
+    keylife=20m
+    rekeymargin=3m
+    keyingtries=1
 
-listen
-{   # public IP endpoint for self.
-    isakmp 192.168.1.120 [500];
-    isakmp_natt 192.168.1.120 [4500];
-}
-
-remote anonymous {
-        proposal {
-                encryption_algorithm 3des;
-                hash_algorithm sha1;
-                authentication_method rsasig;
-        dh_group modp1024;
-        }
-        certificate_type x509 "cert.pem" "key.pem";
-        ca_type x509 "rootCA.pem" ;
-        my_identifier asn1dn ;
-        verify_identifier off;
-        exchange_mode main;
-        nat_traversal on;
-}
-sainfo anonymous {
-     authentication_algorithm hmac_sha1;
-     compression_algorithm deflate;
-        pfs_group modp1024;
-        encryption_algorithm 3des;
-}
+conn trap-any
+    also=host-to-host
+    right=%any
+    leftsubnet=192.168.1.0/24
+    rightsubnet=192.168.1.0/24
+    type=transport
+    authby=psk
+    auto=route
 ```  
 On host-2  
 ```bash  
-path pre_shared_key "/etc/racoon/psk.txt";
-path certificate "/etc/racoon/certs";
+sam@node-0:/etc$ sudo cat ipsec.conf
+conn host-to-host
+    ikelifetime=60m
+    keylife=20m
+    rekeymargin=3m
+    keyingtries=1
 
-listen
-{   # public IP endpoint for self.
-    isakmp 192.168.1.121 [500];
-    isakmp_natt 192.168.1.121 [4500];
-}
-
-remote anonymous {
-        proposal {
-                encryption_algorithm 3des;
-                hash_algorithm sha1;
-                authentication_method rsasig;
-        dh_group modp1024;
-        }
-        certificate_type x509 "cert.pem" "key.pem";
-        ca_type x509 "rootCA.pem" ;
-        my_identifier asn1dn ;
-        verify_identifier off;
-        exchange_mode main;
-        nat_traversal on;
-}
-sainfo anonymous {
-     authentication_algorithm hmac_sha1;
-     compression_algorithm deflate;
-        pfs_group modp1024;
-        encryption_algorithm 3des;
-}
-
-```
-To do manual security-association management, the script below script can be used. The controller will otherwise automatically take care of it. 
-```bash
-#! /bin/bash
-setkey -c << EOF
-#flush ;
-#spdflush ;
-spdadd 192.168.1.0/24 192.168.1.0/24 any -P out ipsec esp/transport//require ;
-spdadd 192.168.1.0/24 192.168.1.0/24 any -P in  ipsec esp/transport//require ;
-EOF
-```
-Once the racoon daemon is running, you can use execute the script to add security associations. For "out" rule first field is local address range, followed by remote address range on which IPsec is to be triggered. For "in" the first field is remote followed by local. We use ESP-Transport mode. The above file should have permissions as shown below. 
-```bash
--rwxr-xr-x 1 root root             213 Oct 18 14:21 ipsec.sh
-``` 
-## Assumptions
-IPsec racoon daemon is already running, ensure that no un-wanted security associations are active. This can be done on command line by using  
-
-Start racoon in Foreground
-```bash
- /usr/sbin/racoon -F
-```
-OR   
-Start racoon in background.
-```bash
-sudo /etc/init.d/racoon start
-```   
-To check current security associations.  
-```bash
- setkey -DP
+conn trap-any
+    also=host-to-host
+    right=%any
+    leftsubnet=192.168.1.0/24
+    rightsubnet=192.168.1.0/24
+    type=transport
+    authby=psk
+    auto=route
 ```  
-In case you made a mistake while setting up configuration, you can purge the policies by using  
-```bash
-echo "spdflush; flush;" | sudo setkey -c
-```    
- The below IPsec logs depict successful set up of IPsec
-```bash
-sam@sam-T520:/etc/racoon$ sudo /usr/sbin/racoon -F
-[sudo] password for sam: 
-Foreground mode.
-sam@node-0:~$ sudo /usr/sbin/racoon -F
-Foreground mode.
-2018-10-18 14:22:43: INFO: @(#)ipsec-tools 0.8.2 (http://ipsec-tools.sourceforge.net)
-2018-10-18 14:22:43: INFO: @(#)This product linked OpenSSL 1.0.2n  7 Dec 2017 (http://www.openssl.org/)
-2018-10-18 14:22:43: INFO: Reading configuration from "/etc/racoon/racoon.conf"
-2018-10-18 14:22:43: INFO: 192.168.1.120[4500] used for NAT-T
-2018-10-18 14:22:43: INFO: 192.168.1.120[4500] used as isakmp port (fd=7)
-2018-10-18 14:22:43: INFO: 192.168.1.120[500] used for NAT-T
-2018-10-18 14:22:43: INFO: 192.168.1.120[500] used as isakmp port (fd=8)
-2018-10-18 14:25:02: INFO: unsupported PF_KEY message REGISTER
-2018-10-18 14:26:33: INFO: IPsec-SA request for 192.168.1.121 queued due to no phase1 found.
-2018-10-18 14:26:33: INFO: initiate new phase 1 negotiation: 192.168.1.120[500]<=>192.168.1.121[500]
-2018-10-18 14:26:33: INFO: begin Identity Protection mode.
-2018-10-18 14:26:33: INFO: received Vendor ID: RFC 3947
-2018-10-18 14:26:33: INFO: received Vendor ID: DPD
-2018-10-18 14:26:33: [192.168.1.121] INFO: Selected NAT-T version: RFC 3947
-2018-10-18 14:26:33: [192.168.1.121] INFO: Hashing 192.168.1.121[500] with algo #2 
-2018-10-18 14:26:33: [192.168.1.120] INFO: Hashing 192.168.1.120[500] with algo #2 
-2018-10-18 14:26:33: INFO: Adding remote and local NAT-D payloads.
-2018-10-18 14:26:33: [192.168.1.120] INFO: Hashing 192.168.1.120[500] with algo #2 
-2018-10-18 14:26:33: INFO: NAT-D payload #0 verified
-2018-10-18 14:26:33: [192.168.1.121] INFO: Hashing 192.168.1.121[500] with algo #2 
-2018-10-18 14:26:33: INFO: NAT-D payload #1 verified
-2018-10-18 14:26:33: INFO: NAT not detected 
-2018-10-18 14:26:33: WARNING: unable to get certificate CRL(3) at depth:0 SubjectName:/C=US/ST=FL/L=GNV/O=Internet Widgits Pty Ltd/CN=192.168.1.121
-2018-10-18 14:26:33: WARNING: unable to get certificate CRL(3) at depth:1 SubjectName:/C=US/ST=Florida/L=gainesville/O=IPOP/OU=IPOP/CN=IPOP
-2018-10-18 14:26:33: INFO: ISAKMP-SA established 192.168.1.120[500]-192.168.1.121[500] spi:b0c0a9fc47480115:21942c95b1bbfdbe
-2018-10-18 14:26:33: [192.168.1.121] INFO: received INITIAL-CONTACT
-2018-10-18 14:26:34: INFO: initiate new phase 2 negotiation: 192.168.1.120[500]<=>192.168.1.121[500]
-2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=252339908(0xf0a66c4)
-2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=212878123(0xcb0432b)
-
-
-
-```  
-Note both the   "2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=252339908(0xf0a66c4)" which denotes successful phase1 and "2018-10-18 14:26:34: INFO: IPsec-SA established: ESP/Transport 192.168.1.120[500]->192.168.1.121[500] spi=212878123(0xcb0432b)" phase2 stages respectively.
-    
-tcp-dump output when sending ICMP messages between network namespaces as captured on the Linux node hosting namespaces.
-```bash
-sam@node-1:~$ sudo tcpdump -ni any -v esp
-tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
-14:27:26.317303 IP (tos 0x0, ttl 64, id 2328, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x38), length 132
-14:27:26.317303 IP (tos 0x0, ttl 64, id 2328, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x38), length 132
-14:27:26.317462 IP (tos 0x0, ttl 64, id 21351, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x38), length 132
-14:27:26.317467 IP (tos 0x0, ttl 64, id 21351, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x38), length 132
-14:27:27.318861 IP (tos 0x0, ttl 64, id 2426, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x39), length 132
-14:27:27.318861 IP (tos 0x0, ttl 64, id 2426, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x39), length 132
-14:27:27.319004 IP (tos 0x0, ttl 64, id 21517, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x39), length 132
-14:27:27.319010 IP (tos 0x0, ttl 64, id 21517, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x39), length 132
-14:27:28.320513 IP (tos 0x0, ttl 64, id 2574, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x3a), length 132
-14:27:28.320513 IP (tos 0x0, ttl 64, id 2574, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x3a), length 132
-14:27:28.320652 IP (tos 0x0, ttl 64, id 21618, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x3a), length 132
-14:27:28.320657 IP (tos 0x0, ttl 64, id 21618, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.121 > 192.168.1.120: ESP(spi=0x0f0a66c4,seq=0x3a), length 132
-14:27:29.322088 IP (tos 0x0, ttl 64, id 2677, offset 0, flags [DF], proto ESP (50), length 152)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0x0cb0432b,seq=0x3b), length 132
-
-
-```  
-Check Security associations--  
-```bash
-sam@node-1:~$ sudo setkey -DP
-192.168.1.0/24[any] 192.168.1.0/24[any] 255
-	fwd prio def ipsec
-	esp/transport//require
-	created: Oct 18 14:25:10 2018  lastused:                     
-	lifetime: 0(s) validtime: 0(s)
-	spid=370 seq=1 pid=24623
-	refcnt=1
-192.168.1.0/24[any] 192.168.1.0/24[any] 255
-	in prio def ipsec
-	esp/transport//require
-	created: Oct 18 14:25:10 2018  lastused: Oct 18 15:00:25 2018
-	lifetime: 0(s) validtime: 0(s)
-	spid=360 seq=2 pid=24623
-	refcnt=1
-192.168.1.0/24[any] 192.168.1.0/24[any] 255
-	out prio def ipsec
-	esp/transport//require
-	created: Oct 18 14:25:10 2018  lastused: Oct 18 14:45:08 2018
-	lifetime: 0(s) validtime: 0(s)
-	spid=353 seq=3 pid=24623
-	refcnt=4
-(per-socket policy) 
-	out(socket) none
-	created: Oct 18 14:22:47 2018  lastused: Oct 18 14:26:34 2018
-	lifetime: 0(s) validtime: 0(s)
-	spid=348 seq=4 pid=24623
-	refcnt=1
-(per-socket policy) 
-	in(socket) none
-	created: Oct 18 14:22:47 2018  lastused: Oct 18 14:26:34 2018
-	lifetime: 0(s) validtime: 0(s)
-	spid=339 seq=5 pid=24623
-	refcnt=1
-(per-socket policy) 
-	out(socket) none
-	created: Oct 18 14:22:47 2018  lastused:                     
-	lifetime: 0(s) validtime: 0(s)
-	spid=332 seq=6 pid=24623
-	refcnt=1
-
-sam@sam-T520:/etc/racoon$ 
-
-```
-
-##References:  
-1. [Using the Racoon IKE/ISAKMP daemon](http://www.mad-hacking.net/documentation/linux/networking/ipsec/using-racoon-psk.xml)  
-
-2. [Building a tunnelled VPN using ESP (static IPs, through NAT)](http://www.mad-hacking.net/documentation/linux/networking/ipsec/nat-vpn.xml)   
+## swanctl.conf     
+Identical file on all hosts.  
  
-3. [Racoon.conf Man page](http://www.kame.net/racoon/racoon.conf.5)
+```bash
+  sam@node-0:/etc$ sudo cat swanctl/swanctl.conf 
+connections {
+    trap-any {
+        remote_addrs = %any
+        local {
+            auth = psk
+        }
+        remote {
+            auth = psk
+        }
+
+        children {
+            trap-yn {
+                remote_ts = 192.168.1.0/24
+                local_ts = 192.168.1.0/24
+                mode = transport
+                start_action = trap
+            }
+        }
+    }
+}
+sam@node-0:/etc$ 
+
+
+``` 
+Restart Ipsec and check the status. 
+```bash
+sam@node-0:/etc$ sudo ipsec restart
+Stopping strongSwan IPsec...
+Starting strongSwan 5.6.2 IPsec [starter]...
+sam@node-0:/etc$ sudo systemctl status strongswan
+● strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using ipsec.conf
+   Loaded: loaded (/lib/systemd/system/strongswan.service; enabled; vendor preset: enabled)
+   Active: inactive (dead) since Wed 2019-01-02 10:14:33 EST; 20s ago
+  Process: 22099 ExecStart=/usr/sbin/ipsec start --nofork (code=exited, status=0/SUCCESS)
+ Main PID: 22099 (code=exited, status=0/SUCCESS)
+
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[CFG] loading crls from '/etc/ipsec.d/crls'
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[CFG] loading secrets from '/etc/ipsec.secrets'
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[LIB] loaded plugins: charon aesni aes rc2 sha2 sha1 md4 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 p
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[LIB] dropped capabilities, running as uid 0, gid 0
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[JOB] spawning 16 worker threads
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[DMN] signal of type SIGINT received. Shutting down
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: charon stopped after 200 ms
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: ipsec starter stopped
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec_starter[22099]: charon stopped after 200 ms
+Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec_starter[22099]: ipsec starter stopped
+
+```
+
+Check status of IPsec association  
+```bash
+sam@node-0:/etc$ sudo ipsec statusall
+Status of IKE charon daemon (strongSwan 5.6.2, Linux 4.15.0-39-generic, x86_64):
+  uptime: 2 minutes, since Jan 02 10:14:36 2019
+  malloc: sbrk 1744896, mmap 0, used 504064, free 1240832
+  worker threads: 11 of 16 idle, 5/0/0/0 working, job queue: 0/0/0/0, scheduled: 0
+  loaded plugins: charon aesni aes rc2 sha2 sha1 md4 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 pkcs7 pkcs8 pkcs12 pgp dnskey sshkey pem openssl fips-prf gmp agent xcbc hmac gcm attr kernel-netlink resolve socket-default connmark stroke vici updown eap-mschapv2 xauth-generic counters
+Listening IP addresses:
+  172.17.74.1
+  192.168.1.120
+Connections:
+    trap-any:  %any...%any  IKEv1/2
+    trap-any:   local:  uses pre-shared key authentication
+    trap-any:   remote: uses pre-shared key authentication
+    trap-any:   child:  192.168.1.0/24 === 192.168.1.0/24 TRANSPORT
+Routed Connections:
+    trap-any{1}:  ROUTED, TRANSPORT, reqid 1
+    trap-any{1}:   192.168.1.0/24 === 192.168.1.0/24
+Security Associations (0 up, 0 connecting):
+  none
+```  
+As visible in logs above their are no active associations, however we can see that the configuration changes made through the files have been picked up.  
+After repeating the same step on all hosts, try sending a ICMP echo request again and check the status again.  
+```bash
+sam@node-0:/etc$ sudo ip netns exec D1 ping 10.10.10.101
+PING 10.10.10.101 (10.10.10.101) 56(84) bytes of data.
+64 bytes from 10.10.10.101: icmp_seq=2 ttl=64 time=1.72 ms
+64 bytes from 10.10.10.101: icmp_seq=3 ttl=64 time=1.10 ms
+64 bytes from 10.10.10.101: icmp_seq=4 ttl=64 time=1.12 ms
+64 bytes from 10.10.10.101: icmp_seq=5 ttl=64 time=1.07 ms
+64 bytes from 10.10.10.101: icmp_seq=6 ttl=64 time=1.07 ms
+64 bytes from 10.10.10.101: icmp_seq=7 ttl=64 time=1.09 ms
+64 bytes from 10.10.10.101: icmp_seq=8 ttl=64 time=1.08 ms
+64 bytes from 10.10.10.101: icmp_seq=9 ttl=64 time=1.07 ms
+64 bytes from 10.10.10.101: icmp_seq=10 ttl=64 time=1.06 ms
+64 bytes from 10.10.10.101: icmp_seq=11 ttl=64 time=1.12 ms
+64 bytes from 10.10.10.101: icmp_seq=12 ttl=64 time=1.08 ms
+^C
+--- 10.10.10.101 ping statistics ---
+12 packets transmitted, 11 received, 8% packet loss, time 11033ms
+rtt min/avg/max/mdev = 1.060/1.148/1.722/0.186 ms
+sam@node-0:/etc$ sudo ipsec statusall
+Status of IKE charon daemon (strongSwan 5.6.2, Linux 4.15.0-39-generic, x86_64):
+  uptime: 2 minutes, since Jan 02 10:14:36 2019
+  malloc: sbrk 2285568, mmap 0, used 586528, free 1699040
+  worker threads: 11 of 16 idle, 5/0/0/0 working, job queue: 0/0/0/0, scheduled: 3
+  loaded plugins: charon aesni aes rc2 sha2 sha1 md4 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 pkcs7 pkcs8 pkcs12 pgp dnskey sshkey pem openssl fips-prf gmp agent xcbc hmac gcm attr kernel-netlink resolve socket-default connmark stroke vici updown eap-mschapv2 xauth-generic counters
+Listening IP addresses:
+  172.17.74.1
+  192.168.1.120
+Connections:
+    trap-any:  %any...%any  IKEv1/2
+    trap-any:   local:  uses pre-shared key authentication
+    trap-any:   remote: uses pre-shared key authentication
+    trap-any:   child:  192.168.1.0/24 === 192.168.1.0/24 TRANSPORT
+Routed Connections:
+    trap-any{1}:  ROUTED, TRANSPORT, reqid 1
+    trap-any{1}:   192.168.1.0/24 === 192.168.1.0/24
+Security Associations (1 up, 0 connecting):
+    trap-any[1]: ESTABLISHED 13 seconds ago, 192.168.1.120[192.168.1.120]...192.168.1.121[192.168.1.121]
+    trap-any[1]: IKEv2 SPIs: f34b6d34b3d5865a_i* 1e0b571581dbec85_r, pre-shared key reauthentication in 52 minutes
+    trap-any[1]: IKE proposal: AES_CBC_128/HMAC_SHA2_256_128/PRF_AES128_XCBC/ECP_256
+    trap-any{2}:  INSTALLED, TRANSPORT, reqid 1, ESP SPIs: cd870f9f_i c53fb053_o
+    trap-any{2}:  AES_CBC_128/HMAC_SHA2_256_128, 1214 bytes_i (13 pkts, 3s ago), 1214 bytes_o (13 pkts, 8s ago), rekeying in 13 minutes
+    trap-any{2}:   192.168.1.120/32 === 192.168.1.121/32
+sam@node-0:/etc$ sudo ipsec statusall
+
+```  
+Now we can see that the security association is up and active, the process gets triggered when a connection is set up.  
+We can verify that ipsec ESP mode is active by using tcpdump  
+```bash
+sam@node-1:/etc$ sudo tcpdump -i any -v esp
+tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
+10:29:18.080544 IP (tos 0x0, ttl 64, id 58233, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0xc53fb053,seq=0xf), length 152
+10:29:18.080800 IP (tos 0x0, ttl 64, id 58233, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0xc53fb053,seq=0xf), length 152
+10:29:18.081231 IP (tos 0x0, ttl 64, id 30788, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0xcd870f9f,seq=0xe), length 152
+10:29:18.081388 IP (tos 0x0, ttl 64, id 30788, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0xcd870f9f,seq=0xe), length 152
+```
+
+
+## References  
+1. [Strongswan documentation](https://wiki.strongswan.org/projects/strongswan/wiki/UsableExamples)  
+
+2. [Setting up site to site strongswan on Ubuntu](https://sysadmins.co.za/setup-a-site-to-site-ipsec-vpn-with-strongswan-on-ubuntu/)   
+ 
+3. [Strongswan host to host sample config files](https://www.strongswan.org/testing/testresults/ikev2/trap-any/)  
+  
+4. [Understanding IPSec tunnel and transport mode](http://www.firewall.cx/networking-topics/protocols/870-ipsec-modes.html)
 
 
 
