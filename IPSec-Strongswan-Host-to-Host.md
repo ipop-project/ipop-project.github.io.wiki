@@ -52,7 +52,7 @@ PING 10.10.10.101 (10.10.10.101) 56(84) bytes of data.
 64 bytes from 10.10.10.101: icmp_seq=8 ttl=64 time=2.29 ms
 64 bytes from 10.10.10.101: icmp_seq=9 ttl=64 time=2.32 ms
 ```  
-If this step is successful proceed with installation and configuration of Racoon framework on the hosts.  
+If this step is successful proceed with installation and configuration of Strongswan framework on the hosts.  
 ```bash
 sudo apt-get install strongswan -y  
 sudo apt-get install strongswan-swanctl
