@@ -81,7 +81,7 @@ sam@node-0:/etc$
 Next step is to configure Strongswan by making changes to ipsec.conf file found in /etc and swanctl.conf in /etc/swanctl
 
 ## ipsec.conf   
-On host-1 
+Same configuration on all the hosts. 
 ```bash
 sam@node-0:/etc$ sudo cat ipsec.conf
 conn host-to-host
@@ -99,24 +99,7 @@ conn trap-any
     authby=psk
     auto=route
 ```  
-On host-2  
-```bash  
-sam@node-0:/etc$ sudo cat ipsec.conf
-conn host-to-host
-    ikelifetime=60m
-    keylife=20m
-    rekeymargin=3m
-    keyingtries=1
-
-conn trap-any
-    also=host-to-host
-    right=%any
-    leftsubnet=192.168.1.0/24
-    rightsubnet=192.168.1.0/24
-    type=transport
-    authby=psk
-    auto=route
-```  
+  
 ## swanctl.conf     
 Identical file on all hosts.  
  
