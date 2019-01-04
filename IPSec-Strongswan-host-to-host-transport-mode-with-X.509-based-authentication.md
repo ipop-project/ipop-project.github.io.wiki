@@ -55,187 +55,164 @@ PING 10.10.10.101 (10.10.10.101) 56(84) bytes of data.
 If this step is successful proceed with installation and configuration of Strongswan framework on the hosts.  
 ```bash
 sudo apt-get install strongswan -y  
-sudo apt-get install strongswan-swanctl
+sudo apt-get install strongswan-swanctl  
+sudo apt-get install strongswan-pki
 ```  
 Before proceeding further we will need to create keys and certificates for our hosts.  
 
-## Creating pre-shared key  
+## Creating CA key and certificate  
 
 ```bash
-sam@node-0:/etc/swanctl$ openssl rand -base64 64
-ouAKCbLHzkOrVQs+raneWwaxaMW7T+0jpdYfmv7uAFiPaomCa8XnUQ2rqLQBRcPA
-1m+l1dEfb+gXyTR/vAE1qg==
+root@node-0:/etc/ipsec.d# ipsec pki --gen --type rsa --size 4096 --outform pem > private/strongswanKey.pem   
+root@node-0:/etc/ipsec.d# ipsec pki --self --ca --lifetime 3650 --in private/strongswanKey.pem --type rsa --dn "C=CH, O=strongSwan, CN=Root CA" --outform pem > cacerts/strongswanCert.pem
+```    
+## Create private key for Host-1
+```bash
+root@node-0:/etc/ipsec.d# ipsec pki --gen --type rsa --size 2048 --outform pem > private/client1Key.pem
 ```  
-
-Once we have pre-shared key it should be installed (just paste the key like below) on all the hosts.  
+## Generate the certificate for Host-1 and get it attested by CA  
 ```bash
-sam@node-0:/etc$ sudo cat ipsec.secrets 
+root@node-0:/etc/ipsec.d# ipsec pki --pub --in private/client1Key.pem --type rsa | ipsec pki --issue --lifetime 730 --cacert cacerts/strongswanCert.pem --cakey private/strongswanKey.pem --dn "C=CH, O=strongSwan, CN=192.168.1.120" --san 192.168.1.120 --flag serverAuth --flag ikeIntermediate --outform pem > certs/client1Cert.pem
+```  
+repeat similar steps for generating key and certificates for other hosts, point to note here is that the common name and alternate name must either be the IP address or DNS name of the host, in this case we used IPOP IP 192.168.1.120 as the common and alternate name. Keys, Certificates can be generated on the same machine that houses the RootCA key. Subsequently rootCACert, host private key and certificate can be distributed to respective hosts. 
+
+Once we have rootCAcert, private key and public cert in the correct folders as can be seen in the code snip above we can proceed by specifying the same in ipsec.secrets file as shown below.  
+```bash
+root@node-0:/etc# cat ipsec.secrets
 # This file holds shared secrets or RSA private keys for authentication.
 
 # RSA private key for this host, authenticating it to any other host
 # which knows the public part.
-: PSK ouAKCbLHzkOrVQs+raneWwaxaMW7T+0jpdYfmv7uAFiPaomCa8XnUQ2rqLQBRcPA1m+l1dEfb+gXyTR/vAE1qg==
-sam@node-0:/etc$
-```    
+: RSA client1Key.pem
+root@node-0:/etc#
+```  
+    
 
-Next step is to configure Strongswan by making changes to ipsec.conf file found in /etc and swanctl.conf in /etc/swanctl
-
+Next step is to configure Strongswan by making changes to ipsec.conf file found in /etc
 ## ipsec.conf   
-Same configuration on all the hosts. 
+Same configuration on all the hosts except leftcert and leftid fields will have to be modified to point to the cert file and the common name of the respective host. 
 ```bash
-sam@node-0:/etc$ sudo cat ipsec.conf
+root@node-0:/etc# cat ipsec.conf
+conn %default
+        keyingtries=1
+        keyexchange=ikev2
+
 conn host-to-host
-    ikelifetime=60m
-    keylife=20m
-    rekeymargin=3m
-    keyingtries=1
+        ikelifetime=60m
+        keylife=20m
+        rekeymargin=3m
+        keyingtries=1
 
 conn trap-any
-    also=host-to-host
-    right=%any
-    leftsubnet=192.168.1.0/24
-    rightsubnet=192.168.1.0/24
-    type=transport
-    authby=psk
-    auto=route
+        also=host-to-host
+        right=%any
+        leftsubnet=192.168.1.0/24
+        rightsubnet=192.168.1.0/24
+        type=transport
+        leftcert=client1Cert.pem
+        leftid="C=CH, O=strongSwan, CN=192.168.1.120"
+        auto=route
 ```  
   
-## swanctl.conf     
-Identical file on all hosts.  
- 
-```bash
-  sam@node-0:/etc$ sudo cat swanctl/swanctl.conf 
-connections {
-    trap-any {
-        remote_addrs = %any
-        local {
-            auth = psk
-        }
-        remote {
-            auth = psk
-        }
 
-        children {
-            trap-yn {
-                remote_ts = 192.168.1.0/24
-                local_ts = 192.168.1.0/24
-                mode = transport
-                start_action = trap
-            }
-        }
-    }
-}
-sam@node-0:/etc$ 
-
-
-``` 
 Restart Ipsec and check the status. 
 ```bash
-sam@node-0:/etc$ sudo ipsec restart
-Stopping strongSwan IPsec...
+root@node-0:/etc# ipsec restart
 Starting strongSwan 5.6.2 IPsec [starter]...
-sam@node-0:/etc$ sudo systemctl status strongswan
-● strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using ipsec.conf
-   Loaded: loaded (/lib/systemd/system/strongswan.service; enabled; vendor preset: enabled)
-   Active: inactive (dead) since Wed 2019-01-02 10:14:33 EST; 20s ago
-  Process: 22099 ExecStart=/usr/sbin/ipsec start --nofork (code=exited, status=0/SUCCESS)
- Main PID: 22099 (code=exited, status=0/SUCCESS)
-
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[CFG] loading crls from '/etc/ipsec.d/crls'
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[CFG] loading secrets from '/etc/ipsec.secrets'
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[LIB] loaded plugins: charon aesni aes rc2 sha2 sha1 md4 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 p
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[LIB] dropped capabilities, running as uid 0, gid 0
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[JOB] spawning 16 worker threads
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: 00[DMN] signal of type SIGINT received. Shutting down
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: charon stopped after 200 ms
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec[22099]: ipsec starter stopped
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec_starter[22099]: charon stopped after 200 ms
-Jan 02 10:14:33 node-0.saumitraaditya.ipop-pg0.clemson.cloudlab.us ipsec_starter[22099]: ipsec starter stopped
-
-```
-
-Check status of IPsec association  
-```bash
-sam@node-0:/etc$ sudo ipsec statusall
+root@node-0:/etc# ipsec statusal
+/usr/sbin/ipsec: unknown command `statusal' (`ipsec --help' for list)
+root@node-0:/etc# ipsec statusall
 Status of IKE charon daemon (strongSwan 5.6.2, Linux 4.15.0-39-generic, x86_64):
-  uptime: 2 minutes, since Jan 02 10:14:36 2019
-  malloc: sbrk 1744896, mmap 0, used 504064, free 1240832
+  uptime: 10 seconds, since Jan 03 20:35:28 2019
+  malloc: sbrk 1613824, mmap 0, used 519632, free 1094192
   worker threads: 11 of 16 idle, 5/0/0/0 working, job queue: 0/0/0/0, scheduled: 0
   loaded plugins: charon aesni aes rc2 sha2 sha1 md4 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 pkcs7 pkcs8 pkcs12 pgp dnskey sshkey pem openssl fips-prf gmp agent xcbc hmac gcm attr kernel-netlink resolve socket-default connmark stroke vici updown eap-mschapv2 xauth-generic counters
 Listening IP addresses:
-  172.17.74.1
+  172.16.251.1
   192.168.1.120
 Connections:
-    trap-any:  %any...%any  IKEv1/2
-    trap-any:   local:  uses pre-shared key authentication
-    trap-any:   remote: uses pre-shared key authentication
+    trap-any:  %any...%any  IKEv2
+    trap-any:   local:  [C=CH, O=strongSwan, CN=192.168.1.120] uses public key authentication
+    trap-any:    cert:  "C=CH, O=strongSwan, CN=192.168.1.120"
+    trap-any:   remote: uses public key authentication
     trap-any:   child:  192.168.1.0/24 === 192.168.1.0/24 TRANSPORT
 Routed Connections:
     trap-any{1}:  ROUTED, TRANSPORT, reqid 1
     trap-any{1}:   192.168.1.0/24 === 192.168.1.0/24
 Security Associations (0 up, 0 connecting):
   none
-```  
+root@node-0:/etc#
+```
+
 As visible in logs above their are no active associations, however we can see that the configuration changes made through the files have been picked up.  
 After repeating the same step on all hosts, try sending a ICMP echo request again and check the status again.  
 ```bash
-sam@node-0:/etc$ sudo ip netns exec D1 ping 10.10.10.101
+root@node-0:/etc# sudo ip netns exec D1 ping 10.10.10.101
 PING 10.10.10.101 (10.10.10.101) 56(84) bytes of data.
-64 bytes from 10.10.10.101: icmp_seq=2 ttl=64 time=1.72 ms
-64 bytes from 10.10.10.101: icmp_seq=3 ttl=64 time=1.10 ms
-64 bytes from 10.10.10.101: icmp_seq=4 ttl=64 time=1.12 ms
-64 bytes from 10.10.10.101: icmp_seq=5 ttl=64 time=1.07 ms
-64 bytes from 10.10.10.101: icmp_seq=6 ttl=64 time=1.07 ms
-64 bytes from 10.10.10.101: icmp_seq=7 ttl=64 time=1.09 ms
-64 bytes from 10.10.10.101: icmp_seq=8 ttl=64 time=1.08 ms
-64 bytes from 10.10.10.101: icmp_seq=9 ttl=64 time=1.07 ms
-64 bytes from 10.10.10.101: icmp_seq=10 ttl=64 time=1.06 ms
-64 bytes from 10.10.10.101: icmp_seq=11 ttl=64 time=1.12 ms
-64 bytes from 10.10.10.101: icmp_seq=12 ttl=64 time=1.08 ms
+64 bytes from 10.10.10.101: icmp_seq=1 ttl=64 time=5.38 ms
+64 bytes from 10.10.10.101: icmp_seq=2 ttl=64 time=2.21 ms
+64 bytes from 10.10.10.101: icmp_seq=3 ttl=64 time=2.10 ms
+64 bytes from 10.10.10.101: icmp_seq=4 ttl=64 time=2.04 ms
 ^C
 --- 10.10.10.101 ping statistics ---
-12 packets transmitted, 11 received, 8% packet loss, time 11033ms
-rtt min/avg/max/mdev = 1.060/1.148/1.722/0.186 ms
-sam@node-0:/etc$ sudo ipsec statusall
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 2.047/2.937/5.388/1.417 ms
+root@node-0:/etc# 
+
+root@node-0:/etc# ipsec statusall
 Status of IKE charon daemon (strongSwan 5.6.2, Linux 4.15.0-39-generic, x86_64):
-  uptime: 2 minutes, since Jan 02 10:14:36 2019
-  malloc: sbrk 2285568, mmap 0, used 586528, free 1699040
+  uptime: 64 minutes, since Jan 03 20:35:27 2019
+  malloc: sbrk 2695168, mmap 0, used 784128, free 1911040
   worker threads: 11 of 16 idle, 5/0/0/0 working, job queue: 0/0/0/0, scheduled: 3
   loaded plugins: charon aesni aes rc2 sha2 sha1 md4 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 pkcs7 pkcs8 pkcs12 pgp dnskey sshkey pem openssl fips-prf gmp agent xcbc hmac gcm attr kernel-netlink resolve socket-default connmark stroke vici updown eap-mschapv2 xauth-generic counters
 Listening IP addresses:
-  172.17.74.1
+  172.16.251.1
   192.168.1.120
 Connections:
-    trap-any:  %any...%any  IKEv1/2
-    trap-any:   local:  uses pre-shared key authentication
-    trap-any:   remote: uses pre-shared key authentication
+    trap-any:  %any...%any  IKEv2
+    trap-any:   local:  [C=CH, O=strongSwan, CN=192.168.1.120] uses public key authentication
+    trap-any:    cert:  "C=CH, O=strongSwan, CN=192.168.1.120"
+    trap-any:   remote: uses public key authentication
     trap-any:   child:  192.168.1.0/24 === 192.168.1.0/24 TRANSPORT
 Routed Connections:
     trap-any{1}:  ROUTED, TRANSPORT, reqid 1
     trap-any{1}:   192.168.1.0/24 === 192.168.1.0/24
 Security Associations (1 up, 0 connecting):
-    trap-any[1]: ESTABLISHED 13 seconds ago, 192.168.1.120[192.168.1.120]...192.168.1.121[192.168.1.121]
-    trap-any[1]: IKEv2 SPIs: f34b6d34b3d5865a_i* 1e0b571581dbec85_r, pre-shared key reauthentication in 52 minutes
-    trap-any[1]: IKE proposal: AES_CBC_128/HMAC_SHA2_256_128/PRF_AES128_XCBC/ECP_256
-    trap-any{2}:  INSTALLED, TRANSPORT, reqid 1, ESP SPIs: cd870f9f_i c53fb053_o
-    trap-any{2}:  AES_CBC_128/HMAC_SHA2_256_128, 1214 bytes_i (13 pkts, 3s ago), 1214 bytes_o (13 pkts, 8s ago), rekeying in 13 minutes
-    trap-any{2}:   192.168.1.120/32 === 192.168.1.121/32
-sam@node-0:/etc$ sudo ipsec statusall
-
+    trap-any[2]: ESTABLISHED 12 minutes ago, 192.168.1.120[C=CH, O=strongSwan, CN=192.168.1.120]...192.168.1.121[C=CH, O=strongSwan, CN=192.168.1.121]
+    trap-any[2]: IKEv2 SPIs: 4e844bcea06af37c_i* 380b1a276f4e4270_r, public key reauthentication in 39 minutes
+    trap-any[2]: IKE proposal: AES_CBC_128/HMAC_SHA2_256_128/PRF_AES128_XCBC/ECP_256
+    trap-any{6}:  INSTALLED, TRANSPORT, reqid 1, ESP SPIs: cf3e6d65_i ccbce565_o
+    trap-any{6}:  AES_CBC_128/HMAC_SHA2_256_128, 574 bytes_i (7 pkts, 32s ago), 500 bytes_o (6 pkts, 32s ago), rekeying in 107 seconds
+    trap-any{6}:   192.168.1.120/32 === 192.168.1.121/32
+root@node-0:/etc# 
 ```  
 Now we can see that the security association is up and active, the process gets triggered when a connection is set up.  
 We can verify that ipsec ESP mode is active by using tcpdump  
 ```bash
-sam@node-1:/etc$ sudo tcpdump -i any -v esp
+sam@node-1:~$ sudo tcpdump -i any -v esp
 tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
-10:29:18.080544 IP (tos 0x0, ttl 64, id 58233, offset 0, flags [DF], proto ESP (50), length 172)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0xc53fb053,seq=0xf), length 152
-10:29:18.080800 IP (tos 0x0, ttl 64, id 58233, offset 0, flags [DF], proto ESP (50), length 172)
-    192.168.1.120 > 192.168.1.121: ESP(spi=0xc53fb053,seq=0xf), length 152
-10:29:18.081231 IP (tos 0x0, ttl 64, id 30788, offset 0, flags [DF], proto ESP (50), length 172)
-    192.168.1.121 > 192.168.1.120: ESP(spi=0xcd870f9f,seq=0xe), length 152
-10:29:18.081388 IP (tos 0x0, ttl 64, id 30788, offset 0, flags [DF], proto ESP (50), length 172)
-    192.168.1.121 > 192.168.1.120: ESP(spi=0xcd870f9f,seq=0xe), length 152
+21:40:57.578499 IP (tos 0x0, ttl 64, id 24042, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0xccbce565,seq=0x7), length 152
+21:40:57.578982 IP (tos 0x0, ttl 64, id 24042, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0xccbce565,seq=0x7), length 152
+21:40:57.580040 IP (tos 0x0, ttl 64, id 59734, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0xcf3e6d65,seq=0x8), length 152
+21:40:57.580396 IP (tos 0x0, ttl 64, id 59734, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0xcf3e6d65,seq=0x8), length 152
+21:40:58.579856 IP (tos 0x0, ttl 64, id 24160, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0xccbce565,seq=0x8), length 152
+21:40:58.579856 IP (tos 0x0, ttl 64, id 24160, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0xccbce565,seq=0x8), length 152
+21:40:58.580017 IP (tos 0x0, ttl 64, id 59881, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0xcf3e6d65,seq=0x9), length 152
+21:40:58.580022 IP (tos 0x0, ttl 64, id 59881, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0xcf3e6d65,seq=0x9), length 152
+21:40:59.581648 IP (tos 0x0, ttl 64, id 24241, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0xccbce565,seq=0x9), length 152
+21:40:59.581648 IP (tos 0x0, ttl 64, id 24241, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.120 > 192.168.1.121: ESP(spi=0xccbce565,seq=0x9), length 152
+21:40:59.581781 IP (tos 0x0, ttl 64, id 59918, offset 0, flags [DF], proto ESP (50), length 172)
+    192.168.1.121 > 192.168.1.120: ESP(spi=0xcf3e6d65,seq=0xa), length 152
 ```
 
 
@@ -246,7 +223,13 @@ tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 2621
  
 3. [Strongswan host to host sample config files](https://www.strongswan.org/testing/testresults/ikev2/trap-any/)  
   
-4. [Understanding IPSec tunnel and transport mode](http://www.firewall.cx/networking-topics/protocols/870-ipsec-modes.html)
+4. [Understanding IPSec tunnel and transport mode](http://www.firewall.cx/networking-topics/protocols/870-ipsec-modes.html)  
+
+5. [Some more ipsec configuration](https://wiki.strongswan.org/projects/strongswan/wiki/Ipsecconf)  
+
+6. [IPSec CA](https://wiki.strongswan.org/projects/strongswan/wiki/SimpleCA)  
+
+7. [IPSec VPN using certificates](https://www.howtoforge.com/tutorial/strongswan-based-ipsec-vpn-using-certificates-and-pre-shared-key-on-ubuntu-16-04/)
 
 
 
