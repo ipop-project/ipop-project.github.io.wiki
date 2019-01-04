@@ -117,10 +117,10 @@ conn trap-any
 
 Restart Ipsec and check the status. 
 ```bash
-root@node-0:/etc# ipsec restart
+root@node-0:~# ipsec restart
+Stopping strongSwan IPsec...
 Starting strongSwan 5.6.2 IPsec [starter]...
-root@node-0:/etc# ipsec statusal
-/usr/sbin/ipsec: unknown command `statusal' (`ipsec --help' for list)
+root@node-0:~# 
 root@node-0:/etc# ipsec statusall
 Status of IKE charon daemon (strongSwan 5.6.2, Linux 4.15.0-39-generic, x86_64):
   uptime: 10 seconds, since Jan 03 20:35:28 2019
