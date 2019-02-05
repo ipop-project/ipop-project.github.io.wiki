@@ -10,14 +10,14 @@ sudo gem install bundler
 ```
 Inside the website directory:
 ```
-sudo bundle install
+bundle install
 ```
 
 ### Step 1: Initialization
 
 ```
 mkdir -p ~/workspace && cd ~/workspace && rm -rf ipop-project.github.io
-git clone https://github.com/vahid-dan/ipop-project.github.io.git
+git clone https://github.com/ipop-project/ipop-project.github.io.git
 cd ipop-project.github.io
 rm -rf _site
 rm -rf .git/modules/wiki
@@ -54,12 +54,8 @@ git commit -m "Update Website"
 git push
 ```
 
-### Step 5: Send a Pull Request to the Production Repo
-Send a Pull Request from both master and source branches to the corresponding branches in the production repo: 
- 
-https://github.com/ipop-project/ipop-project.github.io/pulls
-
 ## Website Git Structure
+
 - Source Files Including Markdown Files for Pages: source Branch
 - Static Pages Built by Jekyll: master Branch
 - The website needs to be loaded from the branch with static pages since there are some unsupported plugins used on the website which will not build-able online by GitHub Jekyll. We have to build the website locally and then upload the static pages to the GitHub.
