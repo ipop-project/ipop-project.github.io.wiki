@@ -23,6 +23,7 @@ Under `Signal` > `Overlays` , the overlay's `HostAddress`, `Username`, and `Pass
 
 Under `BridgeController` > `Overlays`, the overlay's `IP4` address.
 
+These changes are mandatory to run IPOP VPN Snap package. You may want to apply further changes to the configuration file. Here is the guide to [Understanding the IPOP Configuration](Understanding-the-IPOP-Configuration).
 
 ## Run IPOP
 
