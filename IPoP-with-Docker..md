@@ -3,13 +3,18 @@ Following the steps given below one would be able to run IPoP inside a docker co
 ```bash
 sudo docker network create --ipv6 --driver=bridge --subnet=172.20.0.0/24 --subnet=2002:ac14:0000::/48 --gateway=172.20.0.1 my_ipv6_bridge
 ```  
-ensure you do not have any IP conflicts while creating this network.  
+ensure you do not have any IP conflicts while creating this network.
   
 2. Create and run a docker container   
+We are going to mount a directory on the host inside the container, so that the configuration file can stay on the host, also to enable us to view controller and tincan logs, log directory is also mounted on the host. In the example shown below configuration file on host is at the location "/home/osboxes/dockerfiles/ipop_overlay/configs" which is mounted inside the container. Make sure the configuration file is called "config.json". For logging to work properly directory for logging  in ipop config file is configured to be like below  
+```bash
+"Directory": "./logs/",
+```  
+
 ```bash
 sudo docker run -ti -d --privileged  -v /home/osboxes/dockerfiles/ipop_overlay/configs:/home/ipop-vpn/config --network my_ipv6_bridge saumitraaditya/ipop_release_dec18_ub16.04:1.2
 ```    
-Here the configuration file on host should is at the location "/home/osboxes/dockerfiles/ipop_overlay/configs" which is mounted inside the container. Make sure the configuration file is called "config.json"   
+   
  
 3. Either you can name the container in the previous command and use it for addressing the container or use docker ps to find its containerID  
 ```bash
