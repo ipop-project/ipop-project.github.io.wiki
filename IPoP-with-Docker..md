@@ -7,7 +7,7 @@ ensure you do not have any IP conflicts while creating this network.
   
 2. Create and run a docker container   
 ```bash
-sudo docker run -ti -d --privileged  -v /home/osboxes/dockerfiles/ipop_overlay/configs:/home/ipop-vpn/config --network my_ipv6_bridge saumitraaditya/ipop_release_dec18_ub16.04:1.0
+sudo docker run -ti -d --privileged  -v /home/osboxes/dockerfiles/ipop_overlay/configs:/home/ipop-vpn/config --network my_ipv6_bridge saumitraaditya/ipop_release_dec18_ub16.04:1.2
 ```    
 Here the configuration file on host should is at the location "/home/osboxes/dockerfiles/ipop_overlay/configs" which is mounted inside the container. Make sure the configuration file is called "config.json"   
  
