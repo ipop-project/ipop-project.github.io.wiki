@@ -4,18 +4,21 @@ Following the steps given below one would be able to run IPoP inside a docker co
 sudo docker network create --ipv6 --driver=bridge --subnet=172.20.0.0/24 --subnet=2002:ac14:0000::/48 --gateway=172.20.0.1 my_ipv6_bridge
 ```  
 ensure you do not have any IP conflicts while creating this network.  
+  
 2. Create and run a docker container   
 ```bash
 sudo docker run -ti -d --privileged  -v /home/osboxes/dockerfiles/ipop_overlay/configs:/home/ipop-vpn/config --network my_ipv6_bridge saumitraaditya/ipop_release_dec18_ub16.04:1.0
 ```    
-Here the configuration file on host should is at the location "/home/osboxes/dockerfiles/ipop_overlay/configs" which is mounted inside the container. Make sure the configuration file is called "config.json"  
+Here the configuration file on host should is at the location "/home/osboxes/dockerfiles/ipop_overlay/configs" which is mounted inside the container. Make sure the configuration file is called "config.json"   
+ 
 3. Either you can name the container in the previous command and use it for addressing the container or use docker ps to find its containerID  
 ```bash
 osboxes@osboxes:~/dockerfiles$ docker ps -a
 CONTAINER ID        IMAGE                                           COMMAND                  CREATED             STATUS                           PORTS               NAMES
 dec5f3d214a1        saumitraaditya/ipop_release_dec18_ub16.04:1.0   "./overlay.sh"           43 minutes ago      Up 43 minutes                                        condescending_khayyam
 ```  
-Here the containerID for desired container is dec5f3d214a1.  
+Here the containerID for desired container is dec5f3d214a1.    
+
 4. Next we launch a shell inside the container to verify its working.  
 ```bash
 osboxes@osboxes:~/dockerfiles$ docker exec -it dec5f3d214a1 /bin/bash
@@ -70,7 +73,8 @@ PING 10.245.1.1 (10.245.1.1) 56(84) bytes of data.
 2 packets transmitted, 2 received, 0% packet loss, time 1002ms
 rtt min/avg/max/mdev = 1.629/1.662/1.696/0.052 ms
 root@dec5f3d214a1:~# 
-```  
+```    
+
 5. Logs from tincan and controller can be checked on host, by locating the volume location for the container  
 ```bash
 docker inspect dec5f3d214a1 `  
