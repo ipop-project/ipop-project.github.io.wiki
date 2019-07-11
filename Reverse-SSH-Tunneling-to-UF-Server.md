@@ -18,6 +18,7 @@ SERVER=128.227.150.20 #Server Public IP Address
 USER=rpicluster #Server Username
 LOGFILE=autossh.log #Path to the Log File
 AUTOSSH_DEBUG=1 AUTOSSH_LOGFILE=$LOGFILE autossh -f -M $BASE_PORT -N -R $LOCAL_PORT:$LOCALHOST:$REMOTE_PORT $USER@$SERVER -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no
+echo "Reverse SSH Tunnel has been established. autossh tries to keep the tunnel alive while the machines are up..."
 ```
 
 To make sure the SSH tunnel stays open, you should run the following script as a cron job frequently, like every 10 minutes:
