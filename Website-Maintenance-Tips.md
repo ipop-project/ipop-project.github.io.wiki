@@ -19,6 +19,7 @@ bundle install
 mkdir -p ~/workspace && cd ~/workspace && rm -rf ipop-project.github.io
 git clone https://github.com/ipop-project/ipop-project.github.io.git
 cd ipop-project.github.io
+git checkout source
 rm -rf _site
 rm -rf .git/modules/wiki
 rm -rf wiki
