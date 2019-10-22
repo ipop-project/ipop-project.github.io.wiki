@@ -5,7 +5,7 @@
 ### Step 0: Prerequisite
 
 ```
-sudo apt update && sudo apt install -y git ruby-dev libffi-dev libtool build-essential
+sudo apt update && sudo apt install -y git ruby-dev libffi-dev libz-dev libtool build-essential
 sudo gem install bundler
 ```
 Inside the website source directory:
