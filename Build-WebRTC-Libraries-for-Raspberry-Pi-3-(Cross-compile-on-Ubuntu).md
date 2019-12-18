@@ -60,6 +60,15 @@ git checkout branch-heads/57
 gclient sync
 ```
 
+## Get wolfSSL
+
+```shell
+git remote add wolf https://github.com/dgarske/webrtc.git
+git fetch wolf
+git checkout wolf_57
+gclient sync
+```
+
 ## Build WebRTC
 
 ```shell
