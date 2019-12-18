@@ -26,10 +26,10 @@ echo "export PATH=/opt/depot_tools:\$PATH" | sudo tee /etc/profile.d/depot_tools
 sudo git clone https://github.com/raspberrypi/tools.git /opt/rpi_tools
 echo "export PATH=/opt/rpi_tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin:\$PATH" | sudo tee /etc/profile.d/rpi_tools.sh
 
-sudo chown `whoami`:`whoami` /opt/depot_tools /opt/rpi_tools
+sudo chown -R `whoami`:`whoami` /opt/depot_tools /opt/rpi_tools
 source /etc/profile
 
-sudo debootstrap --arch armhf --foreign --include=g++,libasound2-dev,libpulse-dev,libudev-dev,libexpat1-dev,libnss3-dev,libgtk2.0-dev wheezy rootfs
+sudo debootstrap --arch armhf --foreign --include=g++,libasound2-dev,libpulse-dev,libudev-dev,libexpat1-dev,libnss3-dev,libgtk2.0-dev jessie rootfs
 sudo cp /usr/bin/qemu-arm-static rootfs/usr/bin/
 sudo chroot rootfs /debootstrap/debootstrap --second-stage
 find rootfs/usr/lib/arm-linux-gnueabihf -lname '/*' -printf '%p %l\n' | while read link target; do sudo ln -snfv "../../..${target}" "${link}"; done
