@@ -66,10 +66,14 @@ gclient sync
 ./build/install-build-deps.sh
 ./build/linux/sysroot_scripts/install-sysroot.py --arch=arm
 
-gn gen out/debug --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=true'
+gn clean out/debug
+gn gen out/debug --args='target_os="linux" target_cpu="arm" is_debug=true enable_iterator_debugging=false is_component_build=false is_debug=true rtc_build_wolfssl=true rtc_build_ssl=false rtc_ssl_root="/usr/local/include"'
+ninja -C out/debug/ -t clean
 ninja -C out/debug field_trial_default protobuf_lite p2p base jsoncpp
 
-gn gen out/release --args='target_os="linux" target_cpu="arm" enable_iterator_debugging=false is_component_build=false is_debug=false'
+gn clean out/release
+gn gen out/release --args='target_os="linux" target_cpu="arm" is_debug=false enable_iterator_debugging=false is_component_build=false rtc_build_wolfssl=true rtc_build_ssl=false rtc_ssl_root="/usr/local/include"'
+ninja -C out/release/ -t clean
 ninja -C out/release field_trial_default protobuf_lite p2p base jsoncpp
 ```
 ## Extract the Static Libraries for Building IPOP Tincan
