@@ -32,6 +32,21 @@ Install the Chromium depot tools
   export PATH=`pwd`/depot_tools:"$PATH"
   ```
 
+## Install wolfSSL
+
+```shell
+git clone https://github.com/wolfSSL/wolfssl.git
+cd wolfssl
+./autogen.sh
+./configure --enable-opensslall --enable-keygen --enable-rsapss --enable-aesccm \
+    --enable-aesctr --enable-des3 --enable-camellia --enable-curve25519 --enable-ed25519 \
+    --enable-dtls --enable-certgen --enable-certreq --enable-certext --enable-tlsv10 \
+    CFLAGS="-DWOLFSSL_PUBLIC_MP -DWOLFSSL_DES_ECB"
+make
+make check
+sudo make install
+```
+
 ## Download the WebRTC source code
 1.  Create a working directory, enter it, and run `fetch webrtc` (beware `fetch` requires python2.x):
 
@@ -57,6 +72,7 @@ Install the Chromium depot tools
 
 ## (Optional) Update your checkout
 To update an existing checkout, you can run
+
 ```shell
 git rebase-update
 gclient sync
@@ -69,9 +85,14 @@ The second command syncs the sub-repositories to the appropriate versions and re
 git remote add wolf https://github.com/dgarske/webrtc.git
 git fetch wolf
 git checkout wolf_57
+gclient sync
+```
+
+**Note:** Git may complain about existing files when switching to wolf_57 branch. To resolve that, delete the conflicting directories:
+
+```shell
 rm -rf testing/gmock/include/gmock
 rm -rf testing/gtest/include/gtest
-gclient sync
 ```
 
 ## Build WebRTC Libraries
