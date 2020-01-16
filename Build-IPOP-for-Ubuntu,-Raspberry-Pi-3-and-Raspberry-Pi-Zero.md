@@ -16,6 +16,21 @@ sudo -H pip3 install --upgrade pip
 sudo -H pip3 install sleekxmpp psutil requests 
 ```
 
+## Install wolfSSL
+
+```shell
+git clone https://github.com/wolfSSL/wolfssl.git
+cd wolfssl
+./autogen.sh
+./configure --enable-opensslall --enable-keygen --enable-rsapss --enable-aesccm \
+    --enable-aesctr --enable-des3 --enable-camellia --enable-curve25519 --enable-ed25519 \
+    --enable-dtls --enable-certgen --enable-certreq --enable-certext --enable-tlsv10 \
+    CFLAGS="-DWOLFSSL_PUBLIC_MP -DWOLFSSL_DES_ECB"
+make
+make check
+sudo make install
+```
+
 ## Build IPOP
 
 Run the following commands as a regular (non-root) user:
