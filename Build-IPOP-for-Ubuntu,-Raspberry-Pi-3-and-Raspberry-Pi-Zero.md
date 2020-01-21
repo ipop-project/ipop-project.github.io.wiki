@@ -19,7 +19,7 @@ sudo -H pip3 install sleekxmpp psutil requests
 ## Install wolfSSL
 
 ```shell
-sudo apt update && sudo apt install autoconf automake
+sudo apt update && sudo apt install autoconf automake libtool
 git clone https://github.com/wolfSSL/wolfssl.git
 cd wolfssl
 ./autogen.sh
