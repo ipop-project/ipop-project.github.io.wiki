@@ -11,7 +11,7 @@
 
 ```shell
 sudo apt-get update -y
-sudo apt-get install -y python3 python3-pip iproute2 openvswitch-switch 
+sudo apt-get install -y python3 python3-pip iproute2 openvswitch-switch bridge-utils
 sudo -H pip3 install psutil sleekxmpp requests
 ```
 
