@@ -122,4 +122,4 @@ The configurations tells the controller framework which modules to load and with
 
 ## Sample Configuration File
 
-A sample configuration file is available [here](https://raw.githubusercontent.com/ipop-project/Controllers/master/controller/sample-multi-overlay-config.json).
+A sample configuration file is available [here](https://raw.githubusercontent.com/ipop-project/Controllers/master/controller/template-config.json).
