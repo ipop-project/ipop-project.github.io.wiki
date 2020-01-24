@@ -83,11 +83,13 @@ The configurations tells the controller framework which modules to load and with
   * _Overlay UUID_ - A hexadecimal value matching one in the CFx Overlays list (see above 1)
   * _Name_ - Descriptive mnemonic .
   * _Description_ - Descriptive mnemonic .
-  * _EnforcedEdges_ - Peer Ids that a tunnel should be created to.
+  * _EnforcedEdges_ - Peer Ids that a tunnel should be created to, eg., [ "12345", 12346", 12347" ].
   * _ManualTopology_ - Should the topology only create enforced edges. Values true/false (default)
   * _PeerDiscoveryCoalesce_ - The number of new peer notifications to wait on before attempting to update the overlay edges. If this threshold is not reached the overlay will be refreshed on its periodic _TimerInterval_.
   * _MaxSuccessors_ - Maximum number of successors links to create. These are outgoing links to the next peer in the overlay's ring.
   * _MaxLongDistEdges_ - Maximum number of outgoing long distance edges to initiate. 
+  * _MaxConcurrentEdgeSetup_ - Maximum number of edges to be created concurrently. Prevents the stampede effect when joining an existing large overlay.
+  * _Role_ - Switch (if this node will perform switching operations and accept incoming connection requests), or Leaf (if it is a client/edge device that will connect to switch node, and reject any incoming requests for an edge).
 
 **LinkManager** - Creates and manages the WebRTC based links between peers.
 * _Stun_ - List of STUN server addresses in format address:port
@@ -104,12 +106,13 @@ The configurations tells the controller framework which modules to load and with
 **BridgeController** - Module that manages the network bridge interaction with the IPOP TAP devices.
 * _Overlays_ - A configuration for each overlay being managed by this controller
   * _Overlay UUID_ - A hexadecimal value matching one in the CFx Overlays list (see above 1)
-  *  _Type_ - The type of network bridge to instantiate, the Linux bridge and Openvswitch are supported. Values: LXBR/OVS
+  *  _Type_ - The type of network bridge to instantiate, the Linux bridge and Openvswitch are supported. Values: LXBR/OVS/VNIC. Set this value to VNIC if Topology's Role is set to Leaf.
   *  _BridgeName_ - Mnemonic used for naming the bridge instance.
   *  _IP4_ - The IPv4 address to assign to the bridge. This is an optional parameter, if your deployment does not require assigning an IP configuration to the bridge it can be omitted.
   *  _PrefixLen_ - The network prefix length to apply to the bridge. (Optional parameter)
   *  _MTU_ - The maximum transmission unit size to be applied to the bridge. Optional parameter, IPOP sets an MTU of 1410.
   *  _AutoDelete_ - Remove the bridge device that was specified when the controller shuts down. Values: True/False (default)
+  * _STP_ - Enable or disable Spanning Tree Protocol on the IPOP bridge device.
 
 **OverlayVisualizer** - Module which collects overlay network status and metrics and transmits it to the collector web service.
 *  _WebServiceAddress_ - The host/IP address of the collector and visualization web service, in the format address:port.
