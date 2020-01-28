@@ -6,8 +6,6 @@ IPOP (IP-Over-P2P) is an open-source user-centric software virtual network allow
 
 ### IPOP Quick Guide - Getting Started
 
-Install-and-Run-IPOP-on-Ubuntu-and-Raspberry-Pi
-
 | Title | Operating System / Platform | Time |
 |---|---|:---:|
 | Install and Run IPOP | [Ubuntu & Raspberry Pi](Install-and-Run-IPOP-on-Ubuntu-and-Raspberry-Pi) | ~ 5 mins |
