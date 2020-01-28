@@ -1,6 +1,6 @@
 # Build IPOP for CentOS
 
-**Warning: This document may be out of date.**
+# WARNING: THIS DOCUMENT IS OUTDATED!
 
 | | Description |
 |---|---|
