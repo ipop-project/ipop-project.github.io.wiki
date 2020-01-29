@@ -21,7 +21,7 @@ There are only two required modification to the IPOP configuration file that is 
     "Overlays": {
       "101000F": {
         "Type": "OVS",
-        "BridgeName": "ipopbr0",
+        "BridgeName": "ipopbr",
         "IP4": "10.10.100.101",
         "PrefixLen": 24,
         "MTU": 1410,
