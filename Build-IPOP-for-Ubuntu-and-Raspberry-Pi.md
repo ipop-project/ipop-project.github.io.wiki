@@ -1,4 +1,4 @@
-# Build IPOP for Ubuntu, Raspberry Pi 3 and Raspberry Pi Zero
+# Build IPOP for Ubuntu and Raspberry Pi
 
 | | Description |
 |---|---|
@@ -14,22 +14,6 @@ sudo apt update -y
 sudo apt install -y git make libssl-dev g++-5 python3 python3-pip python3-dev
 sudo -H pip3 install --upgrade pip
 sudo -H pip3 install sleekxmpp psutil requests 
-```
-
-## Install wolfSSL
-
-```shell
-sudo apt update && sudo apt install autoconf automake libtool
-git clone https://github.com/wolfSSL/wolfssl.git
-cd wolfssl
-./autogen.sh
-./configure --enable-opensslall --enable-keygen --enable-rsapss --enable-aesccm \
-    --enable-aesctr --enable-des3 --enable-camellia --enable-curve25519 --enable-ed25519 \
-    --enable-dtls --enable-certgen --enable-certreq --enable-certext --enable-tlsv10 \
-    CFLAGS="-DWOLFSSL_PUBLIC_MP -DWOLFSSL_DES_ECB"
-make
-make check
-sudo make install
 ```
 
 ## Build IPOP
@@ -111,10 +95,9 @@ cp -rf ./controller/ ../../ipop-vpn/
 ```
 
 
-
 ## Copy Configuration File
 
-You will need a valid configuration file (`ipop-config.json`) in `ipop-vpn/config` directory to run IPOP. You may find a sample config file in the `Controllers` repo root which you have already cloned into your machine.
+You will need a valid configuration file (`config.json`) in `ipop-vpn/config` directory to run IPOP. You may find a sample config file in the `Controllers` repo root which you have already cloned into your machine.
 
 ## Sample Configuration File
 
