@@ -1,4 +1,4 @@
-# Build WebRTC Libraries for Ubuntu and CentOS
+# Build WebRTC Libraries for Ubuntu
 
 | | Description |
 |---|---|
@@ -31,21 +31,6 @@ Install the Chromium depot tools
   ```shell
   export PATH=`pwd`/depot_tools:"$PATH"
   ```
-
-## Install wolfSSL
-
-```shell
-git clone https://github.com/wolfSSL/wolfssl.git
-cd wolfssl
-./autogen.sh
-./configure --enable-opensslall --enable-keygen --enable-rsapss --enable-aesccm \
-    --enable-aesctr --enable-des3 --enable-camellia --enable-curve25519 --enable-ed25519 \
-    --enable-dtls --enable-certgen --enable-certreq --enable-certext --enable-tlsv10 \
-    CFLAGS="-DWOLFSSL_PUBLIC_MP -DWOLFSSL_DES_ECB"
-make
-make check
-sudo make install
-```
 
 ## Download the WebRTC source code
 1.  Create a working directory, enter it, and run `fetch webrtc` (beware `fetch` requires python2.x):
@@ -80,20 +65,6 @@ gclient sync
 The first command updates the primary Chromium source repository and rebases any of your local branches on top of tip-of-tree (aka the Git branch origin/master). If you don't want to use this script, you can also just use git pull or other common Git commands to update the repo.
 
 The second command syncs the sub-repositories to the appropriate versions and re-runs the hooks as needed.
-
-```shell
-git remote add wolf https://github.com/dgarske/webrtc.git
-git fetch wolf
-git checkout wolf_57
-gclient sync
-```
-
-**Note:** Git may complain about existing files when switching to wolf_57 branch. To resolve that, delete the conflicting directories:
-
-```shell
-rm -rf testing/gmock/include/gmock
-rm -rf testing/gtest/include/gtest
-```
 
 ## Build WebRTC Libraries
 These gn flags are critical for compatiabilty with tincan. Turn off iterator_debugging or the mangled symbol names will not match; it causes a debug prefix to added to STL container names. Also, all the pieces of libboringssl do not get assembled. My approach to was to turn off component builds and switch from a shared to a static library and then manually create the libboringssl_asm.a file. 
@@ -203,4 +174,3 @@ cp webrtc-checkout/src/out/debug/obj/webrtc/system_wrappers/libfield_trial_defau
 * [https://webrtc.org/native-code/development/prerequisite-sw/](https://webrtc.org/native-code/development/prerequisite-sw/)
 * [http://dev.chromium.org/developers/how-tos/install-depot-tools](http://dev.chromium.org/developers/how-tos/install-depot-tools)
 * [https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md](https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md)
-* [https://github.com/dgarske/Tincan/blob/wolf/README_wolf.md](https://github.com/dgarske/Tincan/blob/wolf/README_wolf.md)
