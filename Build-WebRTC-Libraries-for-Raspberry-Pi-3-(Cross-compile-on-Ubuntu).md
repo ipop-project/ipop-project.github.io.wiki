@@ -1,11 +1,9 @@
-# Build WebRTC Libraries for Raspberry Pi 3 (Cross compile on Ubuntu 16.04)
+# Build WebRTC Libraries for Raspberry Pi 3 and 4 (Cross compile on Ubuntu 16.04)
 
 | | Description |
 |---|---|
-| **Tested on** | Raspbian Jessie and Stretch on Raspberry Pi 3 |
+| **Tested on** | Raspbian Buster on Raspberry Pi 3 and 4 |
 | **Time** | ~ 60 Minutes |
-| **Question(s)** | - How to build WebRTC for Raspberry Pi 3?<br /> - How to extract WebRTC static libraries for building IPOP? |
-| **Objective(s)**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
 
 **Note 1:** If you want to run IPOP right away, use the proper version of IPOP from [our latest release](https://github.com/ipop-project/Downloads/releases).
 
@@ -36,36 +34,12 @@ find rootfs/usr/lib/arm-linux-gnueabihf -lname '/*' -printf '%p %l\n' | while re
 find rootfs/usr/lib/arm-linux-gnueabihf/pkgconfig -printf "%f\n" | while read target; do sudo ln -snfv "../../lib/arm-linux-gnueabihf/pkgconfig/${target}" rootfs/usr/share/pkgconfig/${target}; done
 ```
 
-## Install wolfSSL
-
-```shell
-git clone https://github.com/wolfSSL/wolfssl.git
-cd wolfssl
-./autogen.sh
-./configure --enable-opensslall --enable-keygen --enable-rsapss --enable-aesccm \
-    --enable-aesctr --enable-des3 --enable-camellia --enable-curve25519 --enable-ed25519 \
-    --enable-dtls --enable-certgen --enable-certreq --enable-certext --enable-tlsv10 \
-    CFLAGS="-DWOLFSSL_PUBLIC_MP -DWOLFSSL_DES_ECB"
-make
-make check
-sudo make install
-```
-
 ## Get WebRTC
 
 ```shell
 fetch webrtc
 cd src/
 git checkout branch-heads/57
-gclient sync
-```
-
-## Get wolfSSL
-
-```shell
-git remote add wolf https://github.com/dgarske/webrtc.git
-git fetch wolf
-git checkout wolf_57
 gclient sync
 ```
 
@@ -105,8 +79,6 @@ mkdir -p ipop-project/Tincan/external/3rd-Party-Libs/debug
 mkdir -p ipop-project/Tincan/external/3rd-Party-Libs/release
 ```
 
-These freshly built libraries will replace the existing libraries, if any.
-
 **Debug Libraries**
 ```shell
 ar -rcs ipop-project/Tincan/external/3rd-Party-Libs/debug/libjsoncpp.a webrtc-checkout/src/out/debug/obj/third_party/jsoncpp/jsoncpp/json_reader.o webrtc-checkout/src/out/debug/obj/third_party/jsoncpp/jsoncpp/json_value.o webrtc-checkout/src/out/debug/obj/third_party/jsoncpp/jsoncpp/json_writer.o
@@ -129,4 +101,4 @@ cp webrtc-checkout/src/out/release/obj/webrtc/p2p/librtc_p2p.a ipop-project/Tinc
 cp webrtc-checkout/src/out/release/obj/third_party/protobuf/libprotobuf_lite.a ipop-project/Tincan/external/3rd-Party-Libs/release
 ```
 
-Now you can [build IPOP Tincan binary](Build-IPOP,-Intro) on the Raspberry Pi 3, itself.
+Now you can [build IPOP Tincan binary](Build-IPOP-for-Ubuntu-and-Raspberry-Pi) on the Raspberry Pi, itself.
