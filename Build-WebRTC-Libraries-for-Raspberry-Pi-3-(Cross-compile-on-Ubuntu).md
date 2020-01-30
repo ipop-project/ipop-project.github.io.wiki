@@ -7,7 +7,7 @@
 
 **Note 1:** If you want to run IPOP right away, use the proper version of IPOP from [our latest release](https://github.com/ipop-project/Downloads/releases).
 
-**Note 2:** There are some WebRTC libraries needed to build IPOP Tincan binary. They are already built and located in [Tincan/external/lib/](https://github.com/ipop-project/Tincan/tree/master/external/lib). You can use them to [build IPOP Tincan binary](Build-IPOP,-Intro) yourself.
+**Note 2:** There are some WebRTC libraries needed to build IPOP Tincan binary. They are already built and located in [3rd-Party-Libs](https://github.com/ipop-project/3rd-Party-Libs/tree/rpi3-arm7). You can use them to [build IPOP Tincan binary](Build-IPOP-for-Ubuntu-and-Raspberry-Pi) yourself.
 
 If you want to build WebRTC libraries for IPOP yourself, follow the instructions.
 
