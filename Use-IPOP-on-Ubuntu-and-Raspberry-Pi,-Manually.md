@@ -2,7 +2,7 @@
 
 |  | Description |
 |---|---|
-| **Tested on** | Ubuntu 16.04 and 18.04 x64<br />Raspbian Jessie and Stretch on Raspberry Pi 3<br />Raspbian Stretch on Raspberry Pi Zero |
+| **Tested on** | Ubuntu 18.04 x64<br />Raspbian Buster on Raspberry Pi 3 and 4 |
 | **Time** | ~ 10 Minutes |
 | **Question(s)** | - How to install IPOP?<br /> - How to run IPOP?<br /> - How to remove IPOP? |
 | **Objective(s)**| - Install IPOP<br /> - Run IPOP<br /> - Stop IPOP<br /> - Remove IPOP |
@@ -17,18 +17,15 @@ sudo -H pip3 install psutil sleekxmpp requests
 
 ## Get IPOP Binary
 
-Download the proper version of IPOP from [our latest release].
-
-Then go to the download directory and extract the file (Put in the actual file name):
+If you have already [build IPOP](Build-IPOP-for-Ubuntu-and-Raspberry-Pi), it must be in `~/workspace/ipop-vpn`.
 
 ```shell
-tar -xzvf ipop-vxxx.tar.gz
-cd ipop-vxxx
+cd ~/workspace/ipop-vpn
 ```
 
 ## Copy Configuration File
 
-You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
+You will need a valid configuration file (config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 
 ```shell
 cp PATH/TO/CONFIGFILE/config.json config/
@@ -76,7 +73,7 @@ To uninstall IPOP, it is safe to stop it first and then remove the IPOP executio
 
 ```shell
 sudo ./ipop-tincan &
-python3 -m controller.Controller -c ./config/ipop-config.json &
+sudo python3 -m controller.Controller -c ./config/ipop-config.json &
 ```
 - Stop IPOP:
 
