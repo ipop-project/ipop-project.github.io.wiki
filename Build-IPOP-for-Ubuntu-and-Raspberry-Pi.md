@@ -2,10 +2,8 @@
 
 | | Description |
 |---|---|
-| **Tested on** | Ubuntu 14.04 and 16.04 x64<br />Raspbian Stretch on Raspberry Pi 3<br />Raspbian Stretch on Raspberry Pi Zero |
-| **Time** | ~ 20 Minutes |
-| **Question(s)** | - How to build IPOP? |
-| **Objective(s)**| - Build IPOP Source Code |
+| **Tested on** | Ubuntu 18.04 x64<br />Raspbian Buster on Raspberry Pi 3 and 4 |
+| **Time** | ~ 15 Minutes |
 
 ## Download and Install Dependencies
 
