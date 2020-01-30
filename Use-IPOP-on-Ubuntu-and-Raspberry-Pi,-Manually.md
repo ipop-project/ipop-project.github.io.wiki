@@ -31,7 +31,7 @@ cd ipop-vxxx
 You will need a valid configuration file (ipop-config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
 
 ```shell
-cp PATH/TO/CONFIGFILE/ipop-config.json config/
+cp PATH/TO/CONFIGFILE/config.json config/
 ```
 
 ## Run IPOP
@@ -45,7 +45,7 @@ sudo ./ipop-tincan &
 ### Run IPOP Controller
 
 ```shell
-python3 -m controller.Controller -c ./config/ipop-config.json &
+sudo python3 -m controller.Controller -c ./config/config.json &
 ```
 
 Now, if everything is going well, IPOP should be run.
@@ -66,7 +66,7 @@ ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs su
 
 ## Remove IPOP
 
-To uninstall IPOP, its is safe to stop it first and then remove the IPOP execution directory.
+To uninstall IPOP, it is safe to stop it first and then remove the IPOP execution directory.
 
 ---
 
