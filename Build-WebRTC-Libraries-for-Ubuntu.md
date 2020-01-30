@@ -4,8 +4,6 @@
 |---|---|
 | **Tested on** | Ubuntu 18.04 |
 | **Time** | ~ 45 Minutes |
-| **Question(s)** | - How to build WebRTC on Linux?<br /> - How to extract WebRTC static libraries for building IPOP? |
-| **Objective(s)**| - Build the WebRTC Libraries<br /> - Extract required WebRTC Static Libraries for Building IPOP |
 
 ## Install Dependencies
 
