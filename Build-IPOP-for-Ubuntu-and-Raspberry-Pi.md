@@ -101,4 +101,4 @@ You will need a valid configuration file (`config.json`) in `ipop-vpn/config` di
 
 ## Sample Configuration File
 
-A sample configuration file is available [here](https://raw.githubusercontent.com/ipop-project/Controllers/master/controller/sample-multi-overlay-config.json).
+A sample configuration file is available [here](https://raw.githubusercontent.com/ipop-project/Controllers/master/controller/template-config.json).
