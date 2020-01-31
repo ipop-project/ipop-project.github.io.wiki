@@ -15,19 +15,24 @@ sudo -H pip3 install psutil sleekxmpp requests
 
 ## Get IPOP Binary
 
-If you have already [build IPOP](Build-IPOP-for-Ubuntu-and-Raspberry-Pi), it must be in `~/workspace/ipop-vpn`.
+If you have already done [building IPOP](Build-IPOP-for-Ubuntu-and-Raspberry-Pi), it must be in `~/workspace/ipop-projct/ipop-vpn`:
 
 ```shell
-cd ~/workspace/ipop-vpn
+cd ~/workspace/ipop-project/ipop-vpn
 ```
 
-## Copy Configuration File
+## Configuration File
 
-You will need a valid configuration file (config.json) to run IPOP. Go to the directory you have your config file and copy the file to the `config` directory:
+### Copy Configuration File
+
+You will need a valid configuration file, `config.json` in `config` directory to run IPOP. A [sample configuration file](https://raw.githubusercontent.com/ipop-project/Controllers/master/controller/template-config.json) is available to use:
 
 ```shell
-cp PATH/TO/CONFIGFILE/config.json config/
+cp controller/template-config.json config/config.json
 ```
+### Edit Configuration File
+
+Follow the [instructions](Understanding-the-IPOP-Configuration).
 
 ## Run IPOP
 
@@ -43,14 +48,12 @@ sudo ./ipop-tincan &
 sudo python3 -m controller.Controller -c ./config/config.json &
 ```
 
-Now, if everything is going well, IPOP should be run.
-
 ## Stop IPOP
 
 ### Stop IPOP Tincan
 
 ```shell
-sudo killall ipop-tincan  
+sudo killall ipop-tincan
 ```
 
 ### Stop IPOP Controller
@@ -61,6 +64,8 @@ ps aux | grep -v grep | grep controller.Controller | awk '{print $2}' | xargs su
 
 ## Remove IPOP
 
-To uninstall IPOP, it is safe to stop it first and then remove the IPOP execution directory.
+To uninstall IPOP, it is safe to stop it first and then remove the `ipop-vpn` directory:
 
-[our latest release]: https://github.com/ipop-project/Downloads/releases
+```shell
+rm -rf ~/workspace/ipop-project/ipop-vpn
+```
