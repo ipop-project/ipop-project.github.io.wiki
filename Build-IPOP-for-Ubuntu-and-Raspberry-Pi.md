@@ -91,3 +91,18 @@ Then:
 cd ../../../Controllers
 cp -rf ./controller/ ../ipop-vpn/
 ```
+
+Now you can [manually run IPOP](Use-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manually) from `ipop-vpn` directory.
+
+## Build Debian Package
+
+If you want to build the IPOP deb package to be able to install/start/stop/remove IPOP easier:
+
+```shell
+cd ~/workspace/ipop-project
+git clone https://github.com/ipop-project/Release-Management.git
+cp ipop-vpn/ipop-tincan Release-Management/Deploy/deb-pak/ipop-vpn/opt/ipop-vpn/
+cp -r Controllers/controller Release-Management/Deploy/deb-pak/ipop-vpn/opt/ipop-vpn/
+Release-Management/Deploy/deb-pak/deb-gen
+```
+The deb package, `ipop-vpn_{ver}_{arch}.deb` will be generated in `Release-Management/Deploy/deb-pak` directory. Now you can [install and run it](Install-and-Run-IPOP-on-Ubuntu-and-Raspberry-Pi).
