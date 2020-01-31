@@ -19,7 +19,7 @@ sudo -H pip3 install sleekxmpp psutil requests
 Run the following commands as a regular (non-root) user:
 
 ```shell
-mkdir -p ~/workspace/ipop-project ~/workspace/ipop-vpn/config
+mkdir -p ~/workspace/ipop-project/ipop-vpn/config
 cd ~/workspace/ipop-project/
 ```
 
@@ -77,26 +77,17 @@ cd Tincan/trunk/build/
 **To build the Tincan binary in debug mode:**
 ```
 make DEBUG=1
-cp -f ../out/debug/$(uname -m)/ipop-tincan ../../../../ipop-vpn/
+cp -f ../out/debug/$(uname -m)/ipop-tincan ../../../ipop-vpn/
 ```
 
 **Otherwise, for release mode:**
 ```
 make
-cp -f ../out/release/$(uname -m)/ipop-tincan ../../../../ipop-vpn/
+cp -f ../out/release/$(uname -m)/ipop-tincan ../../../ipop-vpn/
 ```
 
 Then:
 ```
 cd ../../../Controllers
-cp -rf ./controller/ ../../ipop-vpn/
+cp -rf ./controller/ ../ipop-vpn/
 ```
-
-
-## Copy Configuration File
-
-You will need a valid configuration file (`config.json`) in `ipop-vpn/config` directory to run IPOP. You may find a sample config file in the `Controllers` repo root which you have already cloned into your machine.
-
-## Sample Configuration File
-
-A sample configuration file is available [here](https://raw.githubusercontent.com/ipop-project/Controllers/master/controller/template-config.json).
