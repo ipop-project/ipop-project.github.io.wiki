@@ -3,7 +3,7 @@
 | | Description |
 |---|---|
 | **Tested on** | Ubuntu 18.04 x64<br />Raspbian Buster on Raspberry Pi 3 and 4 |
-| **Time** | ~ 15 Minutes |
+| **Time** | ~ 10 Minutes |
 
 ## Download and Install Dependencies
 
@@ -105,6 +105,6 @@ cd ~/workspace/ipop-project
 git clone https://github.com/ipop-project/Release-Management.git
 cp ipop-vpn/ipop-tincan Release-Management/Deploy/deb-pak/ipop-vpn/opt/ipop-vpn/
 cp -r Controllers/controller Release-Management/Deploy/deb-pak/ipop-vpn/opt/ipop-vpn/
-Release-Management/Deploy/deb-pak/deb-gen
+cd Release-Management/Deploy/deb-pak && ./deb-gen
 ```
-The deb package, `ipop-vpn_{ver}_{arch}.deb` will be generated in `Release-Management/Deploy/deb-pak` directory. Now you can [install and run it](Install-and-Run-IPOP-on-Ubuntu-and-Raspberry-Pi).
+The deb package, `ipop-vpn_{ver}_{arch}.deb` will be generated in the current directory. Now you can [install and run it](Install-and-Run-IPOP-on-Ubuntu-and-Raspberry-Pi).
