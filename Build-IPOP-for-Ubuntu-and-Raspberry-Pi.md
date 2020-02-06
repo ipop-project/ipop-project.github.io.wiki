@@ -9,10 +9,12 @@
 
 ```shell
 sudo apt update -y
-sudo apt install -y git make libssl-dev g++-5 python3 python3-pip python3-dev
-sudo -H pip3 install --upgrade pip
-sudo -H pip3 install sleekxmpp psutil requests 
+sudo apt install -y git make libssl-dev g++-5 python3 python3-pip python3-dev iproute2 bridge-utils
+sudo -H python3 -m pip install --upgrade pip
+sudo -H python3 -m pip --no-cache-dir install psutil==5.6.3 sleekxmpp==1.3.3 requests==2.21.0 simplejson==3.16.0 ryu==4.30
 ```
+
+**Note:** Python v3.6 or higher is required.
 
 ## Build IPOP
 
@@ -58,17 +60,23 @@ git clone -b rpizero-arm6 --single-branch https://github.com/ipop-project/3rd-Pa
 
 **For `master` branch (Development):**
 
-```
+```shell
 git clone https://github.com/ipop-project/Controllers
 ```
 
 **For other branches, for instance `bh1` (Latest Stable Release):**
 
-```
+```shell
 git clone -b bh1 --single-branch https://github.com/ipop-project/Controllers
 ```
 
 Then:
+
+```shell
+cp -rf Controllers/controller/ ipop-vpn/
+```
+
+### Build Tincan
 
 ```
 cd Tincan/trunk/build/
@@ -84,12 +92,6 @@ cp -f ../out/debug/$(uname -m)/ipop-tincan ../../../ipop-vpn/
 ```
 make
 cp -f ../out/release/$(uname -m)/ipop-tincan ../../../ipop-vpn/
-```
-
-Then:
-```
-cd ../../../Controllers
-cp -rf ./controller/ ../ipop-vpn/
 ```
 
 Now you can [manually run IPOP](Use-IPOP-on-Ubuntu-and-Raspberry-Pi,-Manually) from `ipop-vpn` directory.
