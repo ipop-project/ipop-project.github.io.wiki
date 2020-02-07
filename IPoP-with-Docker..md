@@ -1,6 +1,6 @@
 These are the steps to run IPOP inside a Docker container, from an image available on DockerHub. This has been tested on Ubuntu 18.04 and 18.10
 
-1. Install dependences:
+## Install dependences:
 
 The major dependences are Open vSwitch and Docker installed. The following commands have been tested on Ubuntu 18.10 - your mileage may vary:
 
@@ -23,11 +23,11 @@ groupadd -f docker
 usermod -a -G docker $USER
 ```
 
-2. Create a Docker network namespace
+## Create a Docker network namespace
 
 docker network create dkrnet
    
-3. Create network folders on host for configuration and logs
+## Create network folders on host for configuration and logs
 
 The example below will assume you have the following folders created:
 
@@ -41,7 +41,7 @@ And that a valid IPOP configuration file is stored in:
 /home/user/ipop/config/config-001.json
 ```
 
-4. Run the container
+## Run the container
 
 ```
 docker run -d -v /home/user/ipop/config/config-001.json:/etc/opt/ipop-vpn/config.json -v /home/user/ipop/log/drk001:/var/log/ipop-vpn/ -v --rm --privileged --name ipop-dkr001 --network dkrnet ipopproject/ipop-vpn:1.0 /sbin/init
