@@ -1,13 +1,12 @@
-These are the steps to run IPOP inside a Docker container, from an image available on DockerHub. This has been tested on Ubuntu 18.04 and 18.10
+These are the steps to run IPOP inside a Docker container, from an image available on DockerHub. This has been tested on Ubuntu 18.04.
 
-## Install dependences:
+## Install dependencies:
 
-The major dependences are Open vSwitch and Docker installed. The following commands have been tested on Ubuntu 18.10 - your mileage may vary:
-
-```
+```shell
+sudo su -
 apt-get update -y 
 apt-get install -y openvswitch-switch \
-                        python3.6 python3-pip python3-venv \
+                        python3 python3-pip python3-venv \
                         apt-transport-https \
                         ca-certificates \
                         curl git \
@@ -16,9 +15,9 @@ apt-get install -y openvswitch-switch \
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
 add-apt-repository \"deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable\" 
 apt-cache policy docker-ce 
-apt-get install -y containerd.io=1.2.6-3 \
+apt-get install -y containerd.io \
                        docker-ce-cli=5:18.09.7~3-0~ubuntu-bionic \
-                       docker-ce=5:18.09.7~3-0~ubuntu-bionic 
+                       docker-ce 
 groupadd -f docker
 usermod -a -G docker $USER
 ```
@@ -27,7 +26,7 @@ usermod -a -G docker $USER
 
 To create a network namespace, run the following command:
 
-```
+```shell
 docker network create dkrnet
 ```
 
@@ -35,27 +34,27 @@ docker network create dkrnet
 
 The example below will assume you have the following folders created:
 
-```
-/home/user/ipop/config
-/home/user/ipop/log/drk001
+```shell
+/home/$USER/ipop/config
+/home/$USER/ipop/log/drk001
 ```  
 And that a valid IPOP configuration file is stored in:
 
-```
-/home/user/ipop/config/config-001.json
+```shell
+/home/$USER/ipop/config/config-001.json
 ```
 
 ## Run the container
 
-```
-docker run -d -v /home/user/ipop/config/config-001.json:/etc/opt/ipop-vpn/config.json -v /home/user/ipop/log/drk001:/var/log/ipop-vpn/ -v --rm --privileged --name ipop-dkr001 --network dkrnet ipopproject/ipop-vpn:1.0 /sbin/init
+```shell
+docker run -d -v /home/$USER/ipop/config/config-001.json:/etc/opt/ipop-vpn/config.json -v /home/$USER/ipop/log/drk001:/var/log/ipop-vpn/ -v --rm --privileged --name ipop-dkr001 --network dkrnet ipopproject/ipop-vpn:1.0 /sbin/init
 ```    
  
 You should then be able to log in to the container and check it obtained an IPOP virtual network address (naturally, your Docker container ID and IP addresses will be different from what you see below):
 
-```
-docker exec -it 5d79c6188d03 /bin/bash
-root@5d79c6188d03:~# ip address show
+```shell
+docker exec -it ipop-dkr001 /bin/bash
+root@5d79c6188d03:~# ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -78,5 +77,3 @@ PING 10.10.10.10 (10.10.10.10) 56(84) bytes of data.
 64 bytes from 10.10.10.10: icmp_seq=3 ttl=64 time=43.6 ms
 64 bytes from 10.10.10.10: icmp_seq=4 ttl=64 time=45.4 ms
 ```
-
-
