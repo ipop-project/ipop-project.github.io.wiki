@@ -1,4 +1,9 @@
-These are the steps to run IPOP inside a Docker container, from an image available on DockerHub. This has been tested on Ubuntu 18.04.
+# Run IPOP with Docker
+
+|  | Description |
+|---|---|
+| **Tested on** | Ubuntu 18.04 x64 |
+| **Time** | ~ 5 Minutes |
 
 ## Install the Dependencies
 
@@ -20,8 +25,6 @@ sudo usermod -a -G docker $USER
 ```
 
 ## Create a Docker Network Namespace
-
-To create a network namespace, run the following command:
 
 ```shell
 docker network create dkrnet
