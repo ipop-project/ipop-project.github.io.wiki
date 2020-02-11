@@ -4,7 +4,7 @@ We welcome community involvement and participation in all aspects of the IPOP-VP
 ## Finding and Submitting Bugs
 The two main software projects are [the controller](https://github.com/ipop-project/controllers/issues) and [tincan](https://github.com/ipop-project/ipop-tincan/issues). If you encounter any bugs while testing, evaluating or in your everyday use of IPOP-VPN please create a GitHub issue to report it. If you can determine which component is at fault, then create the bug there, otherwise either is fine; we look at both.
 Of course submitting the relevant information that will help us reproduce and diagnose the fault is important. See your [[Troubleshooting]] wiki for more details.  
-For more general problems or if you are not certain if your issue qualifies as a new valid bug, check the [[FAQs]], [[Known Issues]], [[Getting Help]] and [[Troubleshooting]] Wikis.
+For more general problems or if you are not certain if your issue qualifies as a new valid bug, check the [[FAQs]], [[Getting Help]], and [[Troubleshooting]] Wikis.
 
 ## Enhance and Feature Suggestions
 While using our software you may envision new and interesting ways that it can be used. As a research group we are always excited to hear these ideas. However, we have finite resources and cannot guarantee that any requested feature will be implemented. Our coding challenges provides the opportunity to fills these gaps. See below for contributing code.
