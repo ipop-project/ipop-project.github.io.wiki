@@ -6,6 +6,5 @@
   * [FAQs](FAQs)
   * [Coding Guidelines](Coding-Guidelines)
   * [Troubleshooting](Troubleshooting)
-  * [Known Issues](Known-Issues)
   * [Getting Help](Getting-Help)
   * [How to Contribute](How-to-Contribute)
