@@ -1,5 +1,5 @@
 * **Deploying IPOP-VPN**
-  * [Quick Start](home)
+  * [Quick Start](Home)
   * [Configuration](Understanding-the-IPOP-Configuration)
 
 * **General Documentation**  
