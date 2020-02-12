@@ -9,7 +9,7 @@
 
 ```shell
 sudo apt update -y
-sudo apt install -y git make libssl-dev g++-5 python3 python3-pip python3-dev iproute2 bridge-utils
+sudo apt install -y git make libssl-dev g++-5 python3 python3-pip python3-dev openvswitch-switch iproute2 bridge-utils
 sudo -H python3 -m pip install --upgrade pip
 sudo -H python3 -m pip --no-cache-dir install psutil==5.6.3 sleekxmpp==1.3.3 requests==2.21.0 simplejson==3.16.0 ryu==4.30
 ```
